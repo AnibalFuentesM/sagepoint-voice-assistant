@@ -1,9 +1,10 @@
 /* Hero: the Monday spreadsheet that repairs itself. Stages 0 messy → 1 fixed → 2 dark → 3 cockpit. */
 @property --fold{syntax:'<length>';inherits:true;initial-value:0px}
+@property --gl{syntax:'<color>';inherits:true;initial-value:#e1dfd6}
 .leo .sheet-hero{
   --paper:#f6f5f0;--gl:#e1dfd6;--head:#ecebe4;--ink:#121614;--red:#e5484d;--hl:#ffe45c;--xl:#1f7a4d;
   --hand:'Caveat','Comic Sans MS',cursive;
-  position:relative;padding:0;background:var(--black);
+  position:relative;padding:0;background:var(--black);transition:--gl .5s ease;
 }
 .leo .sheet-hero.flight{height:auto}
 .leo .sheet-hero.flight[data-cinema="on"]{height:320vh}
@@ -90,9 +91,8 @@
   font-size:11px;font-weight:600;line-height:1.2;white-space:nowrap}
 @keyframes shFade{from{opacity:0}}
 /* the selection dragged over the whole sheet when it gets repaired */
-.leo .sh-fill{position:absolute;inset:0;z-index:4;pointer-events:none;border:2px solid var(--xl);background:rgba(31,122,77,.08);opacity:0}
-.leo .sheet-hero:not([data-stage="0"]) .sh-fill{animation:shDrag 1.15s cubic-bezier(.45,0,.3,1)}
-.leo .sheet-hero[data-stage="3"]:not([data-stage="0"]) .sh-fill{animation:none}
+.leo .sh-fill{position:absolute;inset:0;z-index:4;pointer-events:none;border:2px solid var(--xl);background:rgba(31,122,77,.08);opacity:0;
+  animation:shDrag 1.15s cubic-bezier(.45,0,.3,1)}
 @keyframes shDrag{0%{opacity:1;inset:0 91.6% 93.3% 0}78%{opacity:1;inset:0}100%{opacity:0;inset:0}}
 
 .leo .sh-circle{left:calc(100% / 12 - 18px);top:calc(12 * 100% / 15 - 10px);
@@ -170,6 +170,7 @@
 .leo .sheet-hero[data-stage="2"],.leo .sheet-hero[data-stage="3"]{--gl:rgba(243,240,232,.06)}
 .leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-window{background:#0a0f0e;color:var(--bone);box-shadow:0 0 0 1px rgba(243,240,232,.1),0 40px 90px rgba(0,0,0,.6)}
 .leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-title{background:#0e1413}
+.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-ro{color:var(--ash)}
 .leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-fx{background:#0c1211;color:var(--mint)}
 .leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-file-bad{opacity:0}
 .leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-file-good{opacity:1}
@@ -191,9 +192,16 @@
 .leo .sheet-hero[data-cinema="on"] .sh-landing{position:absolute;left:var(--gutter);right:var(--gutter);bottom:34px;z-index:6;pointer-events:none}
 .leo .sheet-hero[data-cinema="on"] .sh-caption{opacity:max(0,calc((var(--flight-p) - .66) * 5))}
 .leo .sheet-hero[data-cinema="on"] .sh-landing .leo-cockpit{opacity:min(1,max(0,calc((var(--flight-p) - .66) * 5)))}
+.leo .sheet-hero[data-cinema="on"]:not([data-stage="3"]) .leo-cockpit{visibility:hidden}
 .leo .sheet-hero[data-cinema="on"][data-live="1"] .leo-cockpit{pointer-events:auto}
 .leo .sheet-hero[data-cinema="on"]:not([data-live="1"]) .leo-cockpit{pointer-events:none}
 
+/* narrow columns: keep every repaired value whole, and the scribble away from the buttons */
+@media (min-width:900px) and (max-width:1180px){
+  .leo .sh-cell{font-size:11px;letter-spacing:-.01em}
+  .leo .sh-cell em{left:5px;right:3px}
+  .leo .sh-scrawl{left:calc(200% / 12 + 6px);top:calc(13.2 * 100% / 15);font-size:21px}
+}
 @media (min-width:900px) and (max-height:820px){.leo .sheet-hero[data-cinema="on"] .leo-cockpit{zoom:.84}}
 @media (min-width:900px) and (max-height:720px){.leo .sheet-hero[data-cinema="on"] .leo-cockpit{zoom:.74}}
 
@@ -220,7 +228,7 @@
 .leo .sheet-hero[data-cinema="off"] .sh-hint{display:none}
 .leo .sheet-hero[data-cinema="on"] .sh-rows span:nth-child(n+16){display:none}
 .leo .sheet-hero[data-cinema="off"] .sh-landing{width:100%;margin-top:34px}
-.leo .sheet-hero[data-cinema="off"] .sh-caption{margin-bottom:-24px}
+.leo .sheet-hero[data-cinema="off"] .sh-caption{margin-bottom:12px}
 @media (max-width:899px){
   .leo .sh-stage{padding:78px 12px 20px}
   .leo .sh-cols{grid-template-columns:30px repeat(6,1fr)}
@@ -250,4 +258,5 @@
 /* the cockpit's own bars rise as it lands: the columns end up as this chart */
 .leo .sheet-hero[data-cinema="on"] .leo-cockpit-rect{transform-box:fill-box;transform-origin:50% 100%;
   transform:scaleY(clamp(0,calc((var(--flight-p) - .7) * 7),1))}
+@media (max-width:380px){.leo .sh-cell{font-size:10px;letter-spacing:-.02em}}
 @media (prefers-reduced-motion:reduce){.leo .sheet-hero :is(*,*::after){transition:none!important;animation:none!important}}

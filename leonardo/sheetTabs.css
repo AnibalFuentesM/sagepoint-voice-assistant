@@ -13,7 +13,8 @@
   .leo .stabs a:focus-visible{outline-offset:-3px}
   .leo .stabs-ok{margin-left:auto;align-self:center;font-family:var(--f-mono);font-size:11px;color:var(--mint)}
   /* room for the bar under the footer, and the WhatsApp button above it */
-  .leo .site-foot{padding-bottom:72px}
+  .leo footer.site-foot{padding-bottom:76px}
+  html{scroll-padding-bottom:52px}
   .leo>a.fixed{bottom:52px}
 }
 @media (max-width:1040px){.leo .stabs-ok{display:none}}

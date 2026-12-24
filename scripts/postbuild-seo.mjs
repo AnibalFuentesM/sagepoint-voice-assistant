@@ -25,6 +25,10 @@ const SHARE_ALT = {
 };
 // Founder as a Person, so the organization has a named expert behind it (E-E-A-T).
 organization.founder = { '@type': 'Person', '@id': `${site}/#founder`, name: 'Anibal Fuentes', jobTitle: 'Founder, senior data analyst', image: `${site}/assets/img/anibal.jpg`, worksFor: { '@id': `${site}/#organization` }, knowsLanguage: ['es', 'en'], address: { '@type': 'PostalAddress', addressLocality: 'Guatemala City', addressCountry: 'GT' } };
+// The prerendered hero cannot know the screen. This goes first inside the section and sets the pinned
+// layout before the sheet is even parsed, so nothing jumps when React takes over (React replaces the
+// whole root, script included). Same conditions as ROOMY and REDUCE in leonardo/SheetHero.tsx.
+const HERO_LAYOUT = `<script>(function(f){if(matchMedia('(min-width: 900px) and (min-height: 620px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){f.dataset.cinema='on';f.style.setProperty('--flight-p','0')}})(document.currentScript.parentNode)</script>`;
 // Published prices per language. Keep in step with leonardo/PricingEn.tsx (EN) and LeonardoHome.tsx (ES).
 const OFFERS = {
   en: [
@@ -103,7 +107,7 @@ try {
     ]) html = html.replace(new RegExp(`<meta\\s+${attr}="${key}"[\\s\\S]*?\\/>`), `<meta ${attr}="${key}" content="${escape(value)}" />`);
     const alternates = paired(path).map(item => `<link rel="alternate" hreflang="${item.lang}" href="${site}${item.path}" />`).join('\n');
     const head = `<link rel="canonical" href="${url}" />\n${alternates}\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>\n<noscript><style>.leo [data-rv],#root [style*="opacity:0"]{opacity:1!important;transform:none!important}</style></noscript>`;
-    html = html.replace('</head>', `${head}\n</head>`).replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`);
+    html = html.replace('</head>', `${head}\n</head>`).replace('<div id="root"></div>', () => `<div id="root">${markup.replace(/<section[^>]*id="flight"[^>]*>/, tag => tag + HERO_LAYOUT)}</div>`);
     const dir = join(dist, path);
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, 'index.html'), html);

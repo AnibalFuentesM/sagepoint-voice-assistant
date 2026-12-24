@@ -179,6 +179,16 @@ function KpiBox({ label, value, prev, spark, isCurrency, isPercent, tVs, tVsLong
 
 function SvgChart({ d, lang, sym, t }: { d: DataMockSet; lang: 'es' | 'en'; sym: string; t: Record<string, string> }) {
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
+  // The drawing is as wide as its box, so labels and corners are never stretched.
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState({ w: 500, h: 150 });
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || !('ResizeObserver' in window)) return;
+    const watch = new ResizeObserver(() => el.clientWidth && setBox({ w: el.clientWidth, h: el.clientHeight }));
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
   
   const { c, cp, target, labels } = d;
   const lbls = labels[lang];
@@ -188,8 +198,7 @@ function SvgChart({ d, lang, sym, t }: { d: DataMockSet; lang: 'es' | 'en'; sym:
   const step = order / 2;
   const yMax = Math.ceil((maxVal * 1.05) / step) * step;
 
-  const w = 500;
-  const h = 150;
+  const { w, h } = box;
   const padL = 40;
   const padB = 25;
   const padT = 15;
@@ -209,7 +218,7 @@ function SvgChart({ d, lang, sym, t }: { d: DataMockSet; lang: 'es' | 'en'; sym:
   const fmtK = (v: number) => v >= 1000 ? (v / 1000).toFixed(0) + 'K' : v;
   
   return (
-    <div className="leo-cockpit-chart-wrap" onMouseLeave={() => setHoverIdx(null)}>
+    <div className="leo-cockpit-chart-wrap" ref={wrapRef} onMouseLeave={() => setHoverIdx(null)}>
       <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="leo-cockpit-svg" role="group" aria-label={lang === 'en' ? 'Bar chart' : 'Gráfico de barras'}>
         {gridLines.map((v, i) => (
           <g key={`grid-${i}`}>

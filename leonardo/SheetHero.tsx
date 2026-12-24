@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
+import React, { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import HeroCockpit from './HeroCockpit';
 import CtaReassure from './CtaReassure';
 import { MarkerNote, MarkerStroke } from './Marker';
@@ -27,25 +27,30 @@ type Cell = {
 };
 
 // c = column index (0 = A), r = row index (0 = row 1). Kept away from the headline block.
+// The repaired values are the cockpit's own week: branches add up to the total, margin and
+// overdue accounts match. "Same numbers" has to be literally true (see DATA_MOCK in HeroCockpit).
 const CELLS: Cell[] = [
-  { c: 0, r: 0, bad: 'Ventas', good: 'Ventas', m: true, off: 1 },
-  { c: 1, r: 0, bad: 'Nov 3', good: '2026-11-03', tone: 'yellow', m: true, off: 1 },
+  { c: 0, r: 0, bad: 'Ventas', good: 'Sucursal', m: true, off: 1 },
+  { c: 1, r: 0, bad: 'Nov 3', good: 'Ventas', tone: 'yellow', m: true, off: 1 },
   { c: 10, r: 0, bad: 'TOTAL??', good: 'Total', tone: 'yellow', tilt: -2.5 },
   { c: 11, r: 0, bad: '=SUM(B2:B9', good: '$124,500', tone: 'red' },
-  { c: 0, r: 1, bad: '11/02/2023', good: '2026-11-02', m: true, off: -1 },
-  { c: 1, r: 1, bad: '#REF!', good: '$18,240', tone: 'red', m: true, off: -1 },
-  { c: 11, r: 1, bad: '#N/A', good: '$9,870', tone: 'red' },
-  { c: 0, r: 2, bad: 'Sucursal 2', good: 'Sucursal 2' },
-  { c: 1, r: 2, bad: '#DIV/0!', good: '42.5%', tone: 'red', hang: true },
+  { c: 0, r: 1, bad: '11/02/2023', good: 'Norte', m: true, off: -1 },
+  { c: 1, r: 1, bad: '#REF!', good: '$45,000', tone: 'red', m: true, off: -1 },
+  { c: 11, r: 1, bad: '#N/A', good: '↑ 11.2%', tone: 'red' },
+  { c: 0, r: 2, bad: 'Sucursal 2', good: 'Sur' },
+  { c: 1, r: 2, bad: '#DIV/0!', good: '$52,000', tone: 'red', hang: true },
   { c: 11, r: 5, bad: 'pregúntale a Carlos', good: '✓ sincronizado', tone: 'grey', wide: true },
-  { c: 0, r: 12, bad: 'Cobros', good: 'Cobros', m: true },
+  { c: 0, r: 12, bad: 'Cobros', good: 'Vencido', m: true },
   { c: 1, r: 12, bad: '#REF!', good: '$15,300', tone: 'red', m: true },
   { c: 0, r: 13, bad: 'copia de copia', good: 'Margen', tone: 'grey', m: true },
   { c: 1, r: 13, bad: '????', good: '42.5%', tone: 'yellow', m: true },
-  { c: 10, r: 12, bad: 'no borrar', good: 'Meta', tone: 'yellow', tilt: 2 },
-  { c: 11, r: 12, bad: '0', good: '105%', tone: 'red', off: 1 },
-  { c: 10, r: 13, bad: '#VALUE!', good: '98%', tone: 'red', hang: true },
-  { c: 11, r: 13, bad: '=VLOOKUP(', good: '✓ al día', tone: 'red', off: -1 },
+  { c: 10, r: 12, bad: 'no borrar', good: 'Errores', tone: 'yellow', tilt: 2 },
+  { c: 11, r: 12, bad: '0', good: '0', tone: 'red', off: 1 },
+  { c: 10, r: 13, bad: '#VALUE!', good: 'Estado', tone: 'red', hang: true },
+  { c: 11, r: 13, bad: '=VLOOKUP(', good: '✓ en vivo', tone: 'red', off: -1 },
+  { c: 0, r: 3, bad: 'digitl', good: 'Digital' },
+  { c: 1, r: 3, bad: '27500 aprox', good: '$27,500' },
+  { c: 10, r: 1, bad: 'vs ???', good: 'vs ant.' },
 ];
 
 const NOTES = [
@@ -59,6 +64,13 @@ const COLS = 'ABCDEFGHIJKL'.split('');
 const ROWS = 26;
 /** How tall each column gets while the sheet is a bar chart, before it floods the page. */
 const BARS = [0.26, 0.38, 0.32, 0.46, 0.4, 0.54, 0.5, 0.63, 0.58, 0.72, 0.8, 0.93];
+
+// Same condition as the inline script in scripts/postbuild-seo.mjs, which sets the layout of the
+// prerendered page before React arrives.
+const ROOMY = '(min-width: 900px) and (min-height: 620px)';
+const REDUCE = '(prefers-reduced-motion: reduce)';
+const matches = (query: string) => typeof window !== 'undefined' && window.matchMedia(query).matches;
+const useBeforePaint = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const refName = (i: number, shift: number) => `${COLS[CELLS[i].c]}${CELLS[i].r + shift + 1}`;
@@ -129,15 +141,18 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
   const money = (v: string) => (lang === 'es' ? v.replace('$', 'Q') : v);
   const ref = useRef<HTMLElement>(null);
   const dataRef = useRef<HTMLDivElement>(null);
-  const [cinema, setCinema] = useState(false);
-  const [still, setStill] = useState(true);
+  // Known before the first paint, so the pinned layout never swaps in under the visitor.
+  const [cinema, setCinema] = useState(() => matches(ROOMY) && !matches(REDUCE));
+  const [still, setStill] = useState(() => typeof window === 'undefined' || matches(REDUCE));
   const [stage, setStage] = useState(0);
   const [watched, setWatched] = useState(false);
+  /** The "select everything" drag plays once each time the messy sheet gets repaired. */
+  const [dragging, setDragging] = useState(false);
   const { live, fix } = useMondayLoop(!still && watched && stage === 0, dataRef, refName);
 
   useEffect(() => {
-    const roomy = window.matchMedia('(min-width: 900px) and (min-height: 620px)');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const roomy = window.matchMedia(ROOMY);
+    const reduce = window.matchMedia(REDUCE);
     const decide = () => {
       setCinema(roomy.matches && !reduce.matches);
       setStill(reduce.matches);
@@ -169,7 +184,7 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
     };
   }, []);
 
-  useEffect(() => {
+  useBeforePaint(() => {
     const el = ref.current;
     const sheet = el?.querySelector<HTMLElement>('.sh-window');
     if (!el || !sheet) return;
@@ -231,6 +246,10 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
   }, [cinema, lang]);
 
   const repaired = stage > 0;
+  useEffect(() => setDragging(repaired), [repaired]);
+  useEffect(() => {
+    if (stage === 3) setDragging(false);
+  }, [stage]);
   useEffect(() => {
     if (!repaired || !dataRef.current) return;
     const stops = Array.from(dataRef.current.querySelectorAll<HTMLElement>('.sh-cell')).map((el) =>
@@ -317,7 +336,7 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
                         <em className="bad" key={live.broke[i] ?? 0} data-broke={live.broke[i] ? '' : undefined}>
                           {live.text[i] ?? t(cell.bad)}
                         </em>
-                        <em className="good">{money(t(cell.good))}</em>
+                        <em className="good" key={lang}>{money(t(cell.good))}</em>
                       </span>
                     );
                   })}
@@ -330,7 +349,7 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
                   <MarkerStroke shape="circle" tone="red" delay={1700} eager className="sh-circle" />
                   <MarkerNote text={t('¿¡otra vez!?')} tone="red" delay={3300} eager className="sh-scrawl" />
                 </div>
-                <span className="sh-fill" aria-hidden="true" />
+                {dragging ? <span className="sh-fill" aria-hidden="true" onAnimationEnd={() => setDragging(false)} /> : null}
 
                 <div className="sh-plate">
                   <p className="sh-eyebrow">{t('Dashboards y reportes automáticos para pymes')}</p>

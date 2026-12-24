@@ -471,6 +471,7 @@ html{scroll-behavior:smooth}
 .leo .f-about p{color:var(--ash);font-size:14px;margin:14px 0 0;max-width:34ch}
 .leo .f-bot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;
   border-top:1px solid var(--rule);margin-top:44px;padding-top:24px}
+@media (max-width:1099px){.leo .f-bot{padding-right:84px}}
 .leo .f-bot p{margin:0;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .leo [data-rv]{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
 .leo [data-rv].in{opacity:1;transform:none}
