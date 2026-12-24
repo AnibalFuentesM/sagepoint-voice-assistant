@@ -14,7 +14,7 @@ export const ENGLISH: Record<string, string> = {
   '¿Quién borró la fórmula?': 'Who deleted the formula??',
   '¡NO tocar la columna F!': "DON'T touch column F!!",
   'Lunes 7:40 a. m.… sigo copiando y pegando': 'Monday 7:40 a.m.… still copying and pasting',
-  'empieza aquí': 'start here', 'ese soy yo': "that's me",
+  'empieza aquí': 'start here', 'ese soy yo': "that's me", 'no borrar': "don't delete",
   'Hoja1': 'Sheet1', 'Copia de Copia': 'Copy of Copy',
   'Baja y mira cómo se arregla sola': 'Scroll and watch it fix itself',
   'Los mismos números, cada lunes, sin que nadie copie y pegue': 'Same numbers, every Monday, nobody copying and pasting',

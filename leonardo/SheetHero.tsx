@@ -28,7 +28,7 @@ const CELLS: Cell[] = [
   { c: 1, r: 12, bad: '#REF!', good: '$15,300', tone: 'red', m: true },
   { c: 0, r: 13, bad: 'copia de copia', good: 'Margen', tone: 'grey', m: true },
   { c: 1, r: 13, bad: '????', good: '42.5%', tone: 'yellow', m: true },
-  { c: 10, r: 12, bad: 'NO BORRAR', good: 'Meta', tone: 'yellow' },
+  { c: 10, r: 12, bad: 'no borrar', good: 'Meta', tone: 'yellow' },
   { c: 11, r: 12, bad: '0', good: '105%', tone: 'red' },
   { c: 10, r: 13, bad: '#VALUE!', good: '98%', tone: 'red' },
   { c: 11, r: 13, bad: '=VLOOKUP(', good: '✓ al día', tone: 'red' },
@@ -55,6 +55,8 @@ type Props = {
 
 export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
   const t = (text: string) => translateLeo(lang, text);
+  // The Spanish cockpit shows quetzales, so the repaired sheet must too ("the same numbers").
+  const money = (v: string) => (lang === 'es' ? v.replace('$', 'Q') : v);
   const ref = useRef<HTMLElement>(null);
   const [cinema, setCinema] = useState(false);
   const [stage, setStage] = useState(0);
@@ -87,7 +89,8 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
       const span = rect.height - window.innerHeight;
       const p = span > 0 ? clamp01(-rect.top / span) : 0;
       el.style.setProperty('--flight-p', p.toFixed(3));
-      setStage(p < 0.1 ? 0 : p < 0.36 ? 1 : p < 0.62 ? 2 : 3);
+      setStage(p < 0.1 ? 0 : p < 0.36 ? 1 : p < 0.64 ? 2 : 3);
+      el.dataset.live = p >= 0.76 ? '1' : '0';
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(render);
@@ -151,7 +154,7 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
                       data-low={cell.r > 6 ? '' : undefined}
                     >
                       <em className="bad">{t(cell.bad)}</em>
-                      <em className="good">{t(cell.good)}</em>
+                      <em className="good">{money(t(cell.good))}</em>
                     </span>
                   ))}
                   <svg className="sh-circle" viewBox="0 0 220 90" preserveAspectRatio="none">
