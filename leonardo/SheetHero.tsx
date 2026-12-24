@@ -1,6 +1,6 @@
 import React, { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import HeroCockpit from './HeroCockpit';
-import HeroStory, { type Landing } from './HeroStory';
+import HeroStory, { fileWidth, type Landing } from './HeroStory';
 import CtaReassure from './CtaReassure';
 import { MarkerNote, MarkerStroke } from './Marker';
 import { useMondayLoop, type Box } from './useMondayLoop';
@@ -220,12 +220,10 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
         return { x: x - from.x, y: y - from.y, w: node.offsetWidth, h: node.offsetHeight };
       };
       const [k0, k1, k2] = Array.from(cockpit.querySelectorAll<HTMLElement>('.leo-cockpit-kpi-val')).map(at);
-      const chart = at(cockpit.querySelector<HTMLElement>('.leo-cockpit-chart-wrap')!);
-      const bar = (i: number) => ({ x: chart.x + chart.w * (0.12 + i * 0.3), y: chart.y + chart.h * 0.45, w: chart.w * 0.2, h: 34 });
-      setLanding({ kpi0: k0, kpi1: k1, kpi2: k2, chart0: bar(0), chart1: bar(1), chart2: bar(2) });
+      setLanding({ kpi0: k0, kpi1: k1, kpi2: k2, branches: at(cockpit.querySelector<HTMLElement>('.leo-cockpit-branch')!) });
 
       const big = home(sheet);
-      const scale = Math.min(pane.clientWidth * 0.5, 390) / sheet.offsetWidth;
+      const scale = fileWidth(pane.clientWidth) / sheet.offsetWidth;
       el.style.setProperty('--to-x', `${(from.x + pane.clientWidth * 0.01 - big.x).toFixed(1)}px`);
       el.style.setProperty('--to-y', `${(from.y + pane.clientHeight * 0.05 - big.y).toFixed(1)}px`);
       el.style.setProperty('--to-s', scale.toFixed(4));
@@ -327,7 +325,7 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
                     </span>
                   ) : null}
                   <MarkerStroke shape="circle" tone="red" delay={1700} eager className="sh-circle" />
-                  <MarkerNote text={t('¿¡otra vez!?')} tone="red" delay={3300} eager className="sh-scrawl" />
+                  <MarkerNote text={t('¿otra vez?')} tone="red" delay={3300} eager className="sh-scrawl" />
                 </div>
 
                 <div className="sh-plate">
@@ -375,7 +373,7 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
           </div>
         </div>
 
-        <p className="sh-hint" aria-hidden="true">{t('Baja y mira cómo se arregla sola')} <i>↓</i></p>
+        <p className="sh-hint" aria-hidden="true">{t('Baja y mira cómo lo arreglamos')} <i>↓</i></p>
 
         <div className="st">
           <div className="st-in">
@@ -397,7 +395,7 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
 
         <div className="cockpit-landing sh-landing">
           <div {...act(3)}>
-            <p className="st-when">{t('14 días después, lunes, 7:00 am')}</p>
+            <p className="st-when">{t('Unas semanas después, lunes, 7:00 am')}</p>
             <p className="st-say">{t('Un solo total, listo antes que tu café.')}</p>
             <p className="st-why">{t('El dashboard se actualizó solo. Nadie copió, nadie pegó y todos ven los mismos números.')}</p>
             <a className="pill pill--fill" {...bookLink} onClick={onBook}>

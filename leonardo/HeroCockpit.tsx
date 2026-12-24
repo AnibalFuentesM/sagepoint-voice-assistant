@@ -141,7 +141,8 @@ function KpiBox({ label, value, prev, spark, isCurrency, isPercent, tVs, tVsLong
     pos = diff <= 0;
   }
 
-  const pct = Math.abs(diff / prev) * 100;
+  // A margin moves in points; a percentage of a percentage would overstate it.
+  const change = isPercent ? `${Math.abs(diff).toFixed(1)} pts` : `${(Math.abs(diff / prev) * 100).toFixed(1)}%`;
   const arrow = diff >= 0 ? '↑' : '↓';
   
   const srAction = diff >= 0 
@@ -165,8 +166,8 @@ function KpiBox({ label, value, prev, spark, isCurrency, isPercent, tVs, tVsLong
       </div>
       <div className="leo-cockpit-kpi-bot">
         <div className="leo-cockpit-kpi-var" data-pos={pos}>
-          <span aria-hidden="true">{arrow} {pct.toFixed(1)}%</span>
-          <span className="vh">{srAction} {pct.toFixed(1)}% {tVsLong}</span>
+          <span aria-hidden="true">{arrow} {change}</span>
+          <span className="vh">{srAction} {change} {tVsLong}</span>
           <span aria-hidden="true">{tVs}</span>
         </div>
         <svg width="60" height="20" viewBox="0 0 60 20" className="leo-cockpit-spark" data-pos={pos} aria-hidden="true">

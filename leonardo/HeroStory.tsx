@@ -24,14 +24,14 @@ type Row = {
   to?: number;
   /** A rival total: it joins the real one and disappears into it. */
   merges?: boolean;
-  /** Where it lands in the cockpit: a KPI card, or the chart. */
-  lands?: 'kpi0' | 'kpi1' | 'kpi2' | 'chart0' | 'chart1' | 'chart2';
+  /** Where it lands in the cockpit: a KPI card, or the branch filter. */
+  lands?: 'kpi0' | 'kpi1' | 'kpi2' | 'branches';
 };
 
 const ROWS: Row[] = [
-  { id: 'north', file: 0, line: 0, bad: ['norte', '45000'], good: ['Norte', '$45,000'], to: 0, lands: 'chart0' },
-  { id: 'south', file: 0, line: 1, bad: ['SUR', '#REF!'], good: ['Sur', '$52,000'], to: 1, lands: 'chart1' },
-  { id: 'digital', file: 1, line: 0, bad: ['digitl', '27.500,00'], good: ['Digital', '$27,500'], to: 2, lands: 'chart2' },
+  { id: 'north', file: 0, line: 0, bad: ['norte', '45000'], good: ['Norte', '$45,000'], to: 0, lands: 'branches' },
+  { id: 'south', file: 0, line: 1, bad: ['SUR', '#REF!'], good: ['Sur', '$52,000'], to: 1, lands: 'branches' },
+  { id: 'digital', file: 1, line: 0, bad: ['digitl', '27.500,00'], good: ['Digital', '$27,500'], to: 2, lands: 'branches' },
   { id: 'copy', file: 1, line: 1, bad: ['norte (2)', '45000'] },
   { id: 'margin', file: 2, line: 0, bad: ['margen??', '#DIV/0!'], good: ['Margen', '42.5%'], to: 4, lands: 'kpi1' },
   { id: 'overdue', file: 2, line: 1, bad: ['por cobrar', '15300'], good: ['Vencido', '$15,300'], to: 5, lands: 'kpi2' },
@@ -49,13 +49,16 @@ const FILES = [
 type Rect = { x: number; y: number; w: number; h: number; r?: number };
 export type Landing = Partial<Record<NonNullable<Row['lands']>, Rect>>;
 
+/** A file beside its caption (large screens). SheetHero shrinks the big sheet to this. */
+export const fileWidth = (W: number) => Math.min(W * (W < 720 ? 0.46 : 0.5), 390);
+
 /** Where everything goes for a pane of this size. `tight` is the single-column phone layout. */
 function plan(W: number, H: number) {
   const tight = W < 560;
   const line = tight ? Math.max(21, Math.min(34, H * 0.066)) : 40;
   // Title bar of a file; also set as --head for its styles.
   const head = tight && H < 400 ? 28 : 36;
-  const w = tight ? Math.min(W * 0.76, 300) : Math.min(W * 0.5, 390);
+  const w = tight ? Math.min(W * 0.76, 300) : fileWidth(W);
   const h = head + line * 3 + 10;
   const files: Rect[] = tight
     ? [
@@ -207,7 +210,7 @@ export default function HeroStory({ lang, scene, landing, still, paneRef }: Prop
         {ROWS.map((row, i) => (
           <div
             key={row.id}
-            className={`st-row${row.id.startsWith('total') ? ' is-total' : ''}${row.merges ? ' merges' : ''}${row.good ? '' : ' drops'}`}
+            className={`st-row${row.id.startsWith('total') ? ' is-total' : ''}${row.merges ? ' merges' : ''}${row.good || row.merges ? '' : ' drops'}`}
             style={{ ...place(row), '--i': i, '--f': row.file, '--to': row.to ?? 0 } as React.CSSProperties}
             data-broken={/#/.test(row.bad[1]) ? '' : undefined}
           >

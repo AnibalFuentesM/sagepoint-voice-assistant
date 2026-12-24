@@ -83,7 +83,7 @@
 @keyframes shFade{from{opacity:0}}
 .leo .sh-circle{left:calc(100% / 12 - 18px);top:calc(12 * 100% / 15 - 10px);
   width:calc(100% / 12 + 36px);height:calc(100% / 15 + 20px);z-index:3;transition:opacity .35s}
-.leo .sh-scrawl{position:absolute;left:calc(200% / 12 + 22px);top:calc(12 * 100% / 15 - 8px);z-index:3;transition:opacity .35s}
+.leo .sh-scrawl{position:absolute;left:calc(200% / 12 + 30px);top:calc(12 * 100% / 15 - 8px);z-index:3;transition:opacity .35s}
 
 /* --- headline block, typed into merged cells C4:J12 --- */
 .leo .sh-plate{position:absolute;left:calc(200% / 12);right:calc(200% / 12);top:calc(3 * 100% / 15);bottom:calc(3 * 100% / 15);
@@ -147,7 +147,7 @@
 @media (min-width:900px) and (max-width:1180px){
   .leo .sh-cell{font-size:11px;letter-spacing:-.01em}
   .leo .sh-cell em{left:5px;right:3px}
-  .leo .sh-scrawl{left:calc(200% / 12 + 6px);top:calc(13.2 * 100% / 15)}
+  .leo .sh-scrawl{left:calc(200% / 12 + 14px);top:calc(13.2 * 100% / 15)}
 }
 
 /* --- sheet tabs --- */
@@ -184,7 +184,7 @@
   .leo .sh-plate{left:0;right:0;padding:104px 14px 120px!important}
   .leo .sh-h1{font-size:clamp(30px,9vw,44px)}
   .leo .sh-circle{left:calc(100% / 6 - 12px);width:calc(100% / 6 + 24px)}
-  .leo .sh-scrawl{left:calc(100% / 3 + 8px);font-size:22px}
+  .leo .sh-scrawl{left:calc(100% / 3 + 18px);font-size:22px}
   .leo .sh-note{width:150px;font-size:20px}
   .leo .sh-paper{padding:18px 12px 14px}
   .leo .note--a{right:8px;top:8px!important}
