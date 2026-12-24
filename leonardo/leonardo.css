@@ -532,19 +532,19 @@ html{scroll-behavior:smooth}
 
 .leo .hero-chips{position:absolute;inset:0;z-index:4;pointer-events:none;
   opacity:calc(1 - var(--flight-p,0) * 6)}
-.leo .chip{position:absolute;font-family:var(--f-ui);text-transform:none;letter-spacing:0;display:flex;align-items:center;gap:9px;padding:10px 15px;border-radius:14px;
+.leo .hero-chips .chip{position:absolute;font-family:var(--f-ui);text-transform:none;letter-spacing:0;display:flex;align-items:center;gap:9px;padding:10px 15px;border-radius:14px;
   font-size:12.5px;color:#c9d6d2;white-space:nowrap;
   background:linear-gradient(180deg,rgba(27,35,34,.78),rgba(12,17,16,.78));
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   box-shadow:0 0 0 1px rgba(243,240,232,.10),0 18px 40px rgba(0,0,0,.55);
   animation:leo-float 9s ease-in-out infinite}
-.leo .chip i{width:8px;height:8px;border-radius:99px;background:var(--c,var(--mint));box-shadow:0 0 10px var(--c,var(--mint));flex:none}
-.leo .chip b{color:var(--bone);font-weight:700;font-variant-numeric:tabular-nums}
-.leo .chip em{font-style:normal;color:var(--mint);font-weight:600;font-size:11.5px}
-.leo .chip--a{left:6%;top:27%;--c:var(--mint)}
-.leo .chip--b{right:7%;top:23%;--c:var(--arc);animation-delay:-3s}
-.leo .chip--c{left:9%;bottom:20%;--c:var(--violet);animation-delay:-5s}
-.leo .chip--d{right:6%;bottom:24%;--c:var(--amber);animation-delay:-7s}
+.leo .hero-chips .chip i{width:8px;height:8px;border-radius:99px;background:var(--c,var(--mint));box-shadow:0 0 10px var(--c,var(--mint));flex:none}
+.leo .hero-chips .chip b{color:var(--bone);font-weight:700;font-variant-numeric:tabular-nums}
+.leo .hero-chips .chip em{font-style:normal;color:var(--mint);font-weight:600;font-size:11.5px}
+.leo .hero-chips .chip--a{left:3.5%;top:27%;--c:var(--mint)}
+.leo .hero-chips .chip--b{right:7%;top:23%;--c:var(--arc);animation-delay:-3s}
+.leo .hero-chips .chip--c{left:9%;bottom:20%;--c:var(--violet);animation-delay:-5s}
+.leo .hero-chips .chip--d{right:6%;bottom:24%;--c:var(--amber);animation-delay:-7s}
 @keyframes leo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @media (max-width:1180px){.leo .hero-chips{display:none}}
 
@@ -582,5 +582,5 @@ html{scroll-behavior:smooth}
 .leo .pill--fill:hover{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 10px 34px rgba(99,230,190,.35)}
 
 @media (prefers-reduced-motion:reduce){
-  .leo .hero-h1 em,.leo .closer .disp em,.leo .chip,.leo .prow--lead,.leo .pill--fill::after{animation:none}
+  .leo .hero-h1 em,.leo .closer .disp em,.leo .hero-chips .chip,.leo .prow--lead,.leo .pill--fill::after{animation:none}
 }

@@ -49,7 +49,7 @@ export default function ProofBand({ lang }: { lang: LeoLanguage }) {
   }, [lang]);
 
   return (
-    <section className="proof-band" ref={ref} aria-label={t('Lo que garantizamos')}>
+    <section className="proof-band" ref={ref} aria-label={t('Nuestros compromisos')}>
       <div className="wrap proof-grid">
         {STATS.map((s) => (
           <div className={`proof proof--${s.tone}`} key={s.label}>

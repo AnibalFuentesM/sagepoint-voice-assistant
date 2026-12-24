@@ -587,10 +587,10 @@ export default function LeonardoHome() {
             </div>
 
             <div className="hero-chips" aria-hidden="true">
-              <span className="chip chip--a"><i />{t("Ventas netas")} <b>$124,500</b> <em>▲ 11.2%</em></span>
+              <span className="chip chip--a"><i />{t("Ventas netas")} <b>{lang === 'es' ? 'Q' : '$'}124,500</b> <em>▲ 11.2%</em></span>
               <span className="chip chip--b"><i />{t("Margen bruto")} <b>42.5%</b></span>
               <span className="chip chip--c"><i />{t("Reporte del lunes enviado solo")} <b>7:00 AM</b></span>
-              <span className="chip chip--d"><i />{t("Alerta: cuentas vencidas")} <b>$15,300</b></span>
+              <span className="chip chip--d"><i />{t("Alerta: cuentas vencidas")} <b>{lang === 'es' ? 'Q' : '$'}15,300</b></span>
             </div>
 
             <div className="cockpit-landing" ref={landingRef}><HeroCockpit lang={lang} /></div>

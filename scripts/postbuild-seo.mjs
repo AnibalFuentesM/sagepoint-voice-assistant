@@ -18,6 +18,7 @@ const paired = path => {
   if (path === '/servicios/' || path === '/en/services/') return [{ lang: 'es', path: '/servicios/' }, { lang: 'en', path: '/en/services/' }];
   return [{ lang: getLang(path), path }];
 };
+organization.image = `${site}/og-en.png`;
 const SHARE_ALT = {
   en: 'Sagepoint: your sales, margin and cash in one live dashboard',
   es: 'Sagepoint: tus ventas, margen y cobros en un solo dashboard',

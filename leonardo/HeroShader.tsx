@@ -129,7 +129,10 @@ export default function HeroShader({ className = '', intensity = 1 }: { classNam
       io.disconnect();
       document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('resize', onResize);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      gl.deleteProgram(prog);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      gl.deleteBuffer(buf);
     };
   }, [intensity]);
 
