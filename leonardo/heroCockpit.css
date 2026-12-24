@@ -13,18 +13,6 @@
   pointer-events: auto;
 }
 
-.leo .flight[data-cinema="on"] .leo-cockpit {
-  --p: var(--flight-p, 0);
-  opacity: max(0, calc((var(--p) - 0.7) * 3.333));
-  transform: translateY(calc((1 - var(--p)) * 40px)) scale(calc(0.95 + var(--p) * 0.05));
-  will-change: transform, opacity;
-}
-
-.leo .flight[data-cinema="off"] .leo-cockpit {
-  opacity: 1;
-  transform: none;
-}
-
 .leo .leo-cockpit-top {
   display: flex;
   justify-content: space-between;

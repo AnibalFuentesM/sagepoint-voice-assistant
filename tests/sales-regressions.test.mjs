@@ -246,10 +246,10 @@ test('local production preview serves the matching initial HTML', async () => {
 
 test('hidden hero cockpit does not block the hero buttons on desktop', () => {
   // The cockpit overlays the hero CTAs while it is still transparent; it must let clicks through.
-  // The spreadsheet hero keeps the cockpit click-through until it has landed (stage 3).
-  const css = readFileSync('leonardo/sheetHero.css', 'utf8');
+  // The story keeps the cockpit click-through until its numbers have landed (scene 3).
+  const css = readFileSync('leonardo/heroStory.css', 'utf8');
   assert.match(css, /\[data-cinema="on"\]:not\(\[data-live="1"\]\) \.leo-cockpit\{pointer-events:none\}/);
-  assert.match(css, /\.sh-landing\{[^}]*pointer-events:none/);
+  assert.match(css, /\[data-cinema=\"on\"\] :is\(\.st,\.sh-landing\)\{[^}]*pointer-events:none/);
 });
 
 test('analytics bootstrap queues gtag Arguments, preserving event name and parameters', async () => {

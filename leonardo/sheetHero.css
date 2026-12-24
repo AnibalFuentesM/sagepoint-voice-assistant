@@ -1,13 +1,12 @@
-/* Hero: the Monday spreadsheet that repairs itself. Stages 0 messy → 1 fixed → 2 dark → 3 cockpit. */
+/* Hero, first screen: the Monday spreadsheet that breaks by itself. The scenes that follow are in heroStory.css. */
 @property --fold{syntax:'<length>';inherits:true;initial-value:0px}
-@property --gl{syntax:'<color>';inherits:true;initial-value:#e1dfd6}
 .leo .sheet-hero{
   --paper:#f6f5f0;--gl:#e1dfd6;--head:#ecebe4;--ink:#121614;--red:#e5484d;--hl:#ffe45c;--xl:#1f7a4d;
   --hand:'Caveat','Comic Sans MS',cursive;
-  position:relative;padding:0;background:var(--black);transition:--gl .5s ease;
+  position:relative;padding:0;background:var(--black);
 }
 .leo .sheet-hero.flight{height:auto}
-.leo .sheet-hero.flight[data-cinema="on"]{height:320vh}
+.leo .sheet-hero.flight[data-cinema="on"]{height:400vh}
 .leo .sh-stage{position:relative;padding:84px var(--gutter) 28px;display:flex;flex-direction:column;align-items:center}
 .leo .sheet-hero[data-cinema="on"] .sh-stage{position:sticky;top:0;height:100svh;overflow:hidden}
 
@@ -22,7 +21,6 @@
 .leo .sh-dots i:nth-child(2){background:#febc2e}.leo .sh-dots i:nth-child(3){background:#28c840}
 .leo .sh-file{position:relative;font-weight:600;flex:1;text-align:center}
 .leo .sh-file b{font-weight:600;transition:opacity .5s}
-.leo .sh-file-good{position:absolute;inset:0;opacity:0}
 .leo .sh-ro{font-size:11px;color:#66665e;white-space:nowrap}
 .leo .sh-fx{display:flex;align-items:center;gap:12px;padding:6px 14px;border-bottom:1px solid var(--gl);
   font-family:var(--f-mono);font-size:12px;background:#fbfaf6;transition:background .7s,border-color .7s}
@@ -41,13 +39,6 @@
 .leo .sh-cells{position:relative;flex:1;--rh:calc(100% / 15);
   background-image:linear-gradient(to right,var(--gl) 1px,transparent 1px),linear-gradient(to bottom,var(--gl) 1px,transparent 1px);
   background-size:calc(100% / 12) calc(100% / 15);transition:opacity .6s;cursor:cell}
-
-/* --- columns that grow into bars, then flood the sheet dark (--grow and --flood follow the scroll) --- */
-.leo .sh-bars{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr);overflow:hidden}
-.leo .sh-bars i{transform-origin:50% 100%;border-right:1px solid var(--gl);background:rgba(99,230,190,.5);
-  --mine:clamp(0,calc(var(--grow,0) * 1.9 - var(--i) * .08),1);
-  transform:scaleY(calc(var(--h) * var(--mine) + (1 - var(--h) * var(--mine)) * var(--flood,0)));
-  transition:background .5s ease,transform .18s linear}
 
 /* --- messy cells --- */
 .leo .sh-data{position:absolute;inset:0;transition:opacity .6s}
@@ -90,11 +81,6 @@
 .leo .sh-pick--carlos b{position:absolute;left:-2px;bottom:100%;padding:2px 7px 3px;border-radius:4px 4px 4px 0;background:#d6336c;color:#fff;
   font-size:11px;font-weight:600;line-height:1.2;white-space:nowrap}
 @keyframes shFade{from{opacity:0}}
-/* the selection dragged over the whole sheet when it gets repaired */
-.leo .sh-fill{position:absolute;inset:0;z-index:4;pointer-events:none;border:2px solid var(--xl);background:rgba(31,122,77,.08);opacity:0;
-  animation:shDrag 1.15s cubic-bezier(.45,0,.3,1)}
-@keyframes shDrag{0%{opacity:1;inset:0 91.6% 93.3% 0}78%{opacity:1;inset:0}100%{opacity:0;inset:0}}
-
 .leo .sh-circle{left:calc(100% / 12 - 18px);top:calc(12 * 100% / 15 - 10px);
   width:calc(100% / 12 + 36px);height:calc(100% / 15 + 20px);z-index:3;transition:opacity .35s}
 .leo .sh-scrawl{position:absolute;left:calc(200% / 12 + 22px);top:calc(12 * 100% / 15 - 8px);z-index:3;transition:opacity .35s}
@@ -113,6 +99,7 @@
   transition:color .7s,background-size .6s;background-repeat:no-repeat;background-size:100% 100%;
   animation:shSwipe .9s cubic-bezier(.6,0,.3,1) .5s backwards}
 @keyframes shSwipe{from{background-size:0 100%}}
+@media (min-width:900px) and (max-height:720px){.leo .sh-h1{font-size:min(4.6vw,7.2vh)}.leo .sh-plate{gap:11px}}
 .leo .sh-sub{margin:0;max-width:52ch;font-size:clamp(14.5px,1.15vw,17px);line-height:1.5;text-wrap:balance;color:#45504c;transition:color .35s ease .12s}
 .leo .sh-cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .leo .pill--ink{background:var(--ink);color:#f6f5f0;transition:background .5s,color .5s}
@@ -121,11 +108,9 @@
 .leo .pill--line:hover{border-color:var(--xl);color:var(--xl)}
 .leo .sheet-hero .ctareassure{margin-top:4px!important;color:#5d6862!important}
 .leo .sheet-hero .ctareassure svg{stroke:var(--xl)}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .ctareassure{color:var(--ash)!important}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .ctareassure svg{stroke:var(--mint)}
 
 /* --- sticky notes: slapped on one by one, a corner that lifts, and a peel from that corner --- */
-.leo .sh-note{--fold:9px;position:absolute;z-index:7;margin:0;width:min(190px,15.8%);font-family:var(--hand);font-weight:700;
+.leo .sh-note{--fold:9px;position:absolute;z-index:7;margin:0;width:min(190px,15.8%);font-family:var(--hand);font-weight:500;
   font-size:clamp(17px,1.8vw,25px);line-height:1.05;color:#2b2a22;--note:#ffe970;--back:#e3c94a;cursor:grab;user-select:none;
   filter:drop-shadow(0 1px 1px rgba(0,0,0,.1)) drop-shadow(0 12px 12px rgba(0,0,0,.2));transform-origin:12% 0;
   transition:--fold .38s ease-out calc(var(--i) * 150ms),transform .75s cubic-bezier(.6,-.15,.8,.6) calc(var(--i) * 150ms + .26s),
@@ -145,65 +130,25 @@
 .leo .note--b{left:calc(100% / 12 * .3);top:calc(100% / 15 * 4.4);transform:rotate(-6deg);--note:#ffb3c7;--back:#e98ba4;width:min(170px,14.4%)}
 .leo .note--c{right:calc(100% / 12 * .15);bottom:calc(100% / 15 * 3.6);transform:rotate(-3deg);--note:#bfe8ff;--back:#8dc6e6;width:min(200px,16.2%)}
 
-.leo .sh-hint{margin:12px 0 0;font-family:var(--hand);font-weight:700;font-size:24px;color:#cfd8d4;transition:opacity .4s}
+.leo .sh-hint{margin:12px 0 0;font-family:var(--hand);font-weight:500;font-size:24px;color:#cfd8d4;transition:opacity .4s}
 .leo .sh-hint i{display:inline-block;font-style:normal;animation:shNod 1.5s ease-in-out infinite}
 @keyframes shNod{50%{translate:0 6px}}
-.leo .sh-landing{display:flex;flex-direction:column;align-items:center}
-.leo .sh-caption{margin:0 0 12px;font-family:var(--hand);font-weight:700;font-size:26px;color:var(--mint);text-align:center}
-
-/* --- stage ≥ 1: the sheet repairs itself (one clicked cell does the same on its own) --- */
-.leo .sheet-hero:not([data-stage="0"]) .sh-cell{background:transparent;box-shadow:none;transform:none;rotate:0deg;animation:none;cursor:cell;
-  transition:background .3s ease var(--d),rotate .4s ease var(--d),transform .6s cubic-bezier(.5,-.3,.3,1.3) var(--d)}
-.leo .sheet-hero:not([data-stage="0"]) .sh-cell em{transition-delay:var(--d)}
+/* --- a clicked error --- */
 .leo .sh-cell.is-fixed{background:#d9f3e4;rotate:0deg;transform:translateY(calc(var(--dr,0) * 100%))}
-.leo :is(.sheet-hero:not([data-stage="0"]) .sh-cell,.sh-cell.is-fixed) .bad{opacity:0;transform:translateY(-9px)}
-.leo :is(.sheet-hero:not([data-stage="0"]) .sh-cell,.sh-cell.is-fixed) .good{opacity:1;transform:none}
-.leo .sheet-hero:not([data-stage="0"]) :is(.sh-circle,.sh-scrawl,.sh-hint){opacity:0}
-.leo .sheet-hero:not([data-stage="0"]) .sh-note{--fold:118px;pointer-events:none;opacity:0;
-  animation:shStick .42s cubic-bezier(.3,1.5,.5,1) calc(var(--i) * 260ms + .9s) backwards}
-.leo .sheet-hero:not([data-stage="0"]) .note--a{transform:translate(16vw,-95vh) rotate(48deg)}
-.leo .sheet-hero:not([data-stage="0"]) .note--b{transform:translate(-22vw,-90vh) rotate(-64deg)}
-.leo .sheet-hero:not([data-stage="0"]) .note--c{transform:translate(20vw,-110vh) rotate(-40deg)}
-.leo .sheet-hero:not([data-stage="0"]) .sh-sel em{background-size:0 100%}
+.leo .sh-cell.is-fixed .bad{opacity:0;transform:translateY(-9px)}
+.leo .sh-cell.is-fixed .good{opacity:1;transform:none}
 
-/* --- stage ≥ 2: paper becomes the dark dashboard --- */
-.leo .sheet-hero[data-stage="2"],.leo .sheet-hero[data-stage="3"]{--gl:rgba(243,240,232,.06)}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-window{background:#0a0f0e;color:var(--bone);box-shadow:0 0 0 1px rgba(243,240,232,.1),0 40px 90px rgba(0,0,0,.6)}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-title{background:#0e1413}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-ro{color:var(--ash)}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-fx{background:#0c1211;color:var(--mint)}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-file-bad{opacity:0}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-file-good{opacity:1}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) :is(.sh-cols,.sh-rows){background:#0c1211;opacity:.5}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-cell .good{color:var(--mint)}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-bars i{background:#0a0f0e}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-sel em{color:var(--mint)}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-sub{color:#b9c6c2}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-eyebrow{color:var(--ash)}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .pill--ink{background:var(--bone);color:#05100d}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .pill--line{border-color:var(--rule);color:var(--bone)}
-.leo :is(.sheet-hero[data-stage="2"],.sheet-hero[data-stage="3"]) .sh-tabs{opacity:0}
-
-/* --- stage 3: the cockpit lands --- */
-.leo .sheet-hero[data-stage="3"] .sh-plate{transform:translateY(var(--lift,-34%)) scale(var(--shrink,.8))}
-.leo .sh-plate :is(.sh-sub,.sh-cta,.ctareassure,.sh-eyebrow){transition:opacity .4s,color .7s}
-.leo .sheet-hero[data-stage="3"] .sh-plate :is(.sh-sub,.sh-cta,.ctareassure,.sh-eyebrow){opacity:0;pointer-events:none}
-.leo .sheet-hero[data-stage="3"] .sh-data{opacity:.25}
-.leo .sheet-hero[data-cinema="on"] .sh-landing{position:absolute;left:var(--gutter);right:var(--gutter);bottom:34px;z-index:6;pointer-events:none}
-.leo .sheet-hero[data-cinema="on"] .sh-caption{opacity:max(0,calc((var(--flight-p) - .66) * 5))}
-.leo .sheet-hero[data-cinema="on"] .sh-landing .leo-cockpit{opacity:min(1,max(0,calc((var(--flight-p) - .66) * 5)))}
-.leo .sheet-hero[data-cinema="on"]:not([data-stage="3"]) .leo-cockpit{visibility:hidden}
-.leo .sheet-hero[data-cinema="on"][data-live="1"] .leo-cockpit{pointer-events:auto}
-.leo .sheet-hero[data-cinema="on"]:not([data-live="1"]) .leo-cockpit{pointer-events:none}
-
-/* narrow columns: keep every repaired value whole, and the scribble away from the buttons */
+/* --- leaving: the camera pulls back and this sheet becomes the first of three files --- */
+.leo .sheet-hero[data-cinema="on"] .sh-window{transform-origin:0 0;transition:transform .95s cubic-bezier(.65,0,.2,1),opacity .3s ease,visibility 0s}
+.leo .sheet-hero[data-cinema="on"]:not([data-scene="0"]) .sh-window{transform:translate(var(--to-x,0),var(--to-y,0)) scale(var(--to-s,.3)) rotate(-3deg);
+  opacity:0;visibility:hidden;pointer-events:none;transition:transform .95s cubic-bezier(.65,0,.2,1),opacity .3s ease .6s,visibility 0s .95s}
+.leo .sheet-hero:not([data-scene="0"]) .sh-hint{opacity:0}
+/* narrow columns: the scribble stays away from the buttons */
 @media (min-width:900px) and (max-width:1180px){
   .leo .sh-cell{font-size:11px;letter-spacing:-.01em}
   .leo .sh-cell em{left:5px;right:3px}
-  .leo .sh-scrawl{left:calc(200% / 12 + 6px);top:calc(13.2 * 100% / 15);font-size:21px}
+  .leo .sh-scrawl{left:calc(200% / 12 + 6px);top:calc(13.2 * 100% / 15)}
 }
-@media (min-width:900px) and (max-height:820px){.leo .sheet-hero[data-cinema="on"] .leo-cockpit{zoom:.84}}
-@media (min-width:900px) and (max-height:720px){.leo .sheet-hero[data-cinema="on"] .leo-cockpit{zoom:.74}}
 
 /* --- sheet tabs --- */
 .leo .sh-tabs{display:flex;align-items:stretch;gap:2px;padding:0 0 0 52px;background:var(--head);border-top:1px solid var(--gl);
@@ -220,15 +165,12 @@
 .leo .sheet-hero[data-cinema="off"] .sh-rows{contain:size;grid-template-rows:none;grid-auto-rows:30px;overflow:hidden}
 .leo .sheet-hero[data-cinema="off"] .sh-plate{position:relative;inset:auto;padding:120px 0 150px;margin:0 auto;max-width:760px}
 .leo .sheet-hero[data-cinema="off"] .sh-circle{top:auto;bottom:calc(2 * 30px - 10px);height:50px}
-.leo .sheet-hero[data-cinema="off"] .sh-bars i{transition:background .5s ease,transform .1s linear}
 .leo .sheet-hero[data-cinema="off"] .sh-scrawl{top:auto;bottom:calc(2 * 30px - 6px)}
 .leo .sheet-hero[data-cinema="off"] .note--a{top:12px}
 .leo .sheet-hero[data-cinema="off"] .note--b{top:auto;bottom:118px}
 .leo .sheet-hero[data-cinema="off"] .note--c{bottom:100px}
 .leo .sheet-hero[data-cinema="off"] .sh-hint{display:none}
 .leo .sheet-hero[data-cinema="on"] .sh-rows span:nth-child(n+16){display:none}
-.leo .sheet-hero[data-cinema="off"] .sh-landing{width:100%;margin-top:34px}
-.leo .sheet-hero[data-cinema="off"] .sh-caption{margin-bottom:12px}
 @media (max-width:899px){
   .leo .sh-stage{padding:78px 12px 20px}
   .leo .sh-cols{grid-template-columns:30px repeat(6,1fr)}
@@ -238,8 +180,6 @@
   .leo .sh-cell{left:calc(var(--c) * 100% / 6);width:calc(100% / 6);font-size:11px}
   .leo .sh-cell:not(.sh-cell--m){display:none}
   .leo .sh-cell em{left:4px;right:2px}
-  .leo .sh-bars{grid-template-columns:repeat(6,1fr)}
-  .leo .sh-bars i:nth-child(odd){display:none}
   .leo .sh-cell--wide{width:calc(100% / 3)}
   .leo .sh-plate{left:0;right:0;padding:104px 14px 120px!important}
   .leo .sh-h1{font-size:clamp(30px,9vw,44px)}
@@ -253,10 +193,6 @@
   .leo .sh-fx-v{font-size:11px}
   .leo .sh-tabs{padding-left:34px;overflow:hidden}
   .leo .sh-tabs span{padding:6px 9px;white-space:nowrap}
-  .leo .sh-caption{font-size:21px;margin:0 0 12px!important}
 }
-/* the cockpit's own bars rise as it lands: the columns end up as this chart */
-.leo .sheet-hero[data-cinema="on"] .leo-cockpit-rect{transform-box:fill-box;transform-origin:50% 100%;
-  transform:scaleY(clamp(0,calc((var(--flight-p) - .7) * 7),1))}
 @media (max-width:380px){.leo .sh-cell{font-size:10px;letter-spacing:-.02em}}
 @media (prefers-reduced-motion:reduce){.leo .sheet-hero :is(*,*::after){transition:none!important;animation:none!important}}

@@ -1,61 +1,35 @@
-/* Hand-drawn marker notes used across the page (Anibal's annotations). See Marker.tsx. */
+/* Fine-ink annotations used across the page (Anibal's notes). See Marker.tsx. */
 .leo .mk-wrap{position:relative;display:inline-block}
 .leo .mk{--ink-c:var(--mint);display:block;pointer-events:none;letter-spacing:0;text-transform:none}
 .leo .mk--copper{--ink-c:var(--copper)}
-.leo .mk--red{--ink-c:#e5484d}
-.leo .mk--ink{--ink-c:#17201c}
-.leo .mk>svg:not(.mk-pen){position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.leo .mk path[data-stroke]{fill:none;stroke:var(--ink-c);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;
-  stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
-.leo .mk[data-ink="done"] path[data-stroke]{stroke-dashoffset:0!important;opacity:1!important}
-.leo .mk[data-ink="dry"] path[data-stroke]{stroke-dashoffset:1!important;opacity:0!important}
-
-/* the pen: a fat marker with the white sticker outline of the Sagepoint stickers */
-.leo .mk-pen{position:absolute;left:0;top:0;width:58px;height:58px;margin:-54px 0 0 -4px;overflow:visible;opacity:0;z-index:4;
-  filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));transition:opacity .22s ease}
-.leo .mk[data-ink="drawing"] .mk-pen{opacity:1}
-.leo .mk[data-ink="done"] .mk-pen{transition:opacity .4s ease .12s,margin .5s ease .12s;margin:-74px 0 0 12px}
-.leo .mk-pen-halo path{fill:#fff;stroke:#fff;stroke-width:7;stroke-linejoin:round}
-.leo .mk-pen-tip,.leo .mk-pen-cap{fill:var(--ink-c)}
-.leo .mk-pen-body{fill:#1c2523}
-.leo .mk-pen-shine{fill:none;stroke:rgba(255,255,255,.4);stroke-width:3;stroke-linecap:round}
+.leo .mk--red{--ink-c:#d3343b}
+.leo .mk>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.leo .mk path{fill:var(--ink-c)}
+.leo .mk:is([data-ink="dry"],[data-ink="waiting"]) path{visibility:hidden}
 
 /* where each shape sits on the word it marks */
-.leo .mk--circle{position:absolute;left:-15%;top:-26%;width:130%;height:152%}
-.leo .mk--under{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.3em}
-.leo .mk--under path[data-stroke]{stroke-width:5}
-.leo .mk--zigzag{position:absolute;left:-1%;bottom:-.26em;width:102%;height:.24em}
-.leo .mk--zigzag path[data-stroke]{stroke-width:4.4}
-.leo .mk--strike{position:absolute;left:-4%;top:30%;width:108%;height:.44em}
-.leo .mk--strike path[data-stroke]{stroke-width:5}
-.leo .mk--arrow{position:relative;width:52px;height:34px;flex:none}
-.leo .mk--down{position:relative;width:38px;height:50px;flex:none}
+.leo .mk--circle{position:absolute;left:-13%;top:-24%;width:126%;height:148%}
+.leo .mk--under{position:absolute;left:0;bottom:-.17em;width:100%;height:.16em}
+.leo .mk--strike{position:absolute;left:-3%;top:36%;width:106%;height:.24em}
+.leo .mk--arrow{position:relative;width:44px;height:30px;flex:none}
 
 /* handwriting */
-.leo .mk-write{position:relative;width:max-content;max-width:100%;font-family:'Caveat','Comic Sans MS',cursive;font-weight:700;
-  font-size:27px;line-height:1.05;color:var(--ink-c);transform:rotate(-5deg);transform-origin:0 50%}
-.leo .mk-ink{display:block;clip-path:inset(-20% calc(100% - var(--w,0%)) -30% -4%)}
-.leo .mk-write[data-ink="done"] .mk-ink{clip-path:none}
-.leo .mk-write[data-ink="dry"] .mk-ink{clip-path:inset(0 100% 0 0)}
+.leo .mk-write{position:relative;width:max-content;max-width:100%;font-family:'Nothing You Could Do','Caveat',cursive;font-weight:400;
+  font-size:19px;line-height:1.5;color:var(--ink-c);transform:rotate(-3deg);transform-origin:0 50%}
+.leo .mk-ink{display:block;padding:6px 8px;margin:-6px -8px;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(var(--w,0%) - 16px),transparent var(--w,0%));mask-image:linear-gradient(90deg,#000 calc(var(--w,0%) - 16px),transparent var(--w,0%))}
+.leo .mk-write[data-ink="done"] .mk-ink{-webkit-mask-image:none;mask-image:none}
+.leo .mk-write:is([data-ink="dry"],[data-ink="waiting"]) .mk-ink{visibility:hidden}
 
 /* next to the founder photo */
 .leo .founder-identity{position:relative}
-.leo .mk-me{position:absolute;left:96px;top:-46px;display:flex;align-items:flex-start;gap:4px}
-.leo .mk-me .mk--arrow{margin-top:12px}
+.leo .mk-me{position:absolute;left:98px;top:-42px;display:flex;align-items:flex-start;gap:6px}
+.leo .mk-me .mk--arrow{margin-top:14px}
+@media (max-width:640px){.leo .mk-me{top:-14px}}
 /* the price rows style every span inside them */
 .leo .prow-price b.mk-wrap{display:inline-block;width:auto}
-.leo .prow-price .mk.mk--circle{display:block;margin:0}
-.leo .prow-price .mk.mk-write{margin-top:16px;font-family:'Caveat','Comic Sans MS',cursive;font-size:27px;letter-spacing:0;text-transform:none;color:var(--ink-c)}
-.leo .prow-price .mk .mk-ink{display:block;margin:0;font:inherit;letter-spacing:0;text-transform:none;color:inherit}
-/* beside the FAQ title, and next to the last call to action */
-.leo .mk--right{position:relative;width:62px;height:38px;flex:none}
-.leo .sec-head>.mk-ask{display:flex;align-items:flex-end;gap:10px;justify-self:start}
-.leo .mk-ask .mk-write{font-size:32px}
-.leo .mk-ask .mk--down{margin-bottom:-26px}
-.leo .mk-cta{display:contents}
-.leo .mk-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-bottom:4px}
-.leo .mk-go .mk--right{display:none}
-@media (min-width:1400px){.leo .mk-cta{display:block;position:relative}
-.leo .mk-go{position:absolute;right:calc(100% + 10px);top:0;width:max-content}
-.leo .mk-go .mk--right{display:block}}
-@media (max-width:1180px){.leo .mk-ask .mk--down{display:none}}
+.leo .prow-price .mk.mk--circle{display:block;margin:0;top:-20%;height:134%}
+.leo .prow-price .mk.mk-write{margin-top:14px;font-family:'Nothing You Could Do','Caveat',cursive;font-size:19px;letter-spacing:0;text-transform:none;color:var(--ink-c)}
+.leo .prow-price .mk .mk-ink{display:block;margin:-6px -8px;font:inherit;letter-spacing:0;text-transform:none;color:inherit}
+/* over the last call to action */
+.leo .mk-go{display:flex;justify-content:center;width:100%;margin-bottom:2px}

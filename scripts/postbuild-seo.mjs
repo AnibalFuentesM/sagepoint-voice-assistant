@@ -27,8 +27,8 @@ const SHARE_ALT = {
 organization.founder = { '@type': 'Person', '@id': `${site}/#founder`, name: 'Anibal Fuentes', jobTitle: 'Founder, senior data analyst', image: `${site}/assets/img/anibal.jpg`, worksFor: { '@id': `${site}/#organization` }, knowsLanguage: ['es', 'en'], address: { '@type': 'PostalAddress', addressLocality: 'Guatemala City', addressCountry: 'GT' } };
 // The prerendered hero cannot know the screen. This goes first inside the section and sets the pinned
 // layout before the sheet is even parsed, so nothing jumps when React takes over (React replaces the
-// whole root, script included). Same conditions as ROOMY and REDUCE in leonardo/SheetHero.tsx.
-const HERO_LAYOUT = `<script>(function(f){if(matchMedia('(min-width: 900px) and (min-height: 620px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){f.dataset.cinema='on';f.style.setProperty('--flight-p','0')}})(document.currentScript.parentNode)</script>`;
+// whole root, script included). Same condition as ROOMY in leonardo/SheetHero.tsx.
+const HERO_LAYOUT = `<script>(function(f){if(matchMedia('(min-width: 900px) and (min-height: 620px)').matches){f.dataset.cinema='on'}})(document.currentScript.parentNode)</script>`;
 // Published prices per language. Keep in step with leonardo/PricingEn.tsx (EN) and LeonardoHome.tsx (ES).
 const OFFERS = {
   en: [

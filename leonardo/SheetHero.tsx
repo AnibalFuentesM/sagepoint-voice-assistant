@@ -1,5 +1,6 @@
 import React, { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import HeroCockpit from './HeroCockpit';
+import HeroStory, { type Landing } from './HeroStory';
 import CtaReassure from './CtaReassure';
 import { MarkerNote, MarkerStroke } from './Marker';
 import { useMondayLoop, type Box } from './useMondayLoop';
@@ -7,19 +8,21 @@ import { translateLeo, type LeoLanguage } from './leonardoEnglish';
 import './sheetHero.css';
 
 /**
- * The hero is the visitor's own Monday spreadsheet. While nobody scrolls it keeps breaking by
- * itself (useMondayLoop). Scrolling repairs it: a selection is dragged over the whole sheet and
- * every cell behind it lands in its row with the right number, the sticky notes peel off, the
- * columns grow into bars and flood the page dark, and the live cockpit lands. On desktop the
- * section is pinned; on phones the same stages follow the sheet as it scrolls past. Reduced
- * motion gets the still sheet with the cockpit under it.
+ * The hero opens on the visitor's own Monday spreadsheet, which keeps breaking by itself
+ * (useMondayLoop). Scrolling tells the rest in three scenes, each with its caption (HeroStory):
+ * the sheet turns out to be one of three files that disagree, the files get connected and
+ * cleaned, and the same numbers land in the live cockpit. Large screens pin the whole story;
+ * phones and short windows let the sheet scroll away and pin only scenes 1 and 2, with the
+ * cockpit in the flow below. Reduced motion gets the same scenes as plain cuts.
  */
 type Cell = {
-  c: number; r: number; bad: string; good: string;
+  c: number; r: number; bad: string;
+  /** What it says once the visitor clicks the error away (red cells only). */
+  good?: string;
   tone?: 'red' | 'yellow' | 'grey'; wide?: boolean;
   /** Shown on phones too. */
   m?: boolean;
-  /** Rows it sits away from its right place until the sheet is repaired. */
+  /** Rows it sits away from its own place, until someone sorts the sheet. */
   off?: number;
   tilt?: number;
   /** Hangs from one corner like a loose sign. */
@@ -27,30 +30,28 @@ type Cell = {
 };
 
 // c = column index (0 = A), r = row index (0 = row 1). Kept away from the headline block.
-// The repaired values are the cockpit's own week: branches add up to the total, margin and
-// overdue accounts match. "Same numbers" has to be literally true (see DATA_MOCK in HeroCockpit).
 const CELLS: Cell[] = [
-  { c: 0, r: 0, bad: 'Ventas', good: 'Sucursal', m: true, off: 1 },
-  { c: 1, r: 0, bad: 'Nov 3', good: 'Ventas', tone: 'yellow', m: true, off: 1 },
-  { c: 10, r: 0, bad: 'TOTAL??', good: 'Total', tone: 'yellow', tilt: -2.5 },
+  { c: 0, r: 0, bad: 'Ventas', m: true, off: 1 },
+  { c: 1, r: 0, bad: 'Nov 3', tone: 'yellow', m: true, off: 1 },
+  { c: 10, r: 0, bad: 'TOTAL??', tone: 'yellow', tilt: -2.5 },
   { c: 11, r: 0, bad: '=SUM(B2:B9', good: '$124,500', tone: 'red' },
-  { c: 0, r: 1, bad: '11/02/2023', good: 'Norte', m: true, off: -1 },
+  { c: 0, r: 1, bad: '11/02/2023', m: true, off: -1 },
   { c: 1, r: 1, bad: '#REF!', good: '$45,000', tone: 'red', m: true, off: -1 },
   { c: 11, r: 1, bad: '#N/A', good: '↑ 11.2%', tone: 'red' },
-  { c: 0, r: 2, bad: 'Sucursal 2', good: 'Sur' },
+  { c: 0, r: 2, bad: 'Sucursal 2' },
   { c: 1, r: 2, bad: '#DIV/0!', good: '$52,000', tone: 'red', hang: true },
-  { c: 11, r: 5, bad: 'pregúntale a Carlos', good: '✓ sincronizado', tone: 'grey', wide: true },
-  { c: 0, r: 12, bad: 'Cobros', good: 'Vencido', m: true },
+  { c: 11, r: 5, bad: 'pregúntale a Carlos', tone: 'grey', wide: true },
+  { c: 0, r: 12, bad: 'Cobros', m: true },
   { c: 1, r: 12, bad: '#REF!', good: '$15,300', tone: 'red', m: true },
-  { c: 0, r: 13, bad: 'copia de copia', good: 'Margen', tone: 'grey', m: true },
-  { c: 1, r: 13, bad: '????', good: '42.5%', tone: 'yellow', m: true },
-  { c: 10, r: 12, bad: 'no borrar', good: 'Errores', tone: 'yellow', tilt: 2 },
-  { c: 11, r: 12, bad: '0', good: '0', tone: 'red', off: 1 },
-  { c: 10, r: 13, bad: '#VALUE!', good: 'Estado', tone: 'red', hang: true },
+  { c: 0, r: 13, bad: 'copia de copia', tone: 'grey', m: true },
+  { c: 1, r: 13, bad: '????', tone: 'yellow', m: true },
+  { c: 10, r: 12, bad: 'no borrar', tone: 'yellow', tilt: 2 },
+  { c: 11, r: 12, bad: '0', good: '105%', tone: 'red', off: 1 },
+  { c: 10, r: 13, bad: '#VALUE!', good: '42.5%', tone: 'red', hang: true },
   { c: 11, r: 13, bad: '=VLOOKUP(', good: '✓ en vivo', tone: 'red', off: -1 },
-  { c: 0, r: 3, bad: 'digitl', good: 'Digital' },
-  { c: 1, r: 3, bad: '27500 aprox', good: '$27,500' },
-  { c: 10, r: 1, bad: 'vs ???', good: 'vs ant.' },
+  { c: 0, r: 3, bad: 'digitl' },
+  { c: 1, r: 3, bad: '27500 aprox' },
+  { c: 10, r: 1, bad: 'vs ???' },
 ];
 
 const NOTES = [
@@ -62,8 +63,10 @@ const NOTES = [
 const TABS = ['Hoja1', 'Copia de Copia', 'NO BORRAR', 'final_FINAL'];
 const COLS = 'ABCDEFGHIJKL'.split('');
 const ROWS = 26;
-/** How tall each column gets while the sheet is a bar chart, before it floods the page. */
-const BARS = [0.26, 0.38, 0.32, 0.46, 0.4, 0.54, 0.5, 0.63, 0.58, 0.72, 0.8, 0.93];
+
+const SCENES = ['El lunes de hoy', 'La conexión', 'Tu lunes nuevo'];
+/** Where in the pinned scroll each scene starts (0..1). */
+const STARTS = [0.07, 0.38, 0.69];
 
 // Same condition as the inline script in scripts/postbuild-seo.mjs, which sets the layout of the
 // prerendered page before React arrives.
@@ -75,34 +78,6 @@ const useBeforePaint = typeof window === 'undefined' ? useEffect : useLayoutEffe
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const refName = (i: number, shift: number) => `${COLS[CELLS[i].c]}${CELLS[i].r + shift + 1}`;
 const Cockpit = memo(HeroCockpit);
-
-/** Rolls the digits of a repaired cell before they settle, like a departures board. */
-function shuffleDigits(el: HTMLElement, delay: number) {
-  const node = el.firstChild;
-  const final = node?.nodeValue ?? '';
-  if (!node || !/\d/.test(final)) return () => {};
-  let raf = 0;
-  let last = 0;
-  const from = performance.now() + delay;
-  const tick = (now: number) => {
-    const x = (now - from) / 620;
-    if (x >= 1) {
-      node.nodeValue = final;
-      return;
-    }
-    if (now - last > 45) {
-      last = now;
-      const settled = Math.floor(Math.max(0, x) * final.length);
-      node.nodeValue = final.replace(/\d/g, (d, at: number) => (at < settled ? d : String(Math.floor(Math.random() * 10))));
-    }
-    raf = requestAnimationFrame(tick);
-  };
-  raf = requestAnimationFrame(tick);
-  return () => {
-    cancelAnimationFrame(raf);
-    node.nodeValue = final;
-  };
-}
 
 /** Sticky notes can be picked up and moved with the mouse. */
 function dragNote(e: React.PointerEvent<HTMLParagraphElement>) {
@@ -137,24 +112,24 @@ type Props = {
 
 export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
   const t = (text: string) => translateLeo(lang, text);
-  // The Spanish cockpit shows quetzales, so the repaired sheet must too ("the same numbers").
+  // The Spanish cockpit shows quetzales, so every other number in the hero must too.
   const money = (v: string) => (lang === 'es' ? v.replace('$', 'Q') : v);
   const ref = useRef<HTMLElement>(null);
   const dataRef = useRef<HTMLDivElement>(null);
+  const paneRef = useRef<HTMLDivElement>(null);
   // Known before the first paint, so the pinned layout never swaps in under the visitor.
-  const [cinema, setCinema] = useState(() => matches(ROOMY) && !matches(REDUCE));
+  const [cinema, setCinema] = useState(() => matches(ROOMY));
   const [still, setStill] = useState(() => typeof window === 'undefined' || matches(REDUCE));
-  const [stage, setStage] = useState(0);
+  const [scene, setScene] = useState(0);
+  const [landing, setLanding] = useState<Landing | null>(null);
   const [watched, setWatched] = useState(false);
-  /** The "select everything" drag plays once each time the messy sheet gets repaired. */
-  const [dragging, setDragging] = useState(false);
-  const { live, fix } = useMondayLoop(!still && watched && stage === 0, dataRef, refName);
+  const { live, fix } = useMondayLoop(!still && watched && (scene === 0 || !cinema), dataRef, refName);
 
   useEffect(() => {
     const roomy = window.matchMedia(ROOMY);
     const reduce = window.matchMedia(REDUCE);
     const decide = () => {
-      setCinema(roomy.matches && !reduce.matches);
+      setCinema(roomy.matches);
       setStill(reduce.matches);
     };
     decide();
@@ -184,38 +159,30 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
     };
   }, []);
 
+  /** The scroll picks the scene; the scene plays by itself. */
   useBeforePaint(() => {
     const el = ref.current;
-    const sheet = el?.querySelector<HTMLElement>('.sh-window');
-    if (!el || !sheet) return;
-    if (!cinema) el.style.setProperty('--flight-p', '1');
-    if (still) {
-      setStage(0);
-      return;
-    }
+    if (!el) return;
+    const story = el.querySelector<HTMLElement>('.st')!;
+    const end = el.querySelector<HTMLElement>('.sh-landing')!;
     let raf = 0;
-    const render = () => {
+    const read = () => {
       raf = 0;
-      let p: number;
+      const vh = window.innerHeight;
       if (cinema) {
         const rect = el.getBoundingClientRect();
-        const span = rect.height - window.innerHeight;
-        p = span > 0 ? clamp01(-rect.top / span) : 0;
-        el.style.setProperty('--flight-p', p.toFixed(3));
-        el.dataset.live = p >= 0.76 ? '1' : '0';
-      } else {
-        // Phones: the same story, told while the sheet scrolls past. It never reaches stage 3.
-        const rect = sheet.getBoundingClientRect();
-        p = clamp01((84 - rect.top) / rect.height) * 0.9;
+        const p = clamp01(-rect.top / Math.max(1, rect.height - vh));
+        setScene(STARTS.filter((start) => p >= start).length);
+        return;
       }
-      el.style.setProperty('--grow', clamp01((p - 0.13) / 0.2).toFixed(3));
-      el.style.setProperty('--flood', clamp01((p - 0.35) / 0.11).toFixed(3));
-      setStage(p < 0.08 ? 0 : p < 0.42 ? 1 : p < 0.64 || !cinema ? 2 : 3);
+      const rect = story.getBoundingClientRect();
+      const p = -rect.top / Math.max(1, rect.height - vh);
+      setScene(end.getBoundingClientRect().top < vh * 0.6 ? 3 : p > 0.42 ? 2 : rect.top < vh * 0.8 ? 1 : 0);
     };
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(render);
+      if (!raf) raf = requestAnimationFrame(read);
     };
-    render();
+    read();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     return () => {
@@ -223,47 +190,65 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [cinema, still]);
+  }, [cinema]);
 
-  /** Where the headline has to go so it fits between the top of the sheet and the cockpit. */
+  /** Where the travelling numbers land, and where the big sheet shrinks to. */
   useEffect(() => {
     const el = ref.current;
-    if (!el || !cinema) return;
-    const fit = () => {
-      const cells = el.querySelector<HTMLElement>('.sh-cells')!;
-      const plate = el.querySelector<HTMLElement>('.sh-plate')!;
-      const h1 = el.querySelector<HTMLElement>('.sh-h1')!;
-      const room = el.querySelector('.sh-landing')!.getBoundingClientRect().top - cells.getBoundingClientRect().top;
-      const scale = Math.min(0.8, (room - 24) / h1.offsetHeight);
-      const lift = (room - scale * h1.offsetHeight) / 2 - plate.offsetTop - scale * h1.offsetTop;
-      el.style.setProperty('--shrink', scale.toFixed(3));
-      el.style.setProperty('--lift', `${lift.toFixed(1)}px`);
+    const pane = paneRef.current;
+    if (!el || !pane) return;
+    if (!cinema) {
+      setLanding(null);
+      return;
+    }
+    const cockpit = el.querySelector<HTMLElement>('.leo-cockpit')!;
+    const sheet = el.querySelector<HTMLElement>('.sh-window')!;
+    const measure = () => {
+      // Layout positions, untouched by the transforms the scenes animate.
+      const home = (node: HTMLElement | null) => {
+        let x = 0;
+        let y = 0;
+        for (let n = node; n && n !== el; n = n.offsetParent as HTMLElement | null) {
+          x += n.offsetLeft;
+          y += n.offsetTop;
+        }
+        return { x, y };
+      };
+      const from = home(pane);
+      const at = (node: HTMLElement) => {
+        const { x, y } = home(node);
+        return { x: x - from.x, y: y - from.y, w: node.offsetWidth, h: node.offsetHeight };
+      };
+      const [k0, k1, k2] = Array.from(cockpit.querySelectorAll<HTMLElement>('.leo-cockpit-kpi-val')).map(at);
+      const chart = at(cockpit.querySelector<HTMLElement>('.leo-cockpit-chart-wrap')!);
+      const bar = (i: number) => ({ x: chart.x + chart.w * (0.12 + i * 0.3), y: chart.y + chart.h * 0.45, w: chart.w * 0.2, h: 34 });
+      setLanding({ kpi0: k0, kpi1: k1, kpi2: k2, chart0: bar(0), chart1: bar(1), chart2: bar(2) });
+
+      const big = home(sheet);
+      const scale = Math.min(pane.clientWidth * 0.5, 390) / sheet.offsetWidth;
+      el.style.setProperty('--to-x', `${(from.x + pane.clientWidth * 0.01 - big.x).toFixed(1)}px`);
+      el.style.setProperty('--to-y', `${(from.y + pane.clientHeight * 0.05 - big.y).toFixed(1)}px`);
+      el.style.setProperty('--to-s', scale.toFixed(4));
     };
-    const watch = new ResizeObserver(fit);
-    watch.observe(el.querySelector('.sh-h1')!);
-    watch.observe(el.querySelector('.sh-stage')!);
+    measure();
+    const watch = new ResizeObserver(measure);
+    watch.observe(pane);
+    watch.observe(cockpit);
     return () => watch.disconnect();
   }, [cinema, lang]);
 
-  const repaired = stage > 0;
-  useEffect(() => setDragging(repaired), [repaired]);
-  useEffect(() => {
-    if (stage === 3) setDragging(false);
-  }, [stage]);
-  useEffect(() => {
-    if (!repaired || !dataRef.current) return;
-    const stops = Array.from(dataRef.current.querySelectorAll<HTMLElement>('.sh-cell')).map((el) =>
-      shuffleDigits(el.querySelector<HTMLElement>('.good')!, parseFloat(getComputedStyle(el).getPropertyValue('--d')) || 0),
-    );
-    return () => stops.forEach((stop) => stop());
-  }, [repaired, lang]);
+  const goTo = (i: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const span = el.offsetHeight - window.innerHeight;
+    // A little past the start, so the scene is on for sure.
+    window.scrollTo({ top: el.offsetTop + span * (STARTS[i] + 0.03), behavior: still ? 'auto' : 'smooth' });
+  };
 
   const fixCell = useCallback((i: number) => fix(i, CELLS[i].bad), [fix]);
-
-  const formula =
-    stage >= 2
-      ? t('=EN_VIVO(ventas; margen; cobros)')
-      : (live.fx ?? `${t('Tus ventas, margen y cobros')} ${t('en un solo dashboard')}`);
+  const formula = live.fx ?? `${t('Tus ventas, margen y cobros')} ${t('en un solo dashboard')}`;
+  const act = (n: number) => ({ className: 'st-act', 'data-on': scene === n ? '' : undefined });
+  const bookLink = { href: bookHref, target: external ? '_blank' : undefined, rel: external ? 'noopener noreferrer' : undefined };
 
   return (
     <section
@@ -271,7 +256,8 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
       id="flight"
       ref={ref}
       data-cinema={cinema ? 'on' : 'off'}
-      data-stage={stage}
+      data-scene={scene}
+      data-live={scene === 3 ? '1' : '0'}
       data-still={still ? '' : undefined}
     >
       <div className="sh-stage">
@@ -279,10 +265,9 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
           <div className="sh-title" aria-hidden="true">
             <span className="sh-dots"><i /><i /><i /></span>
             <span className="sh-file">
-              <b className="sh-file-bad">{t('Ventas_FINAL_v3 (2) - Copia.xlsx')}</b>
-              <b className="sh-file-good">{t('Sagepoint · dashboard en vivo')}</b>
+              <b>{t('Ventas_FINAL_v3 (2) - Copia.xlsx')}</b>
             </span>
-            <span className="sh-ro">{stage >= 2 ? t('Actualizado solo · 7:00 a. m.') : t('Solo lectura · alguien más lo tiene abierto')}</span>
+            <span className="sh-ro">{t('Solo lectura · alguien más lo tiene abierto')}</span>
           </div>
           <div className="sh-fx" aria-hidden="true">
             <span className="sh-ref">{live.youRef}</span>
@@ -304,11 +289,6 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
                 ))}
               </div>
               <div className="sh-cells">
-                <div className="sh-bars" aria-hidden="true">
-                  {BARS.map((h, i) => (
-                    <i key={h} style={{ '--h': h, '--i': i } as React.CSSProperties} />
-                  ))}
-                </div>
                 <div className="sh-data" aria-hidden="true" ref={dataRef}>
                   {CELLS.map((cell, i) => {
                     const off = cell.off && !live.sorted ? cell.off : 0;
@@ -327,7 +307,7 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
                         className={cls.filter(Boolean).join(' ')}
                         style={{
                           '--c': cell.c, '--r': cell.r, '--b': 14 - cell.r, '--i': i, '--dr': off,
-                          '--tilt': `${cell.tilt ?? 0}deg`, '--d': `${cell.c * 48 + cell.r * 20}ms`,
+                          '--tilt': `${cell.tilt ?? 0}deg`,
                         } as React.CSSProperties}
                         data-i={i}
                         data-low={cell.r > 6 ? '' : undefined}
@@ -336,7 +316,7 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
                         <em className="bad" key={live.broke[i] ?? 0} data-broke={live.broke[i] ? '' : undefined}>
                           {live.text[i] ?? t(cell.bad)}
                         </em>
-                        <em className="good" key={lang}>{money(t(cell.good))}</em>
+                        {cell.good ? <em className="good">{money(t(cell.good))}</em> : null}
                       </span>
                     );
                   })}
@@ -349,7 +329,6 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
                   <MarkerStroke shape="circle" tone="red" delay={1700} eager className="sh-circle" />
                   <MarkerNote text={t('¿¡otra vez!?')} tone="red" delay={3300} eager className="sh-scrawl" />
                 </div>
-                {dragging ? <span className="sh-fill" aria-hidden="true" onAnimationEnd={() => setDragging(false)} /> : null}
 
                 <div className="sh-plate">
                   <p className="sh-eyebrow">{t('Dashboards y reportes automáticos para pymes')}</p>
@@ -364,9 +343,7 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
                   <div className="sh-cta">
                     <a
                       className="pill pill--ink"
-                      href={bookHref}
-                      target={external ? '_blank' : undefined}
-                      rel={external ? 'noopener noreferrer' : undefined}
+                      {...bookLink}
                       onClick={onBook}
                     >
                       {t('Solicitar diagnóstico gratuito')}
@@ -400,9 +377,42 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
 
         <p className="sh-hint" aria-hidden="true">{t('Baja y mira cómo se arregla sola')} <i>↓</i></p>
 
+        <div className="st">
+          <div className="st-in">
+            <div className="st-copy">
+              <div {...act(1)}>
+                <p className="st-when">{t('Lunes, 7:40 am')}</p>
+                <p className="st-say"><span>{t('Tres archivos.')}</span> <span>{t('Tres totales distintos.')}</span></p>
+                <p className="st-why">{t('Excel dice una cosa, el CRM otra y contabilidad todavía no cuadra. ¿A cuál le crees?')}</p>
+              </div>
+              <div {...act(2)}>
+                <p className="st-when">{t('Aquí entramos nosotros')}</p>
+                <p className="st-say">{t('Conectamos todo y lo limpiamos.')}</p>
+                <p className="st-why">{t('Los duplicados se van, los errores se corrigen y los tres totales se vuelven uno. Una persona revisa todo lo que el sistema marca como dudoso.')}</p>
+              </div>
+            </div>
+            <HeroStory lang={lang} scene={scene} landing={landing} still={still} paneRef={paneRef} />
+          </div>
+        </div>
+
         <div className="cockpit-landing sh-landing">
-          <p className="sh-caption" aria-hidden="true">{t('Los mismos números, cada lunes, sin que nadie copie y pegue')}</p>
+          <div {...act(3)}>
+            <p className="st-when">{t('14 días después, lunes, 7:00 am')}</p>
+            <p className="st-say">{t('Un solo total, listo antes que tu café.')}</p>
+            <p className="st-why">{t('El dashboard se actualizó solo. Nadie copió, nadie pegó y todos ven los mismos números.')}</p>
+            <a className="pill pill--fill" {...bookLink} onClick={onBook}>
+              {t('Solicitar diagnóstico gratuito')}
+            </a>
+          </div>
           <Cockpit lang={lang} />
+        </div>
+
+        <div className="st-tabs" role="group" aria-label={t('Escenas de la historia')}>
+          {SCENES.map((name, i) => (
+            <button key={name} type="button" aria-current={scene === i + 1 ? 'step' : undefined} onClick={() => goTo(i)}>
+              <b>{i + 1}</b> {t(name)}
+            </button>
+          ))}
         </div>
       </div>
     </section>

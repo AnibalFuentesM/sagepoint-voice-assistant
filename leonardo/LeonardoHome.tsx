@@ -432,7 +432,7 @@ export default function LeonardoHome() {
                 <h2 className="sec-title">
                   {t("Tres pasos,")}
                   <br />
-                  <span className="mk-wrap">{t("cero TI interno")}<MarkerStroke shape="zigzag" delay={250} /></span>
+                  {t("cero TI interno")}
                 </h2>
               </div>
               <p className="sec-lede">
@@ -671,7 +671,7 @@ export default function LeonardoHome() {
                 </blockquote>
                 <figcaption>
                   <span className="kpi">
-                    <b className="mk-wrap">{t("10 días")}<MarkerStroke shape="circle" tone="copper" delay={900} /></b>
+                    <b>{t("10 días")}</b>
                     {t("a producción")}
                   </span>
                   <span className="who">
@@ -695,10 +695,6 @@ export default function LeonardoHome() {
                   {t("más preguntan")}
                 </h2>
               </div>
-              <span className="mk-ask">
-                <MarkerStroke shape="down" delay={1300} />
-                <MarkerNote text={t("pregunta sin pena")} delay={250} />
-              </span>
             </div>
             <div className="faq" data-rv>
               <details>
@@ -746,21 +742,18 @@ export default function LeonardoHome() {
               {pickedId ? `${t('Diagnóstico para:')} ${t(PACKAGE_NAMES[pickedId])}` : null}
             </p>
             <div className="hero-cta" style={{ marginTop: 30 }} data-rv>
-              <span className="mk-cta">
-                <span className="mk-go">
-                  <MarkerNote text={t("de verdad, sin compromiso")} delay={350} />
-                  <MarkerStroke shape="right" delay={1800} />
-                </span>
-                <a
-                  className="pill pill--fill"
-                  href={externalBookingUrl ?? '#agendar'}
-                  target={externalBookingUrl ? '_blank' : undefined}
-                  rel={externalBookingUrl ? 'noopener noreferrer' : undefined}
-                  onClick={(e) => handlePrimaryBooking(e, pickedId ?? 'general', 'closer')}
-                >
-                  {t("Solicitar diagnóstico gratuito")}
-                </a>
+              <span className="mk-go">
+                <MarkerNote text={t("de verdad, sin compromiso")} delay={350} />
               </span>
+              <a
+                className="pill pill--fill"
+                href={externalBookingUrl ?? '#agendar'}
+                target={externalBookingUrl ? '_blank' : undefined}
+                rel={externalBookingUrl ? 'noopener noreferrer' : undefined}
+                onClick={(e) => handlePrimaryBooking(e, pickedId ?? 'general', 'closer')}
+              >
+                {t("Solicitar diagnóstico gratuito")}
+              </a>
               {lang === 'en' ? (
                 <a className="pill pill--ghost" href="mailto:info@sagepoint-analytics.com">
                   info@sagepoint-analytics.com
