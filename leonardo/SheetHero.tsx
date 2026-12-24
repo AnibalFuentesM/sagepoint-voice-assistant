@@ -1,50 +1,120 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
 import HeroCockpit from './HeroCockpit';
 import CtaReassure from './CtaReassure';
+import { MarkerNote, MarkerStroke } from './Marker';
+import { useMondayLoop, type Box } from './useMondayLoop';
 import { translateLeo, type LeoLanguage } from './leonardoEnglish';
 import './sheetHero.css';
 
 /**
- * The hero is the visitor's own Monday spreadsheet. On desktop the section is pinned and the
- * sheet repairs itself as you scroll: the errors turn into numbers, the sticky notes peel off,
- * the paper goes dark and the live cockpit lands. Small screens and reduced-motion get the
- * messy sheet first and the cockpit right under it, with no pinning.
+ * The hero is the visitor's own Monday spreadsheet. While nobody scrolls it keeps breaking by
+ * itself (useMondayLoop). Scrolling repairs it: a selection is dragged over the whole sheet and
+ * every cell behind it lands in its row with the right number, the sticky notes peel off, the
+ * columns grow into bars and flood the page dark, and the live cockpit lands. On desktop the
+ * section is pinned; on phones the same stages follow the sheet as it scrolls past. Reduced
+ * motion gets the still sheet with the cockpit under it.
  */
-type Cell = { c: number; r: number; bad: string; good: string; tone?: 'red' | 'yellow' | 'grey'; wide?: boolean; m?: boolean };
+type Cell = {
+  c: number; r: number; bad: string; good: string;
+  tone?: 'red' | 'yellow' | 'grey'; wide?: boolean;
+  /** Shown on phones too. */
+  m?: boolean;
+  /** Rows it sits away from its right place until the sheet is repaired. */
+  off?: number;
+  tilt?: number;
+  /** Hangs from one corner like a loose sign. */
+  hang?: boolean;
+};
 
 // c = column index (0 = A), r = row index (0 = row 1). Kept away from the headline block.
 const CELLS: Cell[] = [
-  { c: 0, r: 0, bad: 'Ventas', good: 'Ventas', m: true },
-  { c: 1, r: 0, bad: 'Nov 3', good: '2026-11-03', tone: 'yellow', m: true },
-  { c: 10, r: 0, bad: 'TOTAL??', good: 'Total', tone: 'yellow' },
+  { c: 0, r: 0, bad: 'Ventas', good: 'Ventas', m: true, off: 1 },
+  { c: 1, r: 0, bad: 'Nov 3', good: '2026-11-03', tone: 'yellow', m: true, off: 1 },
+  { c: 10, r: 0, bad: 'TOTAL??', good: 'Total', tone: 'yellow', tilt: -2.5 },
   { c: 11, r: 0, bad: '=SUM(B2:B9', good: '$124,500', tone: 'red' },
-  { c: 0, r: 1, bad: '11/02/2023', good: '2026-11-02', m: true },
-  { c: 1, r: 1, bad: '#REF!', good: '$18,240', tone: 'red', m: true },
+  { c: 0, r: 1, bad: '11/02/2023', good: '2026-11-02', m: true, off: -1 },
+  { c: 1, r: 1, bad: '#REF!', good: '$18,240', tone: 'red', m: true, off: -1 },
   { c: 11, r: 1, bad: '#N/A', good: '$9,870', tone: 'red' },
   { c: 0, r: 2, bad: 'Sucursal 2', good: 'Sucursal 2' },
-  { c: 1, r: 2, bad: '#DIV/0!', good: '42.5%', tone: 'red' },
-  { c: 11, r: 2, bad: 'pregúntale a Carlos', good: '✓ sincronizado', tone: 'grey', wide: true },
+  { c: 1, r: 2, bad: '#DIV/0!', good: '42.5%', tone: 'red', hang: true },
+  { c: 11, r: 5, bad: 'pregúntale a Carlos', good: '✓ sincronizado', tone: 'grey', wide: true },
   { c: 0, r: 12, bad: 'Cobros', good: 'Cobros', m: true },
   { c: 1, r: 12, bad: '#REF!', good: '$15,300', tone: 'red', m: true },
   { c: 0, r: 13, bad: 'copia de copia', good: 'Margen', tone: 'grey', m: true },
   { c: 1, r: 13, bad: '????', good: '42.5%', tone: 'yellow', m: true },
-  { c: 10, r: 12, bad: 'no borrar', good: 'Meta', tone: 'yellow' },
-  { c: 11, r: 12, bad: '0', good: '105%', tone: 'red' },
-  { c: 10, r: 13, bad: '#VALUE!', good: '98%', tone: 'red' },
-  { c: 11, r: 13, bad: '=VLOOKUP(', good: '✓ al día', tone: 'red' },
+  { c: 10, r: 12, bad: 'no borrar', good: 'Meta', tone: 'yellow', tilt: 2 },
+  { c: 11, r: 12, bad: '0', good: '105%', tone: 'red', off: 1 },
+  { c: 10, r: 13, bad: '#VALUE!', good: '98%', tone: 'red', hang: true },
+  { c: 11, r: 13, bad: '=VLOOKUP(', good: '✓ al día', tone: 'red', off: -1 },
 ];
 
 const NOTES = [
   { cls: 'note--a', text: '¿Quién borró la fórmula?' },
   { cls: 'note--b', text: '¡NO tocar la columna F!' },
-  { cls: 'note--c', text: 'Lunes 7:40 a. m.… sigo copiando y pegando' },
+  { cls: 'note--c', text: 'Lunes, 7:40 am y sigo copiando y pegando' },
 ];
 
 const TABS = ['Hoja1', 'Copia de Copia', 'NO BORRAR', 'final_FINAL'];
 const COLS = 'ABCDEFGHIJKL'.split('');
 const ROWS = 26;
+/** How tall each column gets while the sheet is a bar chart, before it floods the page. */
+const BARS = [0.26, 0.38, 0.32, 0.46, 0.4, 0.54, 0.5, 0.63, 0.58, 0.72, 0.8, 0.93];
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const refName = (i: number, shift: number) => `${COLS[CELLS[i].c]}${CELLS[i].r + shift + 1}`;
+const Cockpit = memo(HeroCockpit);
+
+/** Rolls the digits of a repaired cell before they settle, like a departures board. */
+function shuffleDigits(el: HTMLElement, delay: number) {
+  const node = el.firstChild;
+  const final = node?.nodeValue ?? '';
+  if (!node || !/\d/.test(final)) return () => {};
+  let raf = 0;
+  let last = 0;
+  const from = performance.now() + delay;
+  const tick = (now: number) => {
+    const x = (now - from) / 620;
+    if (x >= 1) {
+      node.nodeValue = final;
+      return;
+    }
+    if (now - last > 45) {
+      last = now;
+      const settled = Math.floor(Math.max(0, x) * final.length);
+      node.nodeValue = final.replace(/\d/g, (d, at: number) => (at < settled ? d : String(Math.floor(Math.random() * 10))));
+    }
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+  return () => {
+    cancelAnimationFrame(raf);
+    node.nodeValue = final;
+  };
+}
+
+/** Sticky notes can be picked up and moved with the mouse. */
+function dragNote(e: React.PointerEvent<HTMLParagraphElement>) {
+  if (e.pointerType !== 'mouse' || e.button !== 0) return;
+  e.preventDefault();
+  const el = e.currentTarget;
+  const startX = e.clientX - (Number(el.dataset.x) || 0);
+  const startY = e.clientY - (Number(el.dataset.y) || 0);
+  el.setPointerCapture(e.pointerId);
+  el.dataset.held = '';
+  const move = (ev: PointerEvent) => {
+    el.dataset.x = String(ev.clientX - startX);
+    el.dataset.y = String(ev.clientY - startY);
+    el.style.translate = `${el.dataset.x}px ${el.dataset.y}px`;
+  };
+  const drop = () => {
+    delete el.dataset.held;
+    el.removeEventListener('pointermove', move);
+  };
+  el.addEventListener('pointermove', move);
+  el.addEventListener('lostpointercapture', drop, { once: true });
+}
+
+const at = (b: Box): React.CSSProperties => ({ transform: `translate(${b.x}px,${b.y}px)`, width: b.w, height: b.h });
 
 type Props = {
   lang: LeoLanguage;
@@ -58,13 +128,20 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
   // The Spanish cockpit shows quetzales, so the repaired sheet must too ("the same numbers").
   const money = (v: string) => (lang === 'es' ? v.replace('$', 'Q') : v);
   const ref = useRef<HTMLElement>(null);
+  const dataRef = useRef<HTMLDivElement>(null);
   const [cinema, setCinema] = useState(false);
+  const [still, setStill] = useState(true);
   const [stage, setStage] = useState(0);
+  const [watched, setWatched] = useState(false);
+  const { live, fix } = useMondayLoop(!still && watched && stage === 0, dataRef, refName);
 
   useEffect(() => {
     const roomy = window.matchMedia('(min-width: 900px) and (min-height: 620px)');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const decide = () => setCinema(roomy.matches && !reduce.matches);
+    const decide = () => {
+      setCinema(roomy.matches && !reduce.matches);
+      setStill(reduce.matches);
+    };
     decide();
     roomy.addEventListener('change', decide);
     reduce.addEventListener('change', decide);
@@ -74,23 +151,51 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
     };
   }, []);
 
+  /** The sheet only lives while someone can see it. */
+  useEffect(() => {
+    const el = dataRef.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    let seen = false;
+    const update = () => setWatched(seen && !document.hidden);
+    const io = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      update();
+    });
+    io.observe(el);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      io.disconnect();
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, []);
+
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    if (!cinema) {
-      el.style.setProperty('--flight-p', '1');
+    const sheet = el?.querySelector<HTMLElement>('.sh-window');
+    if (!el || !sheet) return;
+    if (!cinema) el.style.setProperty('--flight-p', '1');
+    if (still) {
       setStage(0);
       return;
     }
     let raf = 0;
     const render = () => {
       raf = 0;
-      const rect = el.getBoundingClientRect();
-      const span = rect.height - window.innerHeight;
-      const p = span > 0 ? clamp01(-rect.top / span) : 0;
-      el.style.setProperty('--flight-p', p.toFixed(3));
-      setStage(p < 0.1 ? 0 : p < 0.36 ? 1 : p < 0.64 ? 2 : 3);
-      el.dataset.live = p >= 0.76 ? '1' : '0';
+      let p: number;
+      if (cinema) {
+        const rect = el.getBoundingClientRect();
+        const span = rect.height - window.innerHeight;
+        p = span > 0 ? clamp01(-rect.top / span) : 0;
+        el.style.setProperty('--flight-p', p.toFixed(3));
+        el.dataset.live = p >= 0.76 ? '1' : '0';
+      } else {
+        // Phones: the same story, told while the sheet scrolls past. It never reaches stage 3.
+        const rect = sheet.getBoundingClientRect();
+        p = clamp01((84 - rect.top) / rect.height) * 0.9;
+      }
+      el.style.setProperty('--grow', clamp01((p - 0.13) / 0.2).toFixed(3));
+      el.style.setProperty('--flood', clamp01((p - 0.35) / 0.11).toFixed(3));
+      setStage(p < 0.08 ? 0 : p < 0.42 ? 1 : p < 0.64 || !cinema ? 2 : 3);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(render);
@@ -103,9 +208,43 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [cinema]);
+  }, [cinema, still]);
 
-  const formula = stage >= 2 ? t('=EN_VIVO(ventas; margen; cobros)') : t('Tus ventas, margen y cobros') + ' ' + t('en un solo dashboard');
+  /** Where the headline has to go so it fits between the top of the sheet and the cockpit. */
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !cinema) return;
+    const fit = () => {
+      const cells = el.querySelector<HTMLElement>('.sh-cells')!;
+      const plate = el.querySelector<HTMLElement>('.sh-plate')!;
+      const h1 = el.querySelector<HTMLElement>('.sh-h1')!;
+      const room = el.querySelector('.sh-landing')!.getBoundingClientRect().top - cells.getBoundingClientRect().top;
+      const scale = Math.min(0.8, (room - 24) / h1.offsetHeight);
+      const lift = (room - scale * h1.offsetHeight) / 2 - plate.offsetTop - scale * h1.offsetTop;
+      el.style.setProperty('--shrink', scale.toFixed(3));
+      el.style.setProperty('--lift', `${lift.toFixed(1)}px`);
+    };
+    const watch = new ResizeObserver(fit);
+    watch.observe(el.querySelector('.sh-h1')!);
+    watch.observe(el.querySelector('.sh-stage')!);
+    return () => watch.disconnect();
+  }, [cinema, lang]);
+
+  const repaired = stage > 0;
+  useEffect(() => {
+    if (!repaired || !dataRef.current) return;
+    const stops = Array.from(dataRef.current.querySelectorAll<HTMLElement>('.sh-cell')).map((el) =>
+      shuffleDigits(el.querySelector<HTMLElement>('.good')!, parseFloat(getComputedStyle(el).getPropertyValue('--d')) || 0),
+    );
+    return () => stops.forEach((stop) => stop());
+  }, [repaired, lang]);
+
+  const fixCell = useCallback((i: number) => fix(i, CELLS[i].bad), [fix]);
+
+  const formula =
+    stage >= 2
+      ? t('=EN_VIVO(ventas; margen; cobros)')
+      : (live.fx ?? `${t('Tus ventas, margen y cobros')} ${t('en un solo dashboard')}`);
 
   return (
     <section
@@ -114,6 +253,7 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
       ref={ref}
       data-cinema={cinema ? 'on' : 'off'}
       data-stage={stage}
+      data-still={still ? '' : undefined}
     >
       <div className="sh-stage">
         <div className="sh-window">
@@ -126,7 +266,7 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
             <span className="sh-ro">{stage >= 2 ? t('Actualizado solo · 7:00 a. m.') : t('Solo lectura · alguien más lo tiene abierto')}</span>
           </div>
           <div className="sh-fx" aria-hidden="true">
-            <span className="sh-ref">D4</span>
+            <span className="sh-ref">{live.youRef}</span>
             <span className="sh-fx-i">fx</span>
             <span className="sh-fx-v">{formula}</span>
           </div>
@@ -145,30 +285,58 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
                 ))}
               </div>
               <div className="sh-cells">
-                <div className="sh-data" aria-hidden="true">
-                  {CELLS.map((cell, i) => (
-                    <span
-                      key={i}
-                      className={`sh-cell sh-cell--${cell.tone ?? 'plain'}${cell.wide ? ' sh-cell--wide' : ''}${cell.m ? ' sh-cell--m' : ''}`}
-                      style={{ '--c': cell.c, '--r': cell.r, '--b': 14 - cell.r, '--i': i } as React.CSSProperties}
-                      data-low={cell.r > 6 ? '' : undefined}
-                    >
-                      <em className="bad">{t(cell.bad)}</em>
-                      <em className="good">{money(t(cell.good))}</em>
-                    </span>
+                <div className="sh-bars" aria-hidden="true">
+                  {BARS.map((h, i) => (
+                    <i key={h} style={{ '--h': h, '--i': i } as React.CSSProperties} />
                   ))}
-                  <svg className="sh-circle" viewBox="0 0 220 90" preserveAspectRatio="none">
-                    <path d="M18 52 C 10 22, 90 6, 160 14 C 214 20, 216 64, 168 76 C 112 90, 34 84, 16 60 C 8 48, 30 30, 58 24" pathLength={1} />
-                  </svg>
-                  <span className="sh-scrawl">{t('¿¡otra vez!?')}</span>
                 </div>
+                <div className="sh-data" aria-hidden="true" ref={dataRef}>
+                  {CELLS.map((cell, i) => {
+                    const off = cell.off && !live.sorted ? cell.off : 0;
+                    const cls = [
+                      'sh-cell',
+                      `sh-cell--${cell.tone ?? 'plain'}`,
+                      cell.wide && 'sh-cell--wide',
+                      cell.m && 'sh-cell--m',
+                      cell.hang && 'sh-cell--hang',
+                      live.typing === i && 'is-typing',
+                      live.fixed[i] && 'is-fixed',
+                    ];
+                    return (
+                      <span
+                        key={i}
+                        className={cls.filter(Boolean).join(' ')}
+                        style={{
+                          '--c': cell.c, '--r': cell.r, '--b': 14 - cell.r, '--i': i, '--dr': off,
+                          '--tilt': `${cell.tilt ?? 0}deg`, '--d': `${cell.c * 48 + cell.r * 20}ms`,
+                        } as React.CSSProperties}
+                        data-i={i}
+                        data-low={cell.r > 6 ? '' : undefined}
+                        onClick={cell.tone === 'red' ? () => fixCell(i) : undefined}
+                      >
+                        <em className="bad" key={live.broke[i] ?? 0} data-broke={live.broke[i] ? '' : undefined}>
+                          {live.text[i] ?? t(cell.bad)}
+                        </em>
+                        <em className="good">{money(t(cell.good))}</em>
+                      </span>
+                    );
+                  })}
+                  {live.you ? <span className="sh-pick" style={at(live.you)} /> : null}
+                  {live.carlos ? (
+                    <span className="sh-pick sh-pick--carlos" style={at(live.carlos)}>
+                      <b>{live.oops ? t('Carlos: ups') : 'Carlos'}</b>
+                    </span>
+                  ) : null}
+                  <MarkerStroke shape="circle" tone="red" delay={1700} eager className="sh-circle" />
+                  <MarkerNote text={t('¿¡otra vez!?')} tone="red" delay={3300} eager className="sh-scrawl" />
+                </div>
+                <span className="sh-fill" aria-hidden="true" />
 
                 <div className="sh-plate">
                   <p className="sh-eyebrow">{t('Dashboards y reportes automáticos para pymes')}</p>
                   <h1 className="sh-h1">
                     <span className="sh-sel">
                       {t('Tus ventas, margen y cobros')} <em>{t('en un solo dashboard')}</em>
-                      <i className="sh-handle" aria-hidden="true" />
                     </span>
                   </h1>
                   <p className="sh-sub">
@@ -192,9 +360,9 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
                 </div>
 
                 {NOTES.map((n, i) => (
-                  <p className={`sh-note ${n.cls}`} key={n.cls} style={{ '--i': i } as React.CSSProperties} aria-hidden="true">
+                  <p className={`sh-note ${n.cls}`} key={n.cls} style={{ '--i': i } as React.CSSProperties} aria-hidden="true" onPointerDown={dragNote}>
+                    <span className="sh-paper">{t(n.text)}</span>
                     <i className="tape" />
-                    {t(n.text)}
                   </p>
                 ))}
               </div>
@@ -211,11 +379,11 @@ export default function SheetHero({ lang, bookHref, external, onBook }: Props) {
           </div>
         </div>
 
-        <p className="sh-hint" aria-hidden="true">{t('Baja y mira cómo se arregla sola')} ↓</p>
+        <p className="sh-hint" aria-hidden="true">{t('Baja y mira cómo se arregla sola')} <i>↓</i></p>
 
         <div className="cockpit-landing sh-landing">
           <p className="sh-caption" aria-hidden="true">{t('Los mismos números, cada lunes, sin que nadie copie y pegue')}</p>
-          <HeroCockpit lang={lang} />
+          <Cockpit lang={lang} />
         </div>
       </div>
     </section>

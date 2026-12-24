@@ -16,6 +16,8 @@ import { STACK } from './leonardoData';
 import WhatsAppButton from '../components/WhatsAppButton';
 import { FOUNDER_LINKEDIN, FOUNDER_PHOTO } from './booking';
 import SheetHero from './SheetHero';
+import SheetTabs from './SheetTabs';
+import { MarkerNote, MarkerStroke } from './Marker';
 import DataFlow from './DataFlow';
 import MobileMenu from './MobileMenu';
 import TrustGrid from './TrustGrid';
@@ -159,6 +161,11 @@ export default function LeonardoHome() {
       window.removeEventListener('resize', fit);
     };
   }, [lang]);
+
+  // The client's words stay whole in one string; only the stretch under the highlighter is split out.
+  const quote = t("“Tuvo la paciencia de entender nuestras ideas antes de proponer nada. El primer dashboard funcional llegó en menos de 10 días.”");
+  const quoteMark = t("en menos de 10 días");
+  const [quoteStart, quoteEnd] = quote.split(quoteMark);
 
   const pickPackage = (id: string, name: string) => {
     try {
@@ -310,7 +317,7 @@ export default function LeonardoHome() {
                 <h2 className="sec-title">
                   {t("Lo que hemos")}
                   <br />
-                  <span className="mk-wrap">{t("construido")}<svg className="mk-under" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 60 6, 140 4, 200 9 S 280 14, 296 7" pathLength={1} /></svg></span>
+                  <span className="mk-wrap">{t("construido")}<MarkerStroke shape="under" tone="copper" delay={250} /></span>
                 </h2>
               </div>
               <p className="sec-lede">
@@ -425,7 +432,7 @@ export default function LeonardoHome() {
                 <h2 className="sec-title">
                   {t("Tres pasos,")}
                   <br />
-                  {t("cero TI interno")}
+                  <span className="mk-wrap">{t("cero TI interno")}<MarkerStroke shape="zigzag" delay={250} /></span>
                 </h2>
               </div>
               <p className="sec-lede">
@@ -496,9 +503,9 @@ export default function LeonardoHome() {
               </p>
               <article className="prow prow--lead spot" data-rv>
                 <div className="prow-price">
-                  <b className="mk-wrap">$750<svg className="mk-circle" viewBox="0 0 220 90" preserveAspectRatio="none" aria-hidden="true"><path d="M18 52 C 10 22, 90 6, 160 14 C 214 20, 216 64, 168 76 C 112 90, 34 84, 16 60 C 8 48, 30 30, 58 24" pathLength={1} /></svg></b>
+                  <b className="mk-wrap">$750<MarkerStroke shape="circle" delay={250} /></b>
                   <span>{t("pago único")}</span>
-                  <span className="mk-note" aria-hidden="true">{t("empieza aquí")}</span>
+                  <MarkerNote text={t("empieza aquí")} delay={1800} />
                 </div>
                 <div className="prow-body">
                   <h3>{t("Radiografía de Datos")}</h3>
@@ -592,9 +599,9 @@ export default function LeonardoHome() {
           <div className="wrap">
             <div className="founder-card" data-rv>
               <div className="founder-identity">
-                <span className="mk-note mk-note--me" aria-hidden="true">
-                  {t("ese soy yo")}
-                  <svg viewBox="0 0 80 50" aria-hidden="true"><path d="M70 6 C 50 10, 30 22, 14 40 M14 40 L 16 26 M14 40 L 28 38" pathLength={1} /></svg>
+                <span className="mk-me">
+                  <MarkerStroke shape="arrow" delay={1100} />
+                  <MarkerNote text={t("ese soy yo")} delay={200} />
                 </span>
                 {FOUNDER_PHOTO ? (
                   <img
@@ -655,19 +662,20 @@ export default function LeonardoHome() {
               </p>
             </div>
             <div className="quotes">
-              <figure className="quote" data-rv>
+              <figure className="quote quote--note" data-rv>
                 <blockquote>
-                  {t("“Tuvo la paciencia de entender nuestras ideas antes de proponer nada. El primer dashboard funcional llegó en menos de 10 días.”")}
+                  <i className="tape" aria-hidden="true" />
+                  {quoteStart}
+                  <mark>{quoteMark}</mark>
+                  {quoteEnd}
                 </blockquote>
                 <figcaption>
-                  <span className="av c">MS</span>
+                  <span className="kpi">
+                    <b className="mk-wrap">{t("10 días")}<MarkerStroke shape="circle" tone="copper" delay={900} /></b>
+                    {t("a producción")}
+                  </span>
                   <span className="who">
                     Meylin Sic<span>{t("Coordinadora de Proyecto")}</span>
-                  </span>
-                  <span className="kpi">
-                    {t("10 días")}
-                    <br />
-                    {t("a producción")}
                   </span>
                 </figcaption>
               </figure>
@@ -687,6 +695,10 @@ export default function LeonardoHome() {
                   {t("más preguntan")}
                 </h2>
               </div>
+              <span className="mk-ask">
+                <MarkerStroke shape="down" delay={1300} />
+                <MarkerNote text={t("pregunta sin pena")} delay={250} />
+              </span>
             </div>
             <div className="faq" data-rv>
               <details>
@@ -734,15 +746,21 @@ export default function LeonardoHome() {
               {pickedId ? `${t('Diagnóstico para:')} ${t(PACKAGE_NAMES[pickedId])}` : null}
             </p>
             <div className="hero-cta" style={{ marginTop: 30 }} data-rv>
-              <a
-                className="pill pill--fill"
-                href={externalBookingUrl ?? '#agendar'}
-                target={externalBookingUrl ? '_blank' : undefined}
-                rel={externalBookingUrl ? 'noopener noreferrer' : undefined}
-                onClick={(e) => handlePrimaryBooking(e, pickedId ?? 'general', 'closer')}
-              >
-                {t("Solicitar diagnóstico gratuito")}
-              </a>
+              <span className="mk-cta">
+                <span className="mk-go">
+                  <MarkerNote text={t("de verdad, sin compromiso")} delay={350} />
+                  <MarkerStroke shape="right" delay={1800} />
+                </span>
+                <a
+                  className="pill pill--fill"
+                  href={externalBookingUrl ?? '#agendar'}
+                  target={externalBookingUrl ? '_blank' : undefined}
+                  rel={externalBookingUrl ? 'noopener noreferrer' : undefined}
+                  onClick={(e) => handlePrimaryBooking(e, pickedId ?? 'general', 'closer')}
+                >
+                  {t("Solicitar diagnóstico gratuito")}
+                </a>
+              </span>
               {lang === 'en' ? (
                 <a className="pill pill--ghost" href="mailto:info@sagepoint-analytics.com">
                   info@sagepoint-analytics.com
@@ -875,6 +893,7 @@ export default function LeonardoHome() {
         source={booking.source}
         onClose={() => setBooking((b) => ({ ...b, open: false }))}
       />
+      <SheetTabs lang={lang} />
       {!booking.open && <WhatsAppButton lang={lang} />}
     </div>
   );
