@@ -1,7 +1,11 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import WhatsAppButton from './WhatsAppButton';
 import { ServicesLayout, ServiceActions } from '../leonardo/ServicesLayout';
+import { MarkerNote, MarkerStroke } from '../leonardo/Marker';
+import { dragNote } from '../leonardo/dragNote';
+import '../leonardo/office.css';
 import './portfolio.css';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { getLangFromPath, localizedPath, pairedAlternates } from '../utils/i18nRoutes';
@@ -516,10 +520,32 @@ export const portfolioContent = {
   },
 };
 
+/** The one fact worth writing by hand on each print. Always something its description backs up. */
+const INK_FACTS: Record<number, { es: string; en: string }> = {
+  8: { es: '11,327 llamadas reconciliadas', en: '11,327 calls reconciled' },
+  9: { es: '33,370 filas en orden', en: '33,370 rows in order' },
+  11: { es: 'demo con datos de muestra', en: 'demo on sample data' },
+  12: { es: '70 productos, cotizan por WhatsApp', en: '70 products, quotes on WhatsApp' },
+  4: { es: 'cuatro proyectos, una academia', en: 'four projects, one academy' },
+  13: { es: 'con entrada animada propia', en: 'with its own intro animation' },
+  14: { es: '206 páginas rehechas', en: '206 pages rebuilt' },
+  1: { es: 'bot, redes y cotizaciones', en: 'bot, social posts and quotes' },
+  2: { es: '98+ clientes en un tablero', en: '98+ accounts on one board' },
+  3: { es: 'ingeniería eléctrica y solar', en: 'electrical and solar' },
+  15: { es: 'la cita se pide por WhatsApp', en: 'booking happens on WhatsApp' },
+  5: { es: 'precios y citas a la vista', en: 'prices and booking up front' },
+  6: { es: 'pedidos directo a WhatsApp', en: 'orders go to WhatsApp' },
+  16: { es: 'desayunos, globos y flores', en: 'breakfasts, balloons, flowers' },
+};
+
+/** Prints on the wall behind the headline: client sites that are live today. */
+const WALL: [number, string][] = [[14, 'Plomeros Rapi2'], [5, 'Saludable'], [12, 'JKS Mobiliario'], [6, "Jen's Desserts"]];
+
 export default function PortfolioPage() {
   const location = useLocation();
   const lang: 'es' | 'en' = getLangFromPath(location.pathname);
   const t = portfolioContent[lang];
+  const es = lang === 'es';
   const [activeFilterId, setActiveFilterId] = useState<CategoryId>('all');
 
   useDocumentMeta(
@@ -536,76 +562,85 @@ export default function PortfolioPage() {
   const projects = t.projects;
   // Only offer filters that have at least one project, in the order the projects appear.
   const categoryKeys: CategoryId[] = ['all', ...Array.from(new Set(projects.map((project) => project.categoryId)))];
-  const filteredProjects = activeFilterId === 'all' ? projects : projects.filter((project) => project.categoryId === activeFilterId);
-  const sectorCount = categoryKeys.length - 1;
+  const inCategory = (key: CategoryId) => (key === 'all' ? projects : projects.filter((project) => project.categoryId === key));
+  const filteredProjects = inCategory(activeFilterId);
   const external = (link: string) => !link.startsWith('mailto:') && !link.startsWith('/');
+
+  /** The prints slide to their new place where the browser can do it (View Transitions). */
+  const filter = (key: CategoryId) => {
+    const doc = document as Document & { startViewTransition?: (update: () => void) => unknown };
+    if (!doc.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) setActiveFilterId(key);
+    else doc.startViewTransition(() => flushSync(() => setActiveFilterId(key)));
+  };
 
   return (
     <>
       <ServicesLayout lang={lang} source="portfolio" switchPath="/portfolio/">
         <div className="pf">
-          <header className="wrap service-hero">
-            <nav className="service-breadcrumb" aria-label={lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb'}>
-              <Link to={localizedPath('/', lang)}>{t.nav.home}</Link>
-              <span aria-hidden="true">›</span>
-              <span aria-current="page">{t.nav.portfolio}</span>
-            </nav>
-            <p className="eyebrow">{t.hero.eyebrow}</p>
-            <h1>
-              {t.hero.title_lead} <span className="pf-accent">{t.hero.title_sub}</span>
-            </h1>
-            <p className="service-lede">{t.hero.description}</p>
-            <ServiceActions lang={lang} source="portfolio_hero" />
-            <dl className="pf-stats">
-              <div>
-                <dt>{t.aside.projects_label}</dt>
-                <dd>{projects.length}</dd>
-              </div>
-              <div>
-                <dt>{t.aside.sectors_label}</dt>
-                <dd>{sectorCount}</dd>
-              </div>
-            </dl>
+          <header className="wrap service-hero service-hero--split">
+            <div>
+              <nav className="service-breadcrumb" aria-label={es ? 'Ruta de navegación' : 'Breadcrumb'}>
+                <Link to={localizedPath('/', lang)}>{t.nav.home}</Link>
+                <span aria-hidden="true">›</span>
+                <span aria-current="page">{t.nav.portfolio}</span>
+              </nav>
+              <h1>
+                {t.hero.title_lead}{' '}
+                <span className="mk-wrap">
+                  {t.hero.title_sub}
+                  <MarkerStroke shape="under" eager delay={900} />
+                </span>
+              </h1>
+              <p className="service-lede">{t.hero.description}</p>
+              <ServiceActions lang={lang} source="portfolio_hero" />
+            </div>
+            <div className="pf-wall" aria-hidden="true">
+              {WALL.map(([id, name]) => {
+                const project = projects.find((item) => item.id === id)!;
+                return (
+                  <figure key={id} className="print" onPointerDown={dragNote}>
+                    <img src={project.image} alt="" width={1280} height={720} draggable={false} decoding="async" />
+                    <figcaption>{name}</figcaption>
+                  </figure>
+                );
+              })}
+              <MarkerNote text={es ? 'las cuatro están en línea' : 'all four are live'} eager delay={1700} className="pf-live" />
+            </div>
           </header>
 
           <section id="project-grid" className="wrap service-section">
-            <p className="eyebrow">{t.filterHeader.eyebrow}</p>
             <h2>{t.filterHeader.title}</h2>
-            <div className="pf-filters" role="group" aria-label={lang === 'es' ? 'Filtrar proyectos por sector' : 'Filter projects by sector'}>
+            <div className="pf-tabs" role="group" aria-label={es ? 'Filtrar proyectos por sector' : 'Filter projects by sector'}>
               {categoryKeys.map((catKey) => (
-                <button key={catKey} type="button" className="pf-chip" onClick={() => setActiveFilterId(catKey)} aria-pressed={activeFilterId === catKey}>
-                  {t.categories[catKey]}
+                <button key={catKey} type="button" onClick={() => filter(catKey)} aria-pressed={activeFilterId === catKey}>
+                  {t.categories[catKey]} <small>{inCategory(catKey).length}</small>
                 </button>
               ))}
             </div>
-            <p className="pf-count" aria-live="polite">
-              {t.filterHeader.showing} <b>{filteredProjects.length}</b> {t.filterHeader.of} {projects.length} {t.filterHeader.projectsSuffix}
+            <p className="vh" aria-live="polite">
+              {t.filterHeader.showing} {filteredProjects.length} {t.filterHeader.of} {projects.length} {t.filterHeader.projectsSuffix}
             </p>
             <div className="pf-grid">
               {filteredProjects.map((project, index) => (
-                <article className="pf-card" key={project.id}>
-                  <div className="pf-shot">
-                    <img src={project.image} alt={project.alt} width={1280} height={720} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
-                    <span className="pf-cat">{project.category}</span>
-                  </div>
-                  <div className="pf-body">
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                    <a
-                      className="service-text-link"
-                      href={project.link}
-                      target={external(project.link) ? '_blank' : undefined}
-                      rel={external(project.link) ? 'noopener noreferrer' : undefined}
-                    >
-                      {project.linkLabel} →
-                    </a>
-                  </div>
+                <article className="print pf-card" key={project.id} style={{ viewTransitionName: `project-${project.id}` } as React.CSSProperties}>
+                  <img src={project.image} alt={project.alt} width={1280} height={720} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
+                  <MarkerNote text={INK_FACTS[project.id][lang]} tone="green" delay={(index % 3) * 260} />
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <a
+                    href={project.link}
+                    target={external(project.link) ? '_blank' : undefined}
+                    rel={external(project.link) ? 'noopener noreferrer' : undefined}
+                  >
+                    {project.linkLabel} <span aria-hidden="true">{external(project.link) ? '↗' : '→'}</span>
+                    <span className="vh">: {project.title}</span>
+                  </a>
                 </article>
               ))}
             </div>
           </section>
 
-          <section className="wrap service-section" aria-label={lang === 'es' ? 'Evidencia operativa' : 'Operational evidence'}>
+          <section className="wrap service-section" aria-label={es ? 'Evidencia operativa' : 'Operational evidence'}>
             <ul className="pf-evidence">
               {t.evidence.map((metric) => (
                 <li key={metric.value}>
@@ -617,7 +652,6 @@ export default function PortfolioPage() {
           </section>
 
           <section className="wrap service-section service-close">
-            <p className="eyebrow">{t.cta.eyebrow}</p>
             <h2>{t.cta.title}</h2>
             <p>{t.cta.description}</p>
             <ServiceActions lang={lang} source="portfolio_close" />

@@ -1,0 +1,100 @@
+/* A sketch that becomes a site that gets a customer. See SiteStory.tsx. Sizes follow the picture (cqw). */
+.leo .ss{min-width:0;max-width:560px;width:100%;justify-self:end}
+.leo .ss p{margin:0;max-width:none}
+.leo .ss-stage{container-type:inline-size;position:relative}
+.leo .ss-win{position:relative;border-radius:10px;background:#fbfaf5;color:var(--ink);transform:rotate(-1.8deg);transition:transform .7s cubic-bezier(.3,1.4,.5,1);box-shadow:0 40px 80px -28px rgba(0,0,0,.95)}
+.leo .ss[data-live] .ss-win{transform:none}
+/* tape on the sketch */
+.leo .ss-win::before{content:'';position:absolute;z-index:4;left:50%;top:-13px;width:110px;height:28px;margin-left:-55px;background:rgba(255,246,196,.72);transform:rotate(-2deg);transition:opacity .3s,translate .3s}
+.leo .ss[data-live] .ss-win::before{opacity:0;translate:0 -12px}
+.leo .ss-chrome{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:10px 10px 0 0;background:#e4e2da;opacity:0;transition:opacity .3s}
+.leo .ss[data-live] .ss-chrome{opacity:1;transition-delay:.35s}
+.leo .ss-chrome i{width:9px;height:9px;border-radius:9px;background:#ff5f57}.leo .ss-chrome i+i{background:#febc2e}.leo .ss-chrome i+i+i{background:#28c840}
+.leo .ss-chrome span{flex:1;margin:0 40px 0 8px;padding:0 12px;border-radius:6px;background:#fbfaf5;font-size:12px;line-height:21px;color:#45504c;text-align:center}
+.leo .ss-page{position:relative;aspect-ratio:100/64;overflow:hidden;border-radius:0 0 10px 10px}
+.leo .ss-page>div{position:absolute;inset:0}
+.leo .ss-page p,.leo .ss-page svg{position:absolute}
+
+/* the sketch, on graph paper */
+.leo .ss-sketch{background:linear-gradient(#dfe8ea 1px,transparent 1px) 0 0/100% 5cqw,linear-gradient(90deg,#dfe8ea 1px,transparent 1px) 0 0/5cqw 100%,#fbfaf5}
+.leo .ss-sketch svg{inset:0;width:100%;height:100%}
+.leo .ss-sketch path{fill:none;stroke:#23302b;stroke-width:.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.1;animation:ssDraw .6s ease-in-out calc(var(--i) * .3s + .2s) both}
+.leo .ss-sketch path.red{stroke:#d3343b}
+@keyframes ssDraw{0%{stroke-dashoffset:1;opacity:0}8%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+.leo .ss-page .ss-hand{color:#23302b;font-family:'Nothing You Could Do','Caveat',cursive;line-height:1.35;white-space:nowrap;animation:ssWrite .9s ease-in-out both}
+@keyframes ssWrite{from{clip-path:inset(-20% 100% -20% -5%)}to{clip-path:inset(-20% -5% -20% -5%)}}
+.leo .ss-hand.ss-h{left:5%;top:20%;font-size:5.7cqw;animation-delay:.5s;animation-duration:1.2s}
+.leo .ss-h span{display:block}
+.leo .ss-hand.ss-btn{left:5%;top:62.5%;width:40%;text-align:center;font-size:3.4cqw;animation-delay:2.1s}
+.leo .ss-page .ss-hand.ss-pencil{left:63%;top:85%;font-size:3.1cqw;color:#d3343b;animation-delay:3.1s}
+/* once the site is up the drawing is already there underneath */
+.leo .ss[data-live] .ss-sketch :is(path,.ss-hand){animation:none}
+
+/* the finished page wipes in over the drawing */
+.leo .ss-real{background:#ffc62e;color:#3a1220;clip-path:inset(0 100% 0 0)}
+.leo .ss[data-live] .ss-real{clip-path:inset(0);transition:clip-path 1.25s cubic-bezier(.6,0,.25,1)}
+.leo .ss-edge{position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--xl);opacity:0}
+.leo .ss[data-scene="site"] .ss-edge{animation:ssEdge 1.25s cubic-bezier(.6,0,.25,1)}
+@keyframes ssEdge{0%{left:0;opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+.leo .ss-shop{left:5%;top:6.5%;font-size:2.9cqw;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.leo .ss-menu{right:5%;top:9%;display:flex;gap:2.4cqw}
+.leo .ss-menu i{width:6cqw;height:.7cqw;border-radius:9px;background:currentColor;opacity:.75}
+.leo .ss-real .ss-h{left:5%;top:22%;font-family:var(--f-disp);font-weight:900;font-variation-settings:'wdth' 80;font-size:8.1cqw;line-height:.92;letter-spacing:-.035em}
+.leo .ss-sub{left:5%;top:49.5%;font-size:2.7cqw;font-weight:500;line-height:1.3}
+.leo .ss-real .ss-btn{left:5%;top:61.5%;width:40.5%;height:15%;display:grid;place-items:center;border-radius:99px;background:#3a1220;color:#fff;font-size:3cqw;font-weight:700;line-height:1}
+.leo .ss-real .ss-btn[data-hit]{animation:ssHit .5s ease-out}
+.leo .ss-real .ss-btn[data-hit="1"]{animation-name:ssHit1}.leo .ss-real .ss-btn[data-hit="2"]{animation-name:ssHit2}
+@keyframes ssHit{0%{scale:1;box-shadow:0 0 0 0 rgba(58,18,32,.5)}30%{scale:.94}100%{scale:1;box-shadow:0 0 0 3cqw rgba(58,18,32,0)}}
+@keyframes ssHit1{0%{scale:1;box-shadow:0 0 0 0 rgba(58,18,32,.5)}30%{scale:.94}100%{scale:1;box-shadow:0 0 0 3cqw rgba(58,18,32,0)}}
+@keyframes ssHit2{0%{scale:1;box-shadow:0 0 0 0 rgba(58,18,32,.5)}30%{scale:.94}100%{scale:1;box-shadow:0 0 0 3cqw rgba(58,18,32,0)}}
+.leo .ss-d1{left:55.5%;top:16.5%;width:41%;filter:drop-shadow(0 1.4cqw 1.2cqw rgba(110,50,0,.35));animation:ssSpin 40s linear infinite}
+.leo .ss-d2{left:82%;top:69%;width:25%;filter:drop-shadow(0 1cqw 1cqw rgba(110,50,0,.35))}
+@keyframes ssSpin{to{rotate:360deg}}
+
+/* the visitor */
+.leo .ss-cursor{position:absolute;z-index:5;left:32%;top:calc(32px + (100% - 32px) * .71);display:flex;align-items:flex-start;animation:ssArrive 1.35s cubic-bezier(.3,.1,.2,1) both}
+.leo .ss-cursor[data-v="1"]{animation-name:ssArrive1}
+.leo .ss-cursor svg{width:20px;height:20px;fill:#7a3ff2;stroke:#fff;stroke-width:1.4;stroke-linejoin:round}
+.leo .ss-cursor b{margin:15px 0 0 -3px;padding:0 9px;border-radius:4px 11px 11px 11px;background:#7a3ff2;color:#fff;font-size:12px;font-weight:600;line-height:23px;white-space:nowrap}
+.leo .ss-cursor[data-v="1"] svg{fill:#1463d8}.leo .ss-cursor[data-v="1"] b{background:#1463d8}
+.leo .ss-cursor[data-v="2"] svg{fill:#c42a78}.leo .ss-cursor[data-v="2"] b{background:#c42a78}
+@keyframes ssArrive{0%{translate:300px -60px;opacity:0}18%{opacity:1}62%{translate:70px -84px}100%{translate:0 0}}
+@keyframes ssArrive1{0%{translate:160px 150px;opacity:0}18%{opacity:1}60%{translate:150px -40px}100%{translate:0 0}}
+
+/* what the owner sees */
+.leo .ss-low{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:18px;margin:-7cqw 3% 0 5%;align-items:start}
+.leo .ss-chat{margin-top:2.5cqw!important;padding:10px 14px 11px;border-radius:4px 14px 14px 14px;background:#dcf8c6;color:#16241c;font-size:14px;line-height:1.35;box-shadow:0 14px 30px -10px rgba(0,0,0,.7);opacity:0;scale:.7;transform-origin:20% 0}
+.leo .ss-chat b{display:block;font-size:12px;color:#1f7a4d}
+.leo .ss-chat[data-on]{opacity:1;scale:1;transition:opacity .2s .25s,scale .45s cubic-bezier(.3,1.6,.5,1) .25s}
+.leo .ss-dash{padding:14px 20px 8px;border-radius:12px;background:#0b1512;border:1px solid rgba(243,240,232,.16);box-shadow:0 26px 60px -20px #000;opacity:.5;transition:opacity .4s}
+/* no site yet, nothing to count */
+.leo .ss-dash dd{opacity:0;transition:opacity .4s}
+.leo .ss[data-live] :is(.ss-dash,.ss-dash dd){opacity:1;transition-delay:.9s}
+.leo .ss-label{font-size:12px;line-height:1.4;color:#a9b6b2;padding-bottom:8px}
+.leo .ss-dash dl{margin:0}
+.leo .ss-dash dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:0 -20px;padding:7px 20px;border-top:1px solid rgba(243,240,232,.09);transition:background .4s}
+.leo .ss-dash dl>div[data-hot]{background:rgba(99,230,190,.1)}
+.leo .ss-dash dt{font-size:13.5px;line-height:1.35;color:#c3cfca}
+.leo .ss-dash dd{margin:0;font-family:var(--f-disp);font-weight:800;font-size:21px;line-height:1.1;font-variant-numeric:tabular-nums}
+.leo .ss-num{display:inline-block}
+.leo .ss[data-scene="count"] .ss-num,.leo .ss[data-scene="arrive"] .ss-num{animation:ssNum .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes ssNum{from{translate:0 60%;opacity:0}}
+.leo .ss-dash .mk--circle{left:-38%;width:176%;top:-28%;height:156%}
+.leo .ss-note{margin:18px 6px 0 auto;font-size:19px}
+
+/* the three steps, also the controls */
+.leo .ss-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0 0;padding:0}
+.leo .ss-steps button{width:100%;height:100%;padding:12px 0 6px;text-align:left;border-top:2px solid var(--rule);color:#a9b6b2;font-size:14px;line-height:1.4;transition:color .3s,border-color .3s}
+.leo .ss-steps button span{color:var(--mint);font-weight:700;margin-right:3px}
+.leo .ss-steps button[data-on]{color:var(--bone);border-color:var(--mint)}
+.leo .ss-steps button:hover{color:var(--bone)}
+.leo .ss .ss-fine{margin-top:12px;font-size:12px;line-height:1.5;color:#8d9995}
+
+@container (max-width:470px){
+  .leo .ss-low{grid-template-columns:minmax(0,1fr);gap:12px;margin-inline:0}
+  .leo .ss-low>div:first-child{display:flex;align-items:flex-start;gap:14px;padding-left:4%}
+  .leo .ss-chat{flex:none}.leo .ss-note{margin:calc(7cqw + 4px) 0 0;font-size:16px}
+  .leo .ss-dash dl>div{padding-block:6px}
+}
+@media (max-width:900px){.leo .ss{justify-self:center}}
+@media (prefers-reduced-motion:reduce){.leo .ss *,.leo .ss *::before{animation:none!important;transition:none!important}}

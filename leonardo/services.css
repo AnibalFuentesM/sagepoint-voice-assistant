@@ -1,34 +1,55 @@
 .leo.service-site { background:#000; color:var(--bone); font-family:var(--f-ui); overflow-x:clip; }
 .service-site .nav { position:relative; }
 .service-site .nav-in { min-height:70px; height:auto; padding-block:12px; flex-wrap:wrap; }
-.service-site .service-hero { padding-block:clamp(50px,7vw,100px); }
-.service-site .service-breadcrumb { display:flex; align-items:center; flex-wrap:wrap; gap:9px; color:var(--ash); font-size:13px; margin-bottom:56px; }
+.service-site .service-hero { padding-block:clamp(40px,5vw,72px) clamp(56px,7vw,100px); }
+.service-site .service-hero--split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:clamp(36px,5vw,84px); align-items:center; }
+.service-site .service-hero--split h1 { font-size:clamp(34px,3.9vw,60px); }
+.service-site .service-hero--split .service-lede { font-size:clamp(16.5px,1.3vw,19px); line-height:1.6; }
+.service-site .service-breadcrumb { display:flex; align-items:center; flex-wrap:wrap; gap:9px; color:var(--ash); font-size:13px; margin-bottom:34px; }
 .service-site .service-breadcrumb a:hover,.service-site .service-text-link { color:var(--mint); }
-.service-site h1 { font-family:var(--f-disp); font-weight:800; font-size:clamp(38px,6vw,84px); line-height:1.03; letter-spacing:-.055em; max-width:1050px; margin:18px 0 24px; text-wrap:balance; }
-.service-site h2 { font-family:var(--f-disp); font-size:clamp(28px,4vw,52px); line-height:1.1; letter-spacing:-.04em; max-width:850px; margin:12px 0 24px; text-wrap:balance; }
+.service-site h1 { font-family:var(--f-disp); font-weight:900; font-variation-settings:'wdth' 87; font-size:clamp(36px,5.4vw,80px); line-height:.9; letter-spacing:-.03em; text-transform:uppercase; max-width:1050px; margin:0 0 26px; text-wrap:balance; }
+.service-site h2 { font-family:var(--f-disp); font-weight:900; font-variation-settings:'wdth' 87; font-size:clamp(32px,4.2vw,60px); line-height:.92; letter-spacing:-.028em; text-transform:uppercase; max-width:850px; margin:0 0 24px; text-wrap:balance; }
 .service-site h3 { font-size:20px; line-height:1.3; margin:0 0 12px; }
 .service-site p,.service-site li { line-height:1.75; }
 .service-site .service-lede { font-size:clamp(18px,2vw,23px); max-width:800px; color:#c3cfca; }
 .service-site .service-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
-.service-site .service-section { padding-block:clamp(56px,7vw,100px); border-top:1px solid var(--rule); }
+.service-site .service-section { padding-block:clamp(56px,6.4vw,92px); border-top:1px solid var(--rule); }
+.service-site .service-split { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:28px clamp(36px,6vw,96px); align-items:start; }
+.service-site .service-split h2 { margin-bottom:20px; }
+.service-site .service-split p:not(.slip>p) { max-width:62ch; margin-top:0; color:#c3cfca; font-size:16.5px; }
+.service-site .service-split--slip { grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); align-items:center; }
 .service-site .service-section>p:not(.eyebrow) { max-width:850px; color:#c3cfca; font-size:17px; }
 .service-site .service-symptoms { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; padding:0; list-style:none; margin-top:35px; }
-.service-site .service-symptoms li,.service-site .service-card,.service-site .service-steps li { background:var(--card); border:1px solid var(--rule); border-radius:var(--r-card); padding:25px; }
+.service-site .service-symptoms li,.service-site .service-card { background:var(--card); border:1px solid var(--rule); border-radius:var(--r-card); padding:25px; }
 .service-site .service-symptoms li::before { content:'•'; color:var(--mint); display:block; font-size:25px; line-height:1; margin-bottom:14px; }
 .service-site .service-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:35px; }
 .service-site .service-card p { color:#b9c5c0; margin:0 0 16px; }
 .service-site .service-card a:hover { color:var(--mint); }
-.service-site .service-steps { list-style:none; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
-.service-site .service-step-number { color:var(--mint); font:700 25px var(--f-mono); }
-.service-site .service-steps p { margin:10px 0 0; color:#c3cfca; }
-.service-site .service-proof { background:linear-gradient(120deg,rgba(99,230,190,.09),transparent 60%); }
-.service-site .service-faq { max-width:930px; }
+.service-site .service-steps { list-style:none; padding:0; margin:52px 0 0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:36px clamp(24px,3vw,44px); }
+.service-site .service-list { list-style:none; padding:0; margin:0; }
+.service-site .service-list li { display:flex; gap:20px; padding:22px 0; border-top:1px solid var(--rule); }
+.service-site .service-list li:first-child { border-top:0; padding-top:4px; }
+.service-site .service-list .mk--check { margin-top:5px; }
+.service-site .service-list h3 { font-size:18px; font-weight:700; margin:0 0 5px; }
+.service-site .service-list p { font-size:15.5px; line-height:1.6; margin:0; }
+.service-site .service-index { list-style:none; padding:0; margin:0; }
+.service-site .service-index a { display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:17px 0; border-top:1px solid var(--rule); transition:color .2s,padding .25s; }
+.service-site .service-index li:first-child a { border-top:0; padding-top:4px; }
+.service-site .service-index h3 { margin:0; font-size:17.5px; font-weight:600; }
+.service-site .service-index a:hover { color:var(--mint); padding-left:8px; }
+.service-site .service-step-number { position:relative; display:inline-grid; place-items:center; width:52px; height:46px; color:var(--bone); font-family:var(--f-disp); font-weight:800; font-size:24px; line-height:1; }
+.service-site .service-step-number .mk--circle { left:0; top:0; width:100%; height:100%; }
+.service-site .service-steps p { margin:16px 0 0; color:#c3cfca; font-size:15.5px; line-height:1.6; }
+.service-site .service-faq { max-width:930px; margin-bottom:22px; }
+.service-site .service-faq details:first-child { padding-top:4px; }
 .service-site .service-faq details { border-bottom:1px solid var(--rule); padding:22px 0; }
 .service-site .service-faq summary { cursor:pointer; font-size:18px; font-weight:700; }
 .service-site .service-faq p { color:#c3cfca; max-width:800px; }
 .service-site .service-close { padding-bottom:110px; }
-@media(max-width:850px){.service-site .nav-links{display:none}.service-site .service-symptoms{grid-template-columns:1fr}.service-site .service-cards,.service-site .service-steps{grid-template-columns:1fr}}
-@media(max-width:540px){.service-site .nav-in{gap:12px}.service-site .nav-act{margin-left:auto}.service-site .nav-act>.pill{display:none}.service-site .service-breadcrumb{margin-bottom:32px}.service-site .service-hero{padding-top:42px}.service-site .service-actions .pill{width:100%;justify-content:center;text-align:center}}
+@media(max-width:1100px){.service-site .service-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.service-site .service-hero--split,.service-site .service-split,.service-site .service-split--slip{grid-template-columns:minmax(0,1fr)}.service-site .stickies{grid-template-columns:minmax(0,1fr);max-width:520px}}
+@media(max-width:850px){.service-site .nav-links{display:none}.service-site .service-symptoms,.service-site .service-cards{grid-template-columns:1fr}}
+@media(max-width:540px){.service-site .service-steps{grid-template-columns:minmax(0,1fr);gap:26px}.service-site .nav-in{gap:12px}.service-site .nav-act{margin-left:auto}.service-site .nav-act>.pill{display:none}.service-site .service-breadcrumb{margin-bottom:32px}.service-site .service-hero{padding-top:42px}.service-site .service-actions .pill{width:100%;justify-content:center;text-align:center}}
 /* .service-card also exists in the /web/ stylesheet (min-height:25rem, space-between); reset it here so service pages size to content. */
 .service-site .service-card { min-height:0; justify-content:flex-start; gap:10px; }
 /* Guides are long-form: readable measure and space between paragraphs. */
