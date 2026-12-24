@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { MarkerNote, MarkerStroke } from './Marker';
 
 /** English pricing ladder (US prices). The Spanish ladder in LeonardoHome keeps the Guatemala prices. */
 export default function PricingEn({
@@ -17,8 +18,9 @@ export default function PricingEn({
         </p>
         <article className="prow prow--lead spot" data-rv>
           <div className="prow-price">
-            <b>$750</b>
+            <b className="mk-wrap">$750<MarkerStroke shape="circle" delay={250} /></b>
             <span>fixed, paid on delivery</span>
+            <MarkerNote text="you only pay if it's useful" delay={1800} />
           </div>
           <div className="prow-body">
             <h3>14-Day Dashboard Pilot</h3>

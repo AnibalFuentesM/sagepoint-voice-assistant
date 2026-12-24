@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import {
@@ -12,15 +12,15 @@ import BookingModal from './BookingModal';
 import RoiEstimator from './RoiEstimator';
 import { getEnglishBookingUrl } from './booking';
 import { translateLeo, type LeoLanguage } from './leonardoEnglish';
-import { STACK, TILES } from './leonardoData';
+import { STACK } from './leonardoData';
 import WhatsAppButton from '../components/WhatsAppButton';
 import { FOUNDER_LINKEDIN, FOUNDER_PHOTO } from './booking';
-import HeroCockpit from './HeroCockpit';
-import BeforeAfter from './BeforeAfter';
+import SheetHero from './SheetHero';
+import SheetTabs from './SheetTabs';
+import { MarkerNote, MarkerStroke } from './Marker';
 import DataFlow from './DataFlow';
 import MobileMenu from './MobileMenu';
 import TrustGrid from './TrustGrid';
-import CtaReassure from './CtaReassure';
 import PricingEn from './PricingEn';
 import { useHashScroll } from './useHashScroll';
 import { useSpotlight } from './useSpotlight';
@@ -48,28 +48,6 @@ const PACKAGE_NAMES: Record<string, string> = {
   custom: 'Sala de Control',
   retainer: 'Soporte Cercano',
 };
-
-// ---------------------------------------------------------------- flythrough geometry
-const FLY_TILES = TILES.slice(0, 14); // strongest dashboard and automation views
-const FLY_N = FLY_TILES.length;
-const START = 0.24; // progress where the flight begins
-const ZFAR = 2400; // spawn depth
-const FOCAL = 820; // camera focal length
-const LOOPS = 2.0; // how far the field advances across the section
-
-/** Deterministic per-card jitter, so the layout is identical on every render and on the server. */
-function seeded(i: number) {
-  let s = (i * 2654435761 + 12345) >>> 0;
-  const f = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
-  f();
-  f();
-  f();
-  return f;
-}
-
-type FlyCard = { ang: number; rad: number; birth: number; spin: number; sz: number; src: string; h: number };
-
-const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
 /** Real client websites shown under "Our work" (same sites as the portfolio). */
 const CLIENT_SITES = [
@@ -104,40 +82,8 @@ export default function LeonardoHome() {
   /** Package the visitor last showed interest in, by id. Drives the closer echo and the modal. */
   const [pickedId, setPickedId] = useState<string | null>(null);
   const [booking, setBooking] = useState({ open: false, pkg: 'general', source: 'nav' });
-  /** 'on' only on screens with room for the flythrough, and never under reduced-motion. */
-  const [cinema, setCinema] = useState(false);
-  /** Decorative cards wait until the browser is idle so the headline renders first. */
-  const [fieldReady, setFieldReady] = useState(false);
-
   const rootRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
-  const flightRef = useRef<HTMLElement>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
-  const roomRef = useRef<HTMLDivElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
-  const fieldRef = useRef<HTMLDivElement>(null);
-  const plateRef = useRef<HTMLDivElement>(null);
-  const landingRef = useRef<HTMLDivElement>(null);
-  const cueRef = useRef<HTMLDivElement>(null);
-  const cardEls = useRef<(HTMLDivElement | null)[]>([]);
-
-  const cards = useMemo<FlyCard[]>(
-    () =>
-      Array.from({ length: FLY_N }, (_, i) => {
-        const r = seeded(i + 3);
-        const t = FLY_TILES[i];
-        return {
-          ang: i * 2.39996 + r() * 0.55, // golden angle keeps them evenly scattered
-          rad: 0.36 + Math.pow(r(), 0.7) * 0.92, // leave a corridor around the headline
-          birth: (i / FLY_N) * 0.92 + r() * 0.05,
-          spin: (r() - 0.5) * 10,
-          sz: 0.68 + r() * 0.7,
-          src: t.src,
-          h: t.h,
-        };
-      }),
-    [],
-  );
 
   useEffect(() => {
     trackPageView(localizedPath('/', lang), title, lang);
@@ -194,199 +140,32 @@ export default function LeonardoHome() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  /** Decide whether the flythrough runs at all, and re-decide when the viewport or the preference changes. */
+  /** Fit the closer headline to its column once the webfonts have landed. */
   useEffect(() => {
-    const roomy = window.matchMedia('(min-width: 860px) and (min-height: 620px)');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const decide = () => setCinema(roomy.matches && !reduce.matches);
-    decide();
-    roomy.addEventListener('change', decide);
-    reduce.addEventListener('change', decide);
-    return () => {
-      roomy.removeEventListener('change', decide);
-      reduce.removeEventListener('change', decide);
-    };
-  }, []);
-
-  /** Build the card field only once the main thread is free, or as soon as the visitor scrolls. */
-  useEffect(() => {
-    if (!cinema) {
-      setFieldReady(false);
-      return;
-    }
-    let done = false;
-    const go = () => {
-      if (!done) {
-        done = true;
-        setFieldReady(true);
-      }
-    };
-    const idle = (window as unknown as { requestIdleCallback?: typeof requestIdleCallback })
-      .requestIdleCallback;
-    const handle = idle ? idle(go, { timeout: 2500 }) : window.setTimeout(go, 1200);
-    window.addEventListener('scroll', go, { passive: true, once: true });
-    return () => {
-      done = true;
-      window.removeEventListener('scroll', go);
-      if (idle && 'cancelIdleCallback' in window) {
-        (window as unknown as { cancelIdleCallback: (h: number) => void }).cancelIdleCallback(
-          handle as number,
-        );
-      } else {
-        window.clearTimeout(handle as number);
-      }
-    };
-  }, [cinema]);
-
-  /**
-   * The flythrough itself. This stays imperative on purpose: it writes transforms for the
-   * elements on every animation frame, and routing that through React state would drop frames.
-   */
-  useEffect(() => {
-    const flight = flightRef.current;
-    if (!flight) return;
-
-    const fit = (el: HTMLElement, avail: number, max: number) => {
-      el.style.fontSize = '100px';
-      const natural = el.offsetWidth;
+    const fit = () => {
+      const closer = rootRef.current?.querySelector<HTMLElement>('.closer-disp');
+      const parent = closer?.closest('.wrap') as HTMLElement | null;
+      if (!closer || !parent) return;
+      closer.style.fontSize = '100px';
+      const natural = closer.offsetWidth;
       if (!natural) return;
-      el.style.fontSize = `${Math.min(max, (avail / natural) * 100)}px`;
+      const avail = parent.clientWidth - parseFloat(getComputedStyle(parent).paddingLeft) * 2;
+      closer.style.fontSize = `${Math.min(168, (avail / natural) * 100)}px`;
     };
-
-    const fitAll = () => {
-      const root = rootRef.current;
-      if (!root) return;
-      const vw = window.innerWidth;
-      const depth = window.innerHeight * 1.25;
-      root.querySelectorAll<HTMLElement>('[data-fit]').forEach((el) => {
-        const m = el.dataset.fit;
-        const avail =
-          m === 'd' ? depth * 0.86 : m === 'd-sm' ? depth * 0.3 : m === 'w-sm' ? vw * 0.78 : vw * 0.955;
-        fit(el, avail, 460);
-      });
-      const closer = root.querySelector<HTMLElement>('.closer-disp');
-      if (closer) {
-        const parent = closer.closest('.wrap') as HTMLElement | null;
-        if (parent) {
-          fit(
-            closer,
-            parent.clientWidth - parseFloat(getComputedStyle(parent).paddingLeft) * 2,
-            168,
-          );
-        }
-      }
-    };
-
-    const render = () => {
-      const rect = flight.getBoundingClientRect();
-      const span = rect.height - window.innerHeight;
-      const p = cinema && span > 0 ? clamp01(-rect.top / span) : 0;
-      flight.style.setProperty('--flight-p', p.toFixed(3));
-      if (landingRef.current) landingRef.current.style.pointerEvents = 'none';
-      // The cockpit sits over the hero buttons and stays invisible until p = 0.7. Until it is
-      // mostly visible it must not swallow the clicks meant for "Book a free call".
-      const cockpit = landingRef.current?.querySelector<HTMLElement>('.leo-cockpit');
-      if (cockpit) cockpit.style.pointerEvents = cinema && p < 0.85 ? 'none' : '';
-
-      // The camera dollies down the room, then the walls sweep past the lens.
-      if (boxRef.current) {
-        const q = clamp01(p / 0.22);
-        const depth = window.innerHeight * 1.25;
-        boxRef.current.style.transform = `translateZ(${(Math.pow(q, 1.55) * depth * 0.92).toFixed(1)}px)`;
-      }
-      if (roomRef.current) roomRef.current.style.opacity = (0.06 * (1 - clamp01((p - 0.15) / 0.09))).toFixed(3);
-      if (glowRef.current) {
-        glowRef.current.style.opacity = cinema ? clamp01((p - 0.13) / 0.12).toFixed(3) : '1';
-      }
-
-      // Keep the offer and CTA visible from the first frame to the last. No exit fade: once the
-      // stage unpins it scrolls away with its content, instead of leaving a blank black screen.
-      const out = 1;
-      if (plateRef.current) {
-        const f = out;
-        plateRef.current.style.opacity = f.toFixed(3);
-        plateRef.current.style.transform = cinema ? `translateY(${(-220 * clamp01((p - 0.64) / 0.32)).toFixed(1)}px)` : '';
-        
-        const fadeElements = plateRef.current.querySelectorAll<HTMLElement>('.ctareassure, .micro');
-        fadeElements.forEach((el) => {
-          el.style.opacity = cinema ? (1 - clamp01((p - 0.7) / 0.15)).toFixed(3) : '1';
-          el.style.pointerEvents = cinema && p > 0.8 ? 'none' : 'auto';
-        });
-      }
-      if (fieldRef.current) fieldRef.current.style.opacity = (1 - clamp01((p - 0.68) / 0.22)).toFixed(3);
-      if (cueRef.current) cueRef.current.style.opacity = (1 - clamp01(p / 0.05)).toFixed(2);
-
-      // The field: cards surface at the vanishing point and sail past the camera.
-      if (!cinema) return;
-      const travel = clamp01((p - START) / (1 - START));
-      const reach = Math.max(window.innerWidth, window.innerHeight) * 0.86;
-
-      cards.forEach((c, i) => {
-        const el = cardEls.current[i];
-        if (!el) return;
-        let u = travel * LOOPS - c.birth;
-        if (u <= 0) {
-          el.style.opacity = '0';
-          return;
-        }
-        if (u > 1) u = u % 1;
-        const z = ZFAR * (1 - u) - FOCAL * 0.74;
-        const k = FOCAL / (FOCAL + z);
-        if (k <= 0.03 || k > 8) {
-          el.style.opacity = '0';
-          return;
-        }
-        const sc = k * c.sz;
-        const x = Math.cos(c.ang) * c.rad * reach * k;
-        const y = Math.sin(c.ang) * c.rad * reach * k;
-        el.style.opacity = (Math.min(1, u * 8) * (1 - clamp01((sc - 1.4) / 1.5))).toFixed(3);
-        el.style.transform =
-          `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) ` +
-          `scale(${sc.toFixed(3)}) rotate(${(c.spin * k).toFixed(2)}deg)`;
-      });
-    };
-
-    if (!cinema) {
-      if (boxRef.current) boxRef.current.style.transform = '';
-      if (roomRef.current) roomRef.current.style.opacity = '';
-    }
-
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        render();
-        ticking = false;
-      });
-    };
-    const onResize = () => {
-      fitAll();
-      render();
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize, { passive: true });
-
-    // Fitting depends on the webfonts having landed, so measure again once they have.
     let alive = true;
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-      if (!alive) return;
-      fitAll();
-      requestAnimationFrame(() => {
-        fitAll();
-        render();
-      });
-    });
-    fitAll();
-    render();
-
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => alive && fit());
+    fit();
+    window.addEventListener('resize', fit, { passive: true });
     return () => {
       alive = false;
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', fit);
     };
-  }, [cinema, fieldReady, cards, lang]);
+  }, [lang]);
+
+  // The client's words stay whole in one string; only the stretch under the highlighter is split out.
+  const quote = t("“Tuvo la paciencia de entender nuestras ideas antes de proponer nada. El primer dashboard funcional llegó en menos de 10 días.”");
+  const quoteMark = t("en menos de 10 días");
+  const [quoteStart, quoteEnd] = quote.split(quoteMark);
 
   const pickPackage = (id: string, name: string) => {
     try {
@@ -501,89 +280,12 @@ export default function LeonardoHome() {
 
       <main id="top">
         {/* HERO */}
-        <section className="flight" id="flight" ref={flightRef} data-cinema={cinema ? 'on' : 'off'}>
-          <div className="stage">
-            <div className="room" id="room" ref={roomRef} aria-hidden="true">
-              <div className="box" id="box" ref={boxRef}>
-                <div className="face face--top">
-                  <span data-fit="w">Sagepoint</span>
-                </div>
-                <div className="face face--left">
-                  <span className="stack2">
-                    <b data-fit="d-sm">{t("Tus")}</b>
-                    <b data-fit="d">{t("Datos")}</b>
-                  </span>
-                </div>
-                <div className="face face--right">
-                  <span className="stack2">
-                    <b data-fit="d-sm">{t("Tu")}</b>
-                    <b data-fit="d">{t("Contexto")}</b>
-                  </span>
-                </div>
-                <div className="face face--bot">
-                  <span data-fit="w-sm">{t("Tú decides")}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="glow" id="glow" ref={glowRef} aria-hidden="true" />
-            <div className="field" id="field" ref={fieldRef} aria-hidden="true">
-              {cinema && fieldReady
-                ? cards.map((c, i) => (
-                    <div
-                      className="fly"
-                      key={i}
-                      ref={(el) => {
-                        cardEls.current[i] = el;
-                      }}
-                    >
-                      <img
-                        src={c.src}
-                        alt=""
-                        width={920}
-                        height={c.h}
-                        decoding="async"
-                        fetchPriority="low"
-                        loading="lazy"
-                      />
-                    </div>
-                  ))
-                : null}
-            </div>
-
-            <div className="plate" id="plate" ref={plateRef}>
-              <p className="eyebrow">{t("Dashboards y reportes automáticos para pymes")}</p>
-              <h1 className="hero-h1">
-                {t("Tus ventas, margen y cobros")} <em>{t("en un solo dashboard")}</em>
-              </h1>
-              <p className="hero-sub">
-                {t("Conectamos tus hojas de cálculo, tu CRM y tu sistema contable en un dashboard que se actualiza solo. Trabajo de nivel senior por una fracción de lo que cuesta un analista interno. Primer dashboard en 14 días.")}
-              </p>
-              <div className="hero-cta">
-                <a
-                  className="pill pill--fill"
-                  href={externalBookingUrl ?? '#agendar'}
-                  target={externalBookingUrl ? '_blank' : undefined}
-                  rel={externalBookingUrl ? 'noopener noreferrer' : undefined}
-                  onClick={(e) => handlePrimaryBooking(e, 'general', 'hero')}
-                >
-                  {t("Solicitar diagnóstico gratuito")}
-                </a>
-                <a className="pill pill--ghost" href="#paquetes">
-                  {t("Ver precios")}
-                </a>
-              </div>
-              <CtaReassure lang={lang} />
-            </div>
-
-            <div className="cockpit-landing" ref={landingRef}><HeroCockpit lang={lang} /></div>
-
-            <div className="cue" id="cue" ref={cueRef}>
-              <span>{t("Baja")}</span>
-              <i />
-            </div>
-          </div>
-        </section>
+        <SheetHero
+          lang={lang}
+          bookHref={externalBookingUrl ?? '#agendar'}
+          external={Boolean(externalBookingUrl)}
+          onBook={(e) => handlePrimaryBooking(e, 'general', 'hero')}
+        />
 
         {/* TICKER / HERRAMIENTAS */}
         <div className="ticker ticker--say" aria-label={t("Herramientas con las que trabajamos")}>
@@ -606,8 +308,6 @@ export default function LeonardoHome() {
           </div>
         </div>
 
-        <BeforeAfter lang={lang} />
-
         {/* CASES */}
         <section id="casos">
           <div className="wrap">
@@ -617,7 +317,7 @@ export default function LeonardoHome() {
                 <h2 className="sec-title">
                   {t("Lo que hemos")}
                   <br />
-                  {t("construido")}
+                  <span className="mk-wrap">{t("construido")}<MarkerStroke shape="under" tone="copper" delay={250} /></span>
                 </h2>
               </div>
               <p className="sec-lede">
@@ -803,8 +503,9 @@ export default function LeonardoHome() {
               </p>
               <article className="prow prow--lead spot" data-rv>
                 <div className="prow-price">
-                  <b>$750</b>
+                  <b className="mk-wrap">$750<MarkerStroke shape="circle" delay={250} /></b>
                   <span>{t("pago único")}</span>
+                  <MarkerNote text={t("empieza aquí")} delay={1800} />
                 </div>
                 <div className="prow-body">
                   <h3>{t("Radiografía de Datos")}</h3>
@@ -898,6 +599,10 @@ export default function LeonardoHome() {
           <div className="wrap">
             <div className="founder-card" data-rv>
               <div className="founder-identity">
+                <span className="mk-me">
+                  <MarkerStroke shape="arrow" delay={1100} />
+                  <MarkerNote text={t("ese soy yo")} delay={200} />
+                </span>
                 {FOUNDER_PHOTO ? (
                   <img
                     className="founder-photo"
@@ -957,19 +662,20 @@ export default function LeonardoHome() {
               </p>
             </div>
             <div className="quotes">
-              <figure className="quote" data-rv>
+              <figure className="quote quote--note" data-rv>
                 <blockquote>
-                  {t("“Tuvo la paciencia de entender nuestras ideas antes de proponer nada. El primer dashboard funcional llegó en menos de 10 días.”")}
+                  <i className="tape" aria-hidden="true" />
+                  {quoteStart}
+                  <mark>{quoteMark}</mark>
+                  {quoteEnd}
                 </blockquote>
                 <figcaption>
-                  <span className="av c">MS</span>
+                  <span className="kpi">
+                    <b>{t("10 días")}</b>
+                    {t("a producción")}
+                  </span>
                   <span className="who">
                     Meylin Sic<span>{t("Coordinadora de Proyecto")}</span>
-                  </span>
-                  <span className="kpi">
-                    {t("10 días")}
-                    <br />
-                    {t("a producción")}
                   </span>
                 </figcaption>
               </figure>
@@ -1036,6 +742,9 @@ export default function LeonardoHome() {
               {pickedId ? `${t('Diagnóstico para:')} ${t(PACKAGE_NAMES[pickedId])}` : null}
             </p>
             <div className="hero-cta" style={{ marginTop: 30 }} data-rv>
+              <span className="mk-go">
+                <MarkerNote text={t("de verdad, sin compromiso")} delay={350} />
+              </span>
               <a
                 className="pill pill--fill"
                 href={externalBookingUrl ?? '#agendar'}
@@ -1177,6 +886,7 @@ export default function LeonardoHome() {
         source={booking.source}
         onClose={() => setBooking((b) => ({ ...b, open: false }))}
       />
+      <SheetTabs lang={lang} />
       {!booking.open && <WhatsAppButton lang={lang} />}
     </div>
   );

@@ -246,8 +246,10 @@ test('local production preview serves the matching initial HTML', async () => {
 
 test('hidden hero cockpit does not block the hero buttons on desktop', () => {
   // The cockpit overlays the hero CTAs while it is still transparent; it must let clicks through.
-  const home = readFileSync('leonardo/LeonardoHome.tsx', 'utf8');
-  assert.match(home, /querySelector<HTMLElement>\('\.leo-cockpit'\)[\s\S]{0,120}pointerEvents = cinema && p < 0\.85 \? 'none' : ''/);
+  // The story keeps the cockpit click-through until its numbers have landed (scene 3).
+  const css = readFileSync('leonardo/heroStory.css', 'utf8');
+  assert.match(css, /\[data-cinema="on"\]:not\(\[data-live="1"\]\) \.leo-cockpit\{pointer-events:none\}/);
+  assert.match(css, /\[data-cinema=\"on\"\] :is\(\.st,\.sh-landing\)\{[^}]*pointer-events:none/);
 });
 
 test('analytics bootstrap queues gtag Arguments, preserving event name and parameters', async () => {
@@ -277,7 +279,8 @@ test('external booking URL is opt-in, English-only and wired to booking CTAs', a
 
   const home = readFileSync('leonardo/LeonardoHome.tsx', 'utf8');
   assert.match(home, /trackScheduleCall\(\{/);
-  assert.equal(home.match(/onClick=\{\(e\) => handlePrimaryBooking\(/g)?.length, 4);
+  assert.equal(home.match(/onClick=\{\(e\) => handlePrimaryBooking\(/g)?.length, 3);
+  assert.match(home, /onBook=\{\(e\) => handlePrimaryBooking\(e, 'general', 'hero'\)\}/);
   assert.match(home, /href=\{externalBookingUrl \?\? '#agendar'\}[\s\S]*?pickPackage\(id, PACKAGE_NAMES\[id\]\)/);
   assert.match(home, /if \(externalBookingUrl\) \{[\s\S]*?window\.open\(externalBookingUrl/);
 });

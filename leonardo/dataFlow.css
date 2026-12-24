@@ -133,11 +133,11 @@
 
 @media (max-width: 560px) {
   .leo .df-counter-widget {
-    top: 76%;
-    right: 50%;
-    transform: translateX(50%);
-    text-align: center;
-    align-items: center;
+    /* beside the line between Extraction and Validation, clear of every node */
+    top: 54%;
+    right: auto;
+    left: 14px;
+    padding: 9px 11px;
   }
 }
 

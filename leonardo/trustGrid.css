@@ -4,6 +4,12 @@
   gap: 16px;
   margin-top: 42px;
 }
+/* four commitments: 4, 2 x 2 or 1 per row, never 3 + 1 */
+@media (min-width: 760px) and (max-width: 1160px) {
+  .leo .trustgrid-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 .leo .trustgrid-card {
   background: var(--card);
   border-radius: 20px;

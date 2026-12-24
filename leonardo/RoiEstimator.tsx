@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { trackEvent } from '../utils/analytics';
 import type { LeoLanguage } from './leonardoEnglish';
+import { MarkerStroke } from './Marker';
 import './roi.css';
 
 type PackageId = 'quick-win' | 'executive';
@@ -14,6 +15,7 @@ const copy = {
   es: {
     eyebrow: 'Estimador de retorno',
     title: 'Ponle número al trabajo manual.',
+    struck: 'manual',
     intro: 'Ajusta tres datos de tu equipo para estimar el tiempo y el costo de preparar reportes.',
     team: 'Personas que preparan reportes',
     teamUnit: 'personas',
@@ -43,6 +45,7 @@ const copy = {
   en: {
     eyebrow: 'ROI estimator',
     title: 'Put a number on manual reporting.',
+    struck: 'manual',
     intro: 'Adjust three team inputs to estimate the time and cost of preparing reports.',
     team: 'People who build reports',
     teamUnit: 'people',
@@ -155,11 +158,18 @@ export default function RoiEstimator({ lang, onBook }: Props) {
     </div>
   );
 
+  // "manual" is the word the marker crosses out.
+  const [titleStart, titleEnd] = t.title.split(t.struck);
+
   return (
     <div className="wrap roi-estimator" ref={rootRef}>
       <div className="roi-heading">
         <p className="eyebrow">{t.eyebrow}</p>
-        <h2 className="sec-title">{t.title}</h2>
+        <h2 className="sec-title">
+          {titleStart}
+          <span className="mk-wrap">{t.struck}<MarkerStroke shape="strike" tone="copper" delay={250} /></span>
+          {titleEnd}
+        </h2>
         <p className="sec-lede">{t.intro}</p>
       </div>
       <div className="roi-grid">

@@ -18,6 +18,42 @@ const paired = path => {
   if (path === '/servicios/' || path === '/en/services/') return [{ lang: 'es', path: '/servicios/' }, { lang: 'en', path: '/en/services/' }];
   return [{ lang: getLang(path), path }];
 };
+organization.image = `${site}/og-en.png`;
+const SHARE_ALT = {
+  en: 'Sagepoint: your sales, margin and cash in one live dashboard',
+  es: 'Sagepoint: tus ventas, margen y cobros en un solo dashboard',
+};
+// Founder as a Person, so the organization has a named expert behind it (E-E-A-T).
+organization.founder = { '@type': 'Person', '@id': `${site}/#founder`, name: 'Anibal Fuentes', jobTitle: 'Founder, senior data analyst', image: `${site}/assets/img/anibal.jpg`, worksFor: { '@id': `${site}/#organization` }, knowsLanguage: ['es', 'en'], address: { '@type': 'PostalAddress', addressLocality: 'Guatemala City', addressCountry: 'GT' } };
+// The prerendered hero cannot know the screen. This goes first inside the section and sets the pinned
+// layout before the sheet is even parsed, so nothing jumps when React takes over (React replaces the
+// whole root, script included). Same condition as ROOMY in leonardo/SheetHero.tsx.
+const HERO_LAYOUT = `<script>(function(f){if(matchMedia('(min-width: 900px) and (min-height: 620px)').matches){f.dataset.cinema='on'}})(document.currentScript.parentNode)</script>`;
+// Published prices per language. Keep in step with leonardo/PricingEn.tsx (EN) and LeonardoHome.tsx (ES).
+const OFFERS = {
+  en: [
+    ['14-Day Dashboard Pilot', 'Two data sources connected and a working dashboard with up to eight numbers in 14 days. Paid on delivery; if it is not useful, you do not pay.', { price: '750' }],
+    ['Executive Cockpit', 'Up to four sources, up to three dashboards and one automated report, with training and documentation. 4 to 6 weeks.', { price: '3900' }],
+    ['Control Room', 'For businesses running on several systems: data warehouse, portal with user permissions, forecasting models and CRM or ERP integrations. 10 to 14 weeks.', { priceSpecification: { '@type': 'PriceSpecification', minPrice: '15000', priceCurrency: 'USD' } }],
+    ['Ongoing Support', 'Monthly support: checks, fixes, improvements and new reports. Cancel any month.', { priceSpecification: { '@type': 'UnitPriceSpecification', minPrice: '450', priceCurrency: 'USD', unitText: 'MONTH' } }],
+  ],
+  es: [
+    ['Radiografía de Datos', 'Hasta 2 fuentes de datos, un dashboard vivo con hasta 8 KPIs e informe de oportunidades. Entrega en 14 días.', { price: '750' }],
+    ['Cockpit Ejecutivo', 'Hasta 4 fuentes integradas, hasta 3 dashboards y un flujo de reportes automatizado, con capacitación y documentación. 4 a 6 semanas.', { priceSpecification: { '@type': 'PriceSpecification', minPrice: '2500', priceCurrency: 'USD' } }],
+    ['Sala de Control', 'Para operaciones con varios sistemas: almacén de datos, portal con permisos, pronósticos e integraciones.', { priceSpecification: { '@type': 'PriceSpecification', minPrice: '12000', priceCurrency: 'USD' } }],
+    ['Soporte Cercano', 'Soporte mensual: revisiones, ajustes y mejoras. Cancelas cuando quieras.', { priceSpecification: { '@type': 'UnitPriceSpecification', minPrice: '300', priceCurrency: 'USD', unitText: 'MONTH' } }],
+  ],
+};
+const homeOffers = language => ({
+  '@type': 'OfferCatalog', '@id': `${site}${language === 'es' ? '/es/' : '/'}#offers`,
+  name: language === 'es' ? 'Paquetes de dashboards y automatización' : 'Dashboard and reporting packages',
+  itemListElement: OFFERS[language].map(([name, description, price]) => ({
+    '@type': 'Offer', name, description, priceCurrency: 'USD', ...price,
+    url: `${site}${language === 'es' ? '/es/' : '/'}#paquetes`,
+    seller: { '@id': `${site}/#organization` },
+    itemOffered: { '@type': 'Service', name, provider: { '@id': `${site}/#organization` } },
+  })),
+});
 const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', ssr: { resolve: { externalConditions: ['module-sync', 'node'] } } });
 let paths;
 try {
@@ -35,6 +71,7 @@ try {
       { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: 'Sagepoint Analytics', publisher: { '@id': `${site}/#organization` } },
       { '@type': path.includes('/portfolio/') ? 'CollectionPage' : 'WebPage', '@id': `${url}#webpage`, url, name: meta.title, description: meta.description, inLanguage: language, isPartOf: { '@id': `${site}/#website` }, about: { '@id': `${site}/#organization` } },
     ];
+    if (path === '/' || path === '/es/') graph.push(homeOffers(language));
     if (path === '/' || path === '/es/') graph.push({ ...homeFaq, mainEntity: homeFaq.mainEntity.map(q => ({ ...q, name: translateLeo(language, q.name), acceptedAnswer: { ...q.acceptedAnswer, text: translateLeo(language, q.acceptedAnswer.text) } })) });
     if (service) graph.push(...serviceGraph(service));
     if (guide) graph.push(...guideGraph(guide));
@@ -65,10 +102,12 @@ try {
       ['property', 'og:locale', language === 'en' ? 'en_US' : 'es_GT'],
       ['property', 'og:locale:alternate', language === 'en' ? 'es_GT' : 'en_US'],
       ['name', 'twitter:title', meta.title], ['name', 'twitter:description', meta.description],
+      ['property', 'og:image', `${site}/og-${language}.png`], ['name', 'twitter:image', `${site}/og-${language}.png`],
+      ['property', 'og:image:alt', SHARE_ALT[language]], ['name', 'twitter:image:alt', SHARE_ALT[language]],
     ]) html = html.replace(new RegExp(`<meta\\s+${attr}="${key}"[\\s\\S]*?\\/>`), `<meta ${attr}="${key}" content="${escape(value)}" />`);
     const alternates = paired(path).map(item => `<link rel="alternate" hreflang="${item.lang}" href="${site}${item.path}" />`).join('\n');
     const head = `<link rel="canonical" href="${url}" />\n${alternates}\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>\n<noscript><style>.leo [data-rv],#root [style*="opacity:0"]{opacity:1!important;transform:none!important}</style></noscript>`;
-    html = html.replace('</head>', `${head}\n</head>`).replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`);
+    html = html.replace('</head>', `${head}\n</head>`).replace('<div id="root"></div>', () => `<div id="root">${markup.replace(/<section[^>]*id="flight"[^>]*>/, tag => tag + HERO_LAYOUT)}</div>`);
     const dir = join(dist, path);
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, 'index.html'), html);
