@@ -17,8 +17,9 @@ export default function PricingEn({
         </p>
         <article className="prow prow--lead spot" data-rv>
           <div className="prow-price">
-            <b>$750</b>
+            <b className="mk-wrap">$750<svg className="mk-circle" viewBox="0 0 220 90" preserveAspectRatio="none" aria-hidden="true"><path d="M18 52 C 10 22, 90 6, 160 14 C 214 20, 216 64, 168 76 C 112 90, 34 84, 16 60 C 8 48, 30 30, 58 24" pathLength={1} /></svg></b>
             <span>fixed, paid on delivery</span>
+            <span className="mk-note" aria-hidden="true">you only pay if it's useful</span>
           </div>
           <div className="prow-body">
             <h3>14-Day Dashboard Pilot</h3>
