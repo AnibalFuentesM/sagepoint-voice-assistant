@@ -36,10 +36,10 @@
 .leo .ml-day{height:56px;font-family:var(--hand);font-weight:700;font-size:44px;line-height:52px}
 .leo .ml ul{list-style:none;margin:0;padding:0}
 .leo .ml li{position:relative;height:52px;display:flex;align-items:flex-end;font-family:var(--hand);font-weight:500;font-size:27px;line-height:40px;white-space:nowrap}
-.leo .ml time{position:absolute;left:-66px;bottom:9px;width:44px;text-align:right;font-family:var(--f-mono);font-size:11.5px;line-height:18px;color:#8b8a80}
+.leo .ml time{position:absolute;left:-66px;bottom:9px;width:44px;text-align:right;font-family:var(--f-mono);font-size:12px;letter-spacing:-.04em;line-height:18px;color:#66655c}
 .leo .ml .mk--strike{top:44%;height:.3em}
 .leo .ml-done{margin:26px 0 0 auto;font-size:23px}
-@media (max-width:480px){.leo .ml-pad{padding:20px 14px 24px 60px;background-position:-12px 0,0 24px,0 0}.leo .ml li{font-size:22px}.leo .ml time{left:-54px;font-size:10.5px}.leo .ml-day{font-size:38px}}
+@media (max-width:480px){.leo .ml-pad{padding:20px 14px 24px 60px;background-position:-12px 0,0 24px,0 0}.leo .ml li{font-size:22px}.leo .ml time{left:-54px}.leo .ml-day{font-size:38px}}
 
 /* --- a sheet, before and after --- */
 .leo .fx{position:relative;min-width:0}
@@ -50,11 +50,11 @@
 .leo .fx-title b{flex:1;text-align:center;font-weight:600;padding-right:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .leo .fx-grid{position:relative;--rh:46px;--c0:34px}
 .leo :is(.fx-letters,.fx-head,.fx-row){display:grid;grid-template-columns:var(--c0) minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.1fr)}
-.leo .fx-letters{height:22px;background:#ecebe4;font-size:10.5px;line-height:22px;color:#77766d;text-align:center;border-bottom:1px solid var(--gl)}
+.leo .fx-letters{height:22px;background:#ecebe4;font-size:10.5px;line-height:22px;color:#66655c;text-align:center;border-bottom:1px solid var(--gl)}
 .leo .fx-letters span+span{border-left:1px solid var(--gl)}
 .leo .fx-head{height:36px;border-bottom:1px solid var(--gl);font-size:12.5px;line-height:36px}
 .leo .fx-head b{padding:0 11px;border-left:1px solid var(--gl);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.leo :is(.fx-head>span,.fx-n){background:#ecebe4;text-align:center;font-size:10.5px;color:#77766d}
+.leo :is(.fx-head>span,.fx-n){background:#ecebe4;text-align:center;font-size:10.5px;color:#66655c}
 .leo .fx-row{height:var(--rh);border-bottom:1px solid var(--gl);font-size:14px;transition:height .45s cubic-bezier(.65,0,.2,1) calc(var(--r) * 190ms),opacity .3s ease calc(var(--r) * 190ms)}
 .leo .fx-n{line-height:var(--rh)}
 .leo .fx-c{position:relative;display:grid;align-items:center;padding:0 11px;border-left:1px solid var(--gl);transition:background .35s ease calc(var(--r) * 190ms + 120ms)}
@@ -83,11 +83,11 @@
 .leo .fx-tabs button:hover{color:var(--ink)}
 .leo .fx-tabs button[aria-pressed="true"]{background:var(--paper);color:var(--xl);font-weight:700;box-shadow:inset 0 -3px 0 var(--xl)}
 .leo .fx-tabs button:focus-visible{outline-color:var(--xl);outline-offset:-3px}
-.leo .fx-tabs span{margin-left:auto;align-self:center;padding-right:14px;font-family:var(--f-mono);font-size:10.5px;color:#77766d}
+.leo .fx-tabs span{margin-left:auto;align-self:center;padding-right:14px;font-size:12px;color:#5b5a52}
 .leo .fx-note{display:grid;justify-items:end;min-height:50px;padding:16px 10px 0 0}
 .leo .fx-note .mk{grid-area:1/1;font-size:21px}
 .leo .fx-note .mk--red{--ink-c:#ff7a7f}
-@media (max-width:540px){.leo .fx-row{font-size:12.5px}.leo .fx-c{padding:0 7px}.leo .fx-head b{padding:0 7px}.leo .fx-grid{--rh:42px;--c0:24px}.leo .fx-tabs{padding-left:24px}.leo .fx-c em{letter-spacing:-.02em}}
+@media (max-width:540px){.leo :is(.fx-letters,.fx-head,.fx-row){grid-template-columns:var(--c0) repeat(3,minmax(0,1fr))}.leo .fx-row{font-size:12.5px}.leo .fx-head{font-size:12px}.leo .fx-c{padding:0 7px}.leo .fx-head b{padding:0 7px}.leo .fx-grid{--rh:42px;--c0:24px}.leo .fx-tabs{padding-left:24px}.leo .fx-c em{letter-spacing:-.02em}}
 
 /* --- a slip where two totals must agree --- */
 .leo .slip{position:relative;margin:0;padding:30px 30px 22px;background:#fdfcf7;color:#23302b;transform:rotate(1.2deg);box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
@@ -100,7 +100,7 @@
 .leo .slip .slip-total{border-top:2px solid #23302b;padding-bottom:20px}
 .leo .slip .slip-total dt{color:#23302b;font-weight:700}
 .leo .slip .slip-total dd{font-size:24px}
-.leo .slip>p{margin:8px 0 0;font-family:var(--f-mono);font-size:10.5px;line-height:1.4;color:#77766d}
+.leo .slip>p{margin:8px 0 0;font-size:12px;line-height:1.4;color:#5b5a52}
 @media (prefers-reduced-motion:reduce){.leo .fx-sel{display:none}.leo .sticky[data-stuck="no"]{opacity:1;scale:1;rotate:0deg}}
 
 /* --- photo prints, taped --- */

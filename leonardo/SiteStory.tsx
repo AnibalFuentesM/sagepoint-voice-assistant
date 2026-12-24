@@ -51,7 +51,7 @@ const visit = (v: number): { scene: Scene; v: number; ms: number }[] => [
   { scene: 'count', v, ms: 3400 },
 ];
 const FRAMES: { scene: Scene; v: number; ms: number }[] = [
-  { scene: 'sketch', v: 0, ms: 4600 },
+  { scene: 'sketch', v: 0, ms: 6200 },
   { scene: 'site', v: 0, ms: 2400 },
   ...visit(0),
   ...visit(1),
@@ -122,7 +122,8 @@ export default function SiteStory({ lang, card }: { lang: 'es' | 'en'; card: Car
   const step = !live ? 0 : here ? 2 : 1;
   // Visits go up when somebody arrives, messages when they write.
   const add = [here ? v + 1 : v, counted ? v + 1 : v];
-  const value = (row: Row, i: number) => (i < 2 ? (Number(row.value.replace(',', '')) + add[i]).toLocaleString('en-US') : row.value);
+  // Before there is a site there is nothing to count.
+  const value = (row: Row, i: number) => (!live ? '0' : i < 2 ? (Number(row.value.replace(',', '')) + add[i]).toLocaleString('en-US') : row.value);
   const source = visitor.from === 'Google' ? 2 : 3;
 
   return (
@@ -180,8 +181,8 @@ export default function SiteStory({ lang, card }: { lang: 'es' | 'en'; card: Car
                   <dt>{row.label}</dt>
                   <dd>
                     <span className="mk-wrap">
-                      <span className="ss-num" key={value(row, i)}>{value(row, i)}</span>
-                      {i === 1 ? <MarkerStroke shape="circle" key={v} play={counted} delay={450} /> : null}
+                      <span className="ss-num" key={`n${value(row, i)}`}>{value(row, i)}</span>
+                      {i === 1 ? <MarkerStroke shape="circle" key={`c${v}`} play={counted} delay={450} /> : null}
                     </span>
                   </dd>
                 </div>

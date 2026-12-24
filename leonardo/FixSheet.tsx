@@ -26,7 +26,7 @@ export default function FixSheet({ story, lang }: { story: ServiceStory; lang: '
         if (!e.isIntersecting) return;
         io.disconnect();
         setSeen(true);
-        timer = window.setTimeout(() => !touched.current && setFixed(true), 4200);
+        timer = window.setTimeout(() => !touched.current && setFixed(true), 5600);
       },
       { threshold: 0.55 },
     );
@@ -40,7 +40,7 @@ export default function FixSheet({ story, lang }: { story: ServiceStory; lang: '
   useEffect(() => {
     if (!fixed || !ref.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const stops = Array.from(ref.current.querySelectorAll<HTMLElement>('.fx-row')).flatMap((row, r) =>
-      Array.from(row.querySelectorAll<HTMLElement>('.fx-c:not(:first-child) .good')).map((el) => rollDigits(el, 150 + r * 190)),
+      Array.from(row.querySelectorAll<HTMLElement>('.fx-c:not(:nth-child(2)) .good')).map((el) => rollDigits(el, 150 + r * 190)),
     );
     return () => stops.forEach((stop) => stop());
   }, [fixed]);
@@ -67,7 +67,7 @@ export default function FixSheet({ story, lang }: { story: ServiceStory; lang: '
           </div>
           {story.rows.map((row, r) => (
             <div className={`fx-row${row.good ? '' : ' drops'}`} role="row" key={r} style={{ '--r': r } as React.CSSProperties}>
-              <span className="fx-n" aria-hidden="true">{r + 2}</span>
+              <span className="fx-n" aria-hidden="true">{r + 2 - (fixed ? story.rows.slice(0, r).filter((above) => !above.good).length : 0)}</span>
               {row.bad.map((bad, c) => (
                 <span className="fx-c" role="cell" key={c} data-broken={/#|\?\?|\?$/.test(bad) ? '' : undefined}>
                   <em className="bad">{bad}</em>

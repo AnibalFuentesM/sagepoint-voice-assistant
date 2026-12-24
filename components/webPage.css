@@ -12,10 +12,8 @@
 .service-site .wb-chart { padding: 26px 32px 24px; color: #23302b; transform: rotate(.7deg); box-shadow: 0 34px 70px -26px rgba(0, 0, 0, .95);
   background: linear-gradient(#dfe8ea 1px, transparent 1px) 0 0 / 100% 26px, linear-gradient(90deg, #dfe8ea 1px, transparent 1px) 0 0 / 26px 100%, #fbfaf5; }
 .service-site .wb-chart p { margin: 0; }
-.service-site .wb-legend { display: flex; gap: 22px; font-size: 13.5px; line-height: 1.5; }
-.service-site .wb-legend span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 8px; background: #b9bdb6; vertical-align: -1px; }
-.service-site .wb-legend span + span::before { background: #1f7a4d; }
-.service-site .wb-chart dl { margin: 18px 0 20px; }
+.service-site .wb-chart dl { margin: -10px 0 20px; }
+.service-site .wb-chart small { flex: none; width: 34px; font-size: 13px; }
 .service-site .wb-chart dt { margin: 18px 0 7px; font-weight: 700; font-size: 16px; line-height: 1.4; }
 .service-site .wb-chart dd { display: flex; align-items: center; gap: 12px; margin: 0 0 5px; padding-right: 74px; font-size: 14px; line-height: 1.3; color: #55605b; }
 .service-site .wb-chart dd i { display: block; height: 20px; background: #b9bdb6; transform-origin: 0 50%; }
@@ -75,11 +73,12 @@
 .service-site .wb-plan--paper h3 { font-size: 24px; font-weight: 800; }
 .service-site .wb-plan--paper p:not(.wb-price), .service-site .wb-plan--paper li { color: #3d4844; border-color: #dcd9cd; }
 .service-site .wb-plan--paper .wb-price small { color: #5b655f; }
-.service-site .wb-plan--paper .wb-price .mk-wrap { margin-right: 16px; }
+.service-site .wb-plan--paper .wb-price .mk-wrap { margin-right: 26px; }
 .service-site .wb-plan--paper .wb-when { margin-top: 22px !important; color: #1f7a4d !important; }
 .service-site .wb-plan--paper .wb-excludes { color: #5b655f !important; border-color: #dcd9cd; }
 .service-site .wb-plan .wb-popular { position: absolute; right: 26px; top: 18px; font-size: 20px; }
 .service-site .wb-pill-ink { background: #121614; color: #fbfaf5; }
+.service-site .wb-pill-ink:focus-visible { outline-color: #1f7a4d; }
 .service-site .wb-pill-ink:hover { background: #1f7a4d; }
 .service-site .wb-care { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr); gap: 30px clamp(30px, 4vw, 60px); margin-top: 44px; }
 .service-site .wb-care h3 { margin: 0 0 12px; font-size: 21px; font-weight: 700; }

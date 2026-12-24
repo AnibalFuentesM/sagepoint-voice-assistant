@@ -55,3 +55,5 @@
 /* Guides are long-form: readable measure and space between paragraphs. */
 .service-site .guide-copy>p:not(.eyebrow) { max-width:70ch; }
 .service-site .guide-copy>p+p { margin-top:1.1em; }
+/* The floating WhatsApp button sits over the end of the last line. */
+@media(min-width:681px){.service-site .f-bot{padding-right:84px}}

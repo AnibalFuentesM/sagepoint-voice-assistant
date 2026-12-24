@@ -40,12 +40,6 @@ export const webContent = {
       description:
         'Páginas web para negocios en Guatemala con dominio, hosting, WhatsApp y un panel para medir visitas y contactos. Precio y plazo definidos.',
     },
-    nav: {
-      home: 'Inicio',
-      web: 'Páginas web',
-      portfolio: 'Portfolio',
-      contact: 'Contáctanos',
-    },
     hero: {
       eyebrow: 'Páginas web con panel de clientes · Guatemala',
       title_lead: 'Ya tienes Facebook.',
@@ -72,7 +66,6 @@ export const webContent = {
       },
     },
     proof: {
-      eyebrow: 'El dato que cambió el juego',
       title: 'En dos años, la compra se mudó a la web.',
       description:
         'Esto no es opinión nuestra. Es el 7º Estudio Nacional de Comercio Electrónico de la Cámara de Comercio de Guatemala: dónde el guatemalteco cerró su última compra.',
@@ -88,7 +81,6 @@ export const webContent = {
       kicker: 'Tu cliente ya no cierra la compra donde lo estás esperando.',
     },
     diff: {
-      eyebrow: 'Lo que nadie más te da',
       title: 'Todos te venden una página. Nosotros te decimos si está funcionando.',
       description:
         'Somos una consultora de analítica que también construye sitios, no una agencia de diseño que aprendió a poner gráficas. El panel no es un extra: es la razón de contratarnos.',
@@ -123,7 +115,6 @@ export const webContent = {
       ],
     },
     packages: {
-      eyebrow: 'Paquetes y precios',
       title: 'Precio cerrado, plazo definido, en quetzales.',
       description:
         'Sin “depende”, sin cotizaciones infladas y sin amarrarte el dominio. Lo que ves es lo que cuesta.',
@@ -201,7 +192,6 @@ export const webContent = {
       payment: 'Pago en dos partes: 50% para empezar y 50% contra entrega.',
     },
     compare: {
-      eyebrow: 'Comparación honesta',
       title: '¿Y si mejor uso Wix o me quedo solo en Facebook?',
       description:
         'Son opciones legítimas y para algunos negocios son la correcta. Esta es la comparación sin maquillaje.',
@@ -218,7 +208,6 @@ export const webContent = {
         'Un sitio propio no reemplaza tus redes: hace que el tráfico que ya generas termine en una venta en vez de en un comentario sin responder.',
     },
     process: {
-      eyebrow: 'Cómo trabajamos',
       title: 'Cuatro pasos, sin misterio.',
       steps: [
         { n: '01', title: 'Llamada de 20 minutos', desc: 'Vemos tu negocio, qué vendes y a quién. Sin costo y sin compromiso.' },
@@ -228,7 +217,6 @@ export const webContent = {
       ],
     },
     faq: {
-      eyebrow: 'Preguntas frecuentes',
       title: 'Lo que nos preguntan antes de decidir.',
       items: [
         {
@@ -262,19 +250,11 @@ export const webContent = {
       ],
     },
     cta: {
-      eyebrow: 'Siguiente paso',
       title: 'Veinte minutos y sabes si te conviene.',
       description:
         'Escríbenos por WhatsApp y te decimos qué necesita tu negocio, cuánto costaría y en cuánto tiempo. Si la respuesta honesta es que todavía no lo necesitas, también te la damos.',
       whatsapp: 'Escribir por WhatsApp',
       email: 'Escribir un correo',
-    },
-    footer: {
-      tagline: 'Sistemas útiles, evidencia visible y decisiones con contexto humano.',
-      home: 'Inicio',
-      web: 'Páginas web',
-      portfolio: 'Portfolio',
-      rights: '© 2026 Sagepoint Analytics. Guatemala y Estados Unidos.',
     },
     wa_messages: {
       'web-general': 'Hola, vi la página de sitios web y me interesa saber más.',
@@ -289,13 +269,7 @@ export const webContent = {
     meta: {
       title: 'Small Business Websites with a Dashboard | Sagepoint',
       description:
-        'Small business websites with domain, hosting and a dashboard that shows visits and leads. Live in 7 business days, fixed price in US dollars.',
-    },
-    nav: {
-      home: 'Home',
-      web: 'Websites',
-      portfolio: 'Portfolio',
-      contact: 'Book a free call',
+        'Small business websites with domain, hosting and a dashboard that shows visits and leads. Live in as little as 7 business days, fixed price in US dollars.',
     },
     hero: {
       eyebrow: 'Websites with a customer dashboard · US small businesses',
@@ -305,7 +279,7 @@ export const webContent = {
         'Most small business websites get built and then nobody knows whether they work. We build yours with domain, hosting and contact buttons included, and hand you a dashboard that shows how many people visited, where they came from and how many contacted you.',
       cta_primary: 'See packages and pricing',
       cta_whatsapp: 'Book a free call',
-      proof: ['Live in 7 business days', 'Fixed price in US dollars', 'The domain stays in your name'],
+      proof: ['Live in as little as 7 business days', 'Fixed price in US dollars', 'The domain stays in your name'],
       card: {
         label: 'Customer dashboard · sample view',
         updated: 'Updated 4 min ago',
@@ -321,7 +295,6 @@ export const webContent = {
     /** The Spanish page shows a Guatemalan e-commerce study here. There is no verified US equivalent, so the English page skips the section. */
     proof: null,
     diff: {
-      eyebrow: 'What nobody else gives you',
       title: 'Everyone sells you a website. We tell you whether it works.',
       description:
         'We are an analytics firm that also builds sites, not a design agency that learned to add charts. The dashboard is not an extra: it is the reason to hire us.',
@@ -356,7 +329,6 @@ export const webContent = {
       ],
     },
     packages: {
-      eyebrow: 'Packages and pricing',
       title: 'Fixed price, defined timeline, in US dollars.',
       description: 'No "it depends", no inflated quotes and no holding your domain hostage.',
       timeline_label: 'Delivery',
@@ -433,7 +405,6 @@ export const webContent = {
       payment: 'Paid in two parts: 50% to start and 50% on delivery.',
     },
     compare: {
-      eyebrow: 'Honest comparison',
       title: 'What about Wix, or just staying on Facebook?',
       description: 'Both are legitimate, and for some businesses they are the right call. Here is the comparison without makeup.',
       headers: ['', 'Facebook only', 'Wix or Squarespace (DIY)', 'Sagepoint'],
@@ -449,7 +420,6 @@ export const webContent = {
         'Your own site does not replace social media: it makes the traffic you already generate end in a sale instead of an unanswered comment.',
     },
     process: {
-      eyebrow: 'How we work',
       title: 'Four steps, no mystery.',
       steps: [
         { n: '01', title: 'Free call', desc: 'We look at your business, what you sell and to whom. No commitment.' },
@@ -459,7 +429,6 @@ export const webContent = {
       ],
     },
     faq: {
-      eyebrow: 'Frequently asked',
       title: 'What people ask before deciding.',
       items: [
         {
@@ -493,19 +462,11 @@ export const webContent = {
       ],
     },
     cta: {
-      eyebrow: 'Next step',
       title: 'One call and you will know.',
       description:
         'Book a free call and we will tell you what your business needs, what it would cost and how long it takes. If the honest answer is that you do not need it yet, we will say that too.',
       whatsapp: 'Book a free call',
       email: 'Send an email',
-    },
-    footer: {
-      tagline: 'Useful systems, visible evidence and decisions with human context.',
-      home: 'Home',
-      web: 'Websites',
-      portfolio: 'Portfolio',
-      rights: '© 2026 Sagepoint Analytics. Guatemala and United States.',
     },
     wa_messages: {
       'web-general': 'Hi, I saw the websites page and would like to know more.',
@@ -618,22 +579,18 @@ function ProofSection({ lang }: { lang: Lang }) {
         <p className="wb-kicker">{t.kicker}</p>
       </div>
       <div className="wb-chart">
-        <p className="wb-legend">
-          <span>{t.col_2024}</span>
-          <span>{t.col_2026}</span>
-        </p>
         <dl>
           {t.rows.map((row) => (
             <div key={row.label} data-tone={row.tone}>
               <dt>{row.label}</dt>
               <dd>
+                <small>{t.col_2024}</small>
                 <i style={{ width: `${row.a}%` }} />
-                <span className="vh">{t.col_2024}: </span>
                 {row.a}%
               </dd>
               <dd>
+                <small>{t.col_2026}</small>
                 <i style={{ width: `${row.b}%` }} />
-                <span className="vh">{t.col_2026}: </span>
                 <b className="mk-wrap">
                   {row.b}%{row.tone === 'up' ? <MarkerStroke shape="circle" tone="red" delay={900} /> : null}
                 </b>

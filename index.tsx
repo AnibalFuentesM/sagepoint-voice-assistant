@@ -9,13 +9,30 @@ import './index.css';
 
 // Separate chunk: the portfolio (and its `motion` dependency) is only downloaded
 // when someone actually visits /portfolio, keeping the landing page bundle lean.
-const PortfolioPage = lazy(() => import('./components/PortfolioPage'));
-// Separate chunk: the /web landing is the paid-traffic destination and must not
-// add weight to the home page bundle.
-const WebPage = lazy(() => import('./components/WebPage'));
-const ServicesHub = lazy(() => import('./leonardo/ServicesHub'));
-const ServicePage = lazy(() => import('./leonardo/ServicePage'));
-const GuidePage = lazy(() => import('./leonardo/GuidePage'));
+// The same goes for /web, the paid-traffic destination, and the service pages.
+const load = {
+  portfolio: () => import('./components/PortfolioPage'),
+  web: () => import('./components/WebPage'),
+  hub: () => import('./leonardo/ServicesHub'),
+  service: () => import('./leonardo/ServicePage'),
+  guide: () => import('./leonardo/GuidePage'),
+};
+type Page = keyof typeof load;
+const pages: Record<Page, React.ComponentType> = {
+  portfolio: lazy(load.portfolio),
+  web: lazy(load.web),
+  hub: lazy(load.hub),
+  service: lazy(load.service),
+  guide: lazy(load.guide),
+};
+/** The page this address opens on, if it has its own chunk. */
+const FIRST_PAGE: [RegExp, Page][] = [
+  [/\/portfolio\/?$/, 'portfolio'],
+  [/\/web\/?$/, 'web'],
+  [/\/(servicios|services)\/?$/, 'hub'],
+  [/\/(servicios|services)\/[^/]+\/?$/, 'service'],
+  [/\/(guias|guides)\//, 'guide'],
+];
 
 initializeAnalytics();
 initializeMetaPixel();
@@ -46,7 +63,7 @@ if (!rootElement) {
 }
 
 const root = ReactDOM.createRoot(rootElement);
-root.render(
+const render = () => root.render(
   <React.StrictMode>
     <BrowserRouter>
       <LegacyLanguageFallback />
@@ -57,30 +74,36 @@ root.render(
           <Route path="/es/" element={<LeonardoHome />} />
           <Route path="/en" element={<EnglishRedirect />} />
           <Route path="/en/" element={<EnglishRedirect />} />
-          <Route path="/web" element={<WebPage />} />
-          <Route path="/web/" element={<WebPage />} />
-          <Route path="/portfolio" element={<PortfolioPage />} />
-          <Route path="/portfolio/" element={<PortfolioPage />} />
-          <Route path="/es/portfolio" element={<PortfolioPage />} />
-          <Route path="/es/portfolio/" element={<PortfolioPage />} />
-          <Route path="/en/web" element={<WebPage />} />
-          <Route path="/en/web/" element={<WebPage />} />
+          <Route path="/web" element={<pages.web />} />
+          <Route path="/web/" element={<pages.web />} />
+          <Route path="/portfolio" element={<pages.portfolio />} />
+          <Route path="/portfolio/" element={<pages.portfolio />} />
+          <Route path="/es/portfolio" element={<pages.portfolio />} />
+          <Route path="/es/portfolio/" element={<pages.portfolio />} />
+          <Route path="/en/web" element={<pages.web />} />
+          <Route path="/en/web/" element={<pages.web />} />
           <Route path="/en/portfolio" element={<EnglishRedirect />} />
           <Route path="/en/portfolio/" element={<EnglishRedirect />} />
-          <Route path="/servicios" element={<ServicesHub />} />
-          <Route path="/servicios/" element={<ServicesHub />} />
-          <Route path="/en/services" element={<ServicesHub />} />
-          <Route path="/en/services/" element={<ServicesHub />} />
-          <Route path="/servicios/:slug" element={<ServicePage />} />
-          <Route path="/servicios/:slug/" element={<ServicePage />} />
-          <Route path="/en/services/:slug" element={<ServicePage />} />
-          <Route path="/en/services/:slug/" element={<ServicePage />} />
-          <Route path="/guias/:slug" element={<GuidePage />} />
-          <Route path="/guias/:slug/" element={<GuidePage />} />
-          <Route path="/en/guides/:slug" element={<GuidePage />} />
-          <Route path="/en/guides/:slug/" element={<GuidePage />} />
+          <Route path="/servicios" element={<pages.hub />} />
+          <Route path="/servicios/" element={<pages.hub />} />
+          <Route path="/en/services" element={<pages.hub />} />
+          <Route path="/en/services/" element={<pages.hub />} />
+          <Route path="/servicios/:slug" element={<pages.service />} />
+          <Route path="/servicios/:slug/" element={<pages.service />} />
+          <Route path="/en/services/:slug" element={<pages.service />} />
+          <Route path="/en/services/:slug/" element={<pages.service />} />
+          <Route path="/guias/:slug" element={<pages.guide />} />
+          <Route path="/guias/:slug/" element={<pages.guide />} />
+          <Route path="/en/guides/:slug" element={<pages.guide />} />
+          <Route path="/en/guides/:slug/" element={<pages.guide />} />
         </Routes>
       </Suspense>
     </BrowserRouter>
   </React.StrictMode>
 );
+
+// React replaces the prerendered HTML on its first render, so the chunk of this page has to be here
+// before that or the visitor sees the page go blank while it downloads.
+const first = FIRST_PAGE.find(([path]) => path.test(window.location.pathname))?.[1];
+if (first) load[first]().then((module) => { pages[first] = module.default; }).finally(render);
+else render();
