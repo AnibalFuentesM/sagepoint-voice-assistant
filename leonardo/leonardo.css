@@ -27,7 +27,7 @@ body.leo-page { background: #000; }
 
   --max:1440px;
   --gutter:clamp(20px,4vw,68px);
-  --sec:clamp(76px,9.5vw,132px);
+  --sec:clamp(64px,8vw,112px);
   --r-pill:60px;
   --r-card:10px;
 }
@@ -469,7 +469,7 @@ html{scroll-behavior:smooth}
 .leo .language-switch button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 .leo .nav-act{margin-left:auto}
 /* The offer must remain legible over the decorative room and flying cards. */
-.leo .plate{border-radius:24px;background:radial-gradient(ellipse,rgba(4,6,6,.94) 25%,rgba(4,6,6,.78) 65%,transparent);padding-block:24px}
+.leo .plate{border-radius:24px;background:radial-gradient(closest-side,rgba(2,5,4,.72) 30%,rgba(2,5,4,.45) 70%,transparent 100%);padding-block:24px}
 .leo .cockpit-landing{position:absolute;left:var(--gutter);right:var(--gutter);bottom:0;z-index:6;pointer-events:none}
 .leo .cockpit-landing .leo-cockpit{margin:0 auto}
 .leo .flight[data-cinema="off"]{height:auto}
@@ -511,3 +511,76 @@ html{scroll-behavior:smooth}
 .leo .pnote-sign{margin-top:14px!important;font-size:14px!important;font-weight:600;color:var(--bone)!important}
 .leo .ptiers li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px}
 .leo .pnote + .aside{margin-top:22px}
+
+/* ===== Dec 2026 refresh: shader backdrop, hero chips, reading progress, glows ===== */
+.leo .hero-shader{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 30% 20%,rgba(99,230,190,.14),transparent 70%),
+    radial-gradient(50% 40% at 75% 30%,rgba(51,208,255,.10),transparent 70%),#020504}
+/* The shader replaces the faint 3D word room; the old room stays in the DOM for the cinema timing only. */
+.leo .stage > .room{display:none}
+.leo .hero-h1 em{
+  background:linear-gradient(100deg,var(--mint) 0%,#9cf7dd 22%,var(--arc) 48%,var(--mint) 74%,#9cf7dd 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:leo-sheen 7s ease-in-out infinite;text-shadow:none;
+  filter:drop-shadow(0 0 28px rgba(99,230,190,.35))}
+.leo .closer .disp em{
+  background:linear-gradient(100deg,var(--mint),var(--arc) 60%,var(--mint));background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:leo-sheen 8s ease-in-out infinite}
+@keyframes leo-sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+.leo .hero-chips{position:absolute;inset:0;z-index:4;pointer-events:none;
+  opacity:calc(1 - var(--flight-p,0) * 6)}
+.leo .chip{position:absolute;font-family:var(--f-ui);text-transform:none;letter-spacing:0;display:flex;align-items:center;gap:9px;padding:10px 15px;border-radius:14px;
+  font-size:12.5px;color:#c9d6d2;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(27,35,34,.78),rgba(12,17,16,.78));
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 0 0 1px rgba(243,240,232,.10),0 18px 40px rgba(0,0,0,.55);
+  animation:leo-float 9s ease-in-out infinite}
+.leo .chip i{width:8px;height:8px;border-radius:99px;background:var(--c,var(--mint));box-shadow:0 0 10px var(--c,var(--mint));flex:none}
+.leo .chip b{color:var(--bone);font-weight:700;font-variant-numeric:tabular-nums}
+.leo .chip em{font-style:normal;color:var(--mint);font-weight:600;font-size:11.5px}
+.leo .chip--a{left:6%;top:27%;--c:var(--mint)}
+.leo .chip--b{right:7%;top:23%;--c:var(--arc);animation-delay:-3s}
+.leo .chip--c{left:9%;bottom:20%;--c:var(--violet);animation-delay:-5s}
+.leo .chip--d{right:6%;bottom:24%;--c:var(--amber);animation-delay:-7s}
+@keyframes leo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media (max-width:1180px){.leo .hero-chips{display:none}}
+
+.leo .nav-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;
+  transform:scaleX(var(--read,0));background:linear-gradient(90deg,var(--mint),var(--arc));
+  box-shadow:0 0 12px rgba(99,230,190,.6);pointer-events:none}
+.leo .nav{position:fixed}
+
+.leo .closer{position:relative;overflow:hidden;isolation:isolate}
+.leo .closer > .wrap{position:relative;z-index:1}
+.leo .closer-shader{z-index:-1;opacity:.9}
+
+/* Ambient colour behind the long dark sections so the page doesn't read as one flat black slab. */
+.leo #casos,.leo #paquetes,.leo #fundador{position:relative;isolation:isolate}
+.leo #casos::before,.leo #paquetes::before,.leo #fundador::before{content:'';position:absolute;z-index:-1;pointer-events:none;
+  width:min(900px,90vw);aspect-ratio:1;border-radius:50%;filter:blur(40px);opacity:.55}
+.leo #casos::before{right:-20%;top:-10%;background:radial-gradient(circle,rgba(51,208,255,.10),transparent 65%)}
+.leo #paquetes::before{left:-25%;top:10%;background:radial-gradient(circle,rgba(99,230,190,.11),transparent 65%)}
+.leo #fundador::before{right:-25%;top:0;background:radial-gradient(circle,rgba(139,125,255,.10),transparent 65%)}
+
+/* Pricing: the lead offer gets a slowly rotating gradient ring. */
+@property --ring{syntax:'<angle>';inherits:false;initial-value:0deg}
+.leo .prow--lead{border:1px solid transparent;border-radius:18px;padding-inline:clamp(20px,2.6vw,36px);margin-block:8px;
+  background:
+    linear-gradient(135deg,rgba(20,30,28,.96),rgba(10,15,14,.96)) padding-box,
+    conic-gradient(from var(--ring),rgba(99,230,190,.14) 0 55%,var(--mint) 70%,var(--arc) 80%,rgba(99,230,190,.14) 92%) border-box;
+  animation:leo-ring 6s linear infinite;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 60px rgba(99,230,190,.06)}
+.leo .prow--lead::before{display:none}
+@keyframes leo-ring{to{--ring:360deg}}
+.leo .pill--fill{position:relative;overflow:hidden}
+.leo .pill--fill::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 35%,rgba(99,230,190,.45) 50%,transparent 65%);
+  transform:translateX(-120%);animation:leo-glint 5.5s ease-in-out infinite 2s}
+@keyframes leo-glint{0%,70%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.leo .pill--fill:hover{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 10px 34px rgba(99,230,190,.35)}
+
+@media (prefers-reduced-motion:reduce){
+  .leo .hero-h1 em,.leo .closer .disp em,.leo .chip,.leo .prow--lead,.leo .pill--fill::after{animation:none}
+}

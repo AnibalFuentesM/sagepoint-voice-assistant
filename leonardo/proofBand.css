@@ -1,0 +1,21 @@
+/* Big-number band under the tools ticker. */
+.leo .proof-band{position:relative;padding-block:clamp(56px,7vw,96px);overflow:hidden;
+  border-block:1px solid var(--rule);
+  background:
+    radial-gradient(60% 120% at 15% 0%,rgba(99,230,190,.10),transparent 60%),
+    radial-gradient(50% 120% at 85% 100%,rgba(51,208,255,.09),transparent 60%),
+    var(--obsidian)}
+.leo .proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,44px)}
+.leo .proof{position:relative;padding-left:18px;border-left:1px solid var(--rule)}
+.leo .proof::before{content:'';position:absolute;left:-1px;top:0;width:2px;height:46%;background:var(--c);
+  box-shadow:0 0 16px var(--c)}
+.leo .proof--mint{--c:var(--mint)} .leo .proof--arc{--c:var(--arc)}
+.leo .proof--violet{--c:var(--violet)} .leo .proof--amber{--c:var(--amber)}
+.leo .proof-num{margin:0;font-family:var(--f-disp);font-weight:900;font-variation-settings:'wdth' 87;
+  font-size:clamp(64px,8.4vw,128px);line-height:.82;letter-spacing:-.045em;color:var(--bone);
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,var(--bone) 30%,var(--c) 140%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.leo .proof-label{margin:14px 0 0;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ash);max-width:22ch;line-height:1.5}
+@media (max-width:860px){.leo .proof-grid{grid-template-columns:repeat(2,1fr);row-gap:40px}}

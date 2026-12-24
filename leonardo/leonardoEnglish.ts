@@ -1,6 +1,11 @@
 /** English copy for the Leonardo landing. Spanish source copy remains the lookup key. */
 export type LeoLanguage = 'es' | 'en';
 export const ENGLISH: Record<string, string> = {
+  'analista senior de principio a fin': 'senior analyst, start to finish',
+  'Lo que garantizamos': 'What we guarantee',
+  'Ventas netas': 'Net sales', 'Margen bruto': 'Gross margin',
+  'Reporte del lunes enviado solo': 'Monday report sent automatically',
+  'Alerta: cuentas vencidas': 'Alert: overdue accounts',
   'Recepción no confirmada': 'Receipt not confirmed',
   'Solicitud recibida': 'Request received',
   'No pudimos confirmar la recepción.': 'We could not confirm receipt.',

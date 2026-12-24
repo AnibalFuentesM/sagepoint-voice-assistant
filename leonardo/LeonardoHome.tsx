@@ -15,6 +15,8 @@ import { translateLeo, type LeoLanguage } from './leonardoEnglish';
 import { STACK, TILES } from './leonardoData';
 import WhatsAppButton from '../components/WhatsAppButton';
 import { FOUNDER_LINKEDIN, FOUNDER_PHOTO } from './booking';
+import HeroShader from './HeroShader';
+import ProofBand from './ProofBand';
 import HeroCockpit from './HeroCockpit';
 import BeforeAfter from './BeforeAfter';
 import DataFlow from './DataFlow';
@@ -188,7 +190,13 @@ export default function LeonardoHome() {
 
   /** Hairline under the sticky header, once the page has moved at all. */
   useEffect(() => {
-    const onScroll = () => navRef.current?.classList.toggle('stuck', window.scrollY > 12);
+    const onScroll = () => {
+      const nav = navRef.current;
+      if (!nav) return;
+      nav.classList.toggle('stuck', window.scrollY > 12);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      nav.style.setProperty('--read', max > 0 ? (window.scrollY / max).toFixed(4) : '0');
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -472,6 +480,7 @@ export default function LeonardoHome() {
               {t("Diagnóstico gratis")}
             </a>
           </div>
+          <i className="nav-progress" aria-hidden="true" />
           <MobileMenu
             lang={lang}
             items={[
@@ -503,6 +512,7 @@ export default function LeonardoHome() {
         {/* HERO */}
         <section className="flight" id="flight" ref={flightRef} data-cinema={cinema ? 'on' : 'off'}>
           <div className="stage">
+            <HeroShader />
             <div className="room" id="room" ref={roomRef} aria-hidden="true">
               <div className="box" id="box" ref={boxRef}>
                 <div className="face face--top">
@@ -576,6 +586,13 @@ export default function LeonardoHome() {
               <CtaReassure lang={lang} />
             </div>
 
+            <div className="hero-chips" aria-hidden="true">
+              <span className="chip chip--a"><i />{t("Ventas netas")} <b>$124,500</b> <em>▲ 11.2%</em></span>
+              <span className="chip chip--b"><i />{t("Margen bruto")} <b>42.5%</b></span>
+              <span className="chip chip--c"><i />{t("Reporte del lunes enviado solo")} <b>7:00 AM</b></span>
+              <span className="chip chip--d"><i />{t("Alerta: cuentas vencidas")} <b>$15,300</b></span>
+            </div>
+
             <div className="cockpit-landing" ref={landingRef}><HeroCockpit lang={lang} /></div>
 
             <div className="cue" id="cue" ref={cueRef}>
@@ -605,6 +622,8 @@ export default function LeonardoHome() {
             ))}
           </div>
         </div>
+
+        <ProofBand lang={lang} />
 
         <BeforeAfter lang={lang} />
 
@@ -1021,6 +1040,7 @@ export default function LeonardoHome() {
 
         {/* CLOSER */}
         <section className="closer" id="agendar">
+          <HeroShader className="closer-shader" intensity={0.8} />
           <div className="wrap">
             <h2 className="disp closer-disp" data-rv>
               {t("Hablemos")} <em>{t("de tus datos")}</em>
