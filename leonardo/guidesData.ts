@@ -3,7 +3,8 @@ export type Guide = {
   /** Service page this guide belongs to (breadcrumb and closing link). */
   service: { path: string; name: string; linkText: string };
   path: string; title: string; description: string; h1: string; lede: string;
-  sections: { heading: string; paragraphs: string[] }[];
+  /** `note` is written by hand under the heading; `prices` marks the section with the price list. */
+  sections: { heading: string; paragraphs: string[]; note?: string; prices?: [name: string, price: string, time: string][] }[];
   faq: { question: string; answer: string }[];
 };
 
@@ -25,6 +26,7 @@ export const POWER_BI_COST_GUIDE: Guide = {
     },
     {
       heading: 'El estado de las fuentes suele pesar más en el costo que el diseño',
+      note: 'aquí se va el tiempo',
       paragraphs: [
         'Un archivo de Excel con columnas estables es diferente de varios archivos que cambian de formato, o de un CRM y un ERP con identificadores que no coinciden. Hay que comprobar permisos, frecuencia de exportación, fechas, duplicados y campos faltantes. Cuando las fuentes no comparten claves confiables, una parte importante del proyecto consiste en acordar cómo relacionarlas y qué excepciones debe revisar tu equipo.',
         'La limpieza y el modelado también afectan el alcance. Un total de ventas puede necesitar reglas para devoluciones, impuestos, monedas o pedidos cancelados. Si dos áreas usan fórmulas distintas para el mismo KPI, hay que resolver esa diferencia antes de publicar una cifra. Una propuesta seria debe indicar qué transformaciones se incluyen y cómo se validarán los resultados contra los sistemas de origen.'
@@ -46,6 +48,7 @@ export const POWER_BI_COST_GUIDE: Guide = {
     },
     {
       heading: 'Nuestros paquetes publicados como puntos de referencia',
+      prices: [['Radiografía de Datos', 'US$750', '14 días'], ['Cockpit Ejecutivo', 'desde US$2,500', '4 a 6 semanas'], ['Sala de Control', 'desde US$12,000', '10 a 14 semanas'], ['Soporte Cercano', 'desde US$300/mes', 'cada mes']],
       paragraphs: [
         'Radiografía de Datos cuesta US$750, pago único: en 14 días y con 90 minutos de tu equipo auditamos dos fuentes y te dejamos un dashboard vivo con hasta ocho KPIs y un informe de oportunidades priorizadas; se acredita completa al proyecto si contratas en 30 días. Cockpit Ejecutivo empieza en US$2,500 y dura 4–6 semanas: hasta cuatro fuentes, hasta tres dashboards ejecutivos y un flujo de reportes automatizado, con dos capacitaciones y dos rondas de revisiones (no incluye data warehouse ni modelos a medida). Sala de Control empieza en US$12,000 y dura 10–14 semanas para trabajo de integración más amplio. Estos son paquetes de Sagepoint, no precios promedio del mercado ni una cotización automática para tu proyecto.',
         'Soporte Cercano tiene tres niveles desde US$300/mes, con dos meses de cortesía si prepagas el año. La llamada de diagnóstico es gratuita, dura 30–45 minutos y te llevas un diagnóstico escrito aunque no contrates. En ella revisamos un ejemplo de tus datos y la decisión que quieres mejorar; después podemos indicar qué paquete encaja, qué queda fuera y qué información falta para cotizar con precisión.'
@@ -53,6 +56,7 @@ export const POWER_BI_COST_GUIDE: Guide = {
     },
     {
       heading: 'Licencias y cuentas: qué se cotiza por separado',
+      note: 'todo queda a tu nombre',
       paragraphs: [
         'Las licencias de Microsoft son separadas del trabajo de Sagepoint y permanecen en la cuenta de Microsoft del cliente. Trabajamos dentro de tus propias cuentas y licencias, con los accesos que autorices. No incluimos aquí precios de licencias porque dependen del producto, la modalidad y la configuración de tu organización.',
         'Antes de aceptar una propuesta, confirma quién administrará los accesos, dónde quedarán el archivo y el modelo, y qué usuarios podrán ver o editar el contenido.'
@@ -92,6 +96,7 @@ export const DASHBOARD_COST_GUIDE_EN: Guide = {
     },
     {
       heading: 'Your data sources drive the price more than the design',
+      note: 'this is where the time goes',
       paragraphs: [
         'One spreadsheet with stable columns is a small job. Several files that change format every month, or a CRM and QuickBooks that use different customer names, take longer. Someone has to check access, export schedules, dates, duplicates and missing fields, and agree on how records match.',
         'Definitions matter too. A sales total may need rules for refunds, sales tax, discounts or canceled orders. If two people calculate gross margin differently, that has to be settled before the number goes on a screen. A serious proposal says which cleanup is included and how the totals will be checked against your own systems.'
@@ -113,6 +118,7 @@ export const DASHBOARD_COST_GUIDE_EN: Guide = {
     },
     {
       heading: 'Our published prices as a reference',
+      prices: [['14-Day Dashboard Pilot', 'US$750', '14 days'], ['Executive Cockpit', 'US$3,900', '4 to 6 weeks'], ['Control Room', 'from US$15,000', '10 to 14 weeks'], ['Monthly support', 'from US$450/mo', 'cancel any month']],
       paragraphs: [
         'The 14-Day Dashboard Pilot is US$750: we connect two of your sources, for example QuickBooks and your sales spreadsheet, and build a working dashboard with up to eight of your numbers. If it is not useful to you, you do not pay, and if you continue within 30 days the US$750 comes off the next project. Executive Cockpit is a fixed US$3,900 and takes 4 to 6 weeks: up to four sources, up to three dashboards and one report that builds and sends itself every week. Control Room starts at US$15,000 and takes 10 to 14 weeks when several systems need to be integrated. Projects are paid 50% to start and 50% on delivery.',
         'Monthly support is US$450, US$900 or US$1,800, with no hour counting and cancel any month; paying the year upfront gives two months free. These are Sagepoint prices, not market averages or an automatic quote for your project. The free call takes 30 to 45 minutes: we look at a sample of your data and the decision you want to improve, then tell you which option fits and what is left out.'
@@ -120,6 +126,7 @@ export const DASHBOARD_COST_GUIDE_EN: Guide = {
     },
     {
       heading: 'Software licenses are separate',
+      note: 'it all stays in your name',
       paragraphs: [
         'Power BI, Looker Studio or Google Workspace licenses are not part of our price and stay in your own accounts. We work inside your accounts with the access you approve, so the files, the data model and the logins stay yours.',
         'Before you accept any proposal, confirm who manages access, where the files and data model will live, and who can view or edit them.'

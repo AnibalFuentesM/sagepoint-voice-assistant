@@ -8,50 +8,80 @@
 <link rel="icon" type="image/png" href="/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87,900&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87,900&family=Inter:wght@400;500;700&family=Nothing+You+Could+Do&display=swap" />
 <style>
-  :root{--black:#000;--card:#141a19;--bone:#f3f0e8;--ash:#7d8f8a;--mute:#4d5b57;--mint:#63e6be;--rule:rgba(243,240,232,.11)}
+  /* The Monday sheet again: every row is a page that exists, except the one you asked for. */
+  :root{--paper:#f6f5f0;--gl:#e1dfd6;--ink:#121614;--xl:#1f7a4d;--red:#c4282d;--mint:#63e6be;--n:44px}
   *{box-sizing:border-box}
-  html,body{margin:0;min-height:100%;background:var(--black);color:var(--bone);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
-  body{display:grid;place-items:center;min-height:100dvh;padding:32px 16px;
-    background:radial-gradient(60% 50% at 50% 38%,rgba(99,230,190,.10),transparent 70%),var(--black)}
-  main{width:100%;max-width:640px;text-align:center}
-  img{display:block;width:min(207px,52vw);height:auto;margin:0 auto 22px;animation:float 4.5s ease-in-out infinite}
-  @keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
-  @media (prefers-reduced-motion:reduce){img{animation:none}}
-  .code{margin:0 0 10px;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint)}
-  h1{margin:0;font-family:'Archivo',Impact,system-ui,sans-serif;font-weight:900;font-variation-settings:'wdth' 87;
-    font-size:clamp(34px,7vw,58px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
-  p.lede{margin:16px auto 0;max-width:460px;color:var(--ash);font-size:15.5px;line-height:1.55}
-  nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
-  a.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:60px;
-    font-weight:500;font-size:14px;text-decoration:none;transition:background .2s ease,box-shadow .2s ease}
-  a.fill{background:var(--bone);color:#05100d}
-  a.fill:hover,a.fill:focus-visible{background:#fff}
-  a.ghost{color:var(--bone);box-shadow:inset 0 0 0 1px var(--rule)}
-  a.ghost:hover,a.ghost:focus-visible{box-shadow:inset 0 0 0 1px var(--mint)}
+  html{background:#000;color:#f3f0e8;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+  body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:28px 16px}
+  main{width:100%;max-width:1060px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:28px 56px;align-items:center}
+  h1{margin:0;font-family:'Archivo',Impact,system-ui,sans-serif;font-weight:900;font-variation-settings:'wdth' 87;font-size:clamp(36px,4.8vw,60px);line-height:.96;letter-spacing:-.025em;text-transform:uppercase;text-wrap:balance}
+  .lede{margin:18px 0 0;max-width:40ch;color:#b9c4c0;font-size:17px;line-height:1.55}
+  .wa{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:var(--mint);font-weight:500;text-underline-offset:4px}
   a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+  .desk{position:relative;padding-top:150px}
+  .mago{position:absolute;right:26px;top:0;width:150px;height:auto;animation:peek .7s cubic-bezier(.2,.9,.3,1.2) both .15s}
+  @keyframes peek{from{transform:translateY(90px)}}
+  .win{position:relative;border-radius:11px;overflow:hidden;background:var(--paper);color:var(--ink);box-shadow:0 34px 80px -20px #000,0 0 0 1px rgba(255,255,255,.1)}
+  .bar{display:flex;align-items:center;gap:6px;height:38px;padding:0 13px;background:#e4e2da;font-size:13px}
+  .bar i{width:10px;height:10px;border-radius:9px;background:#ff5f57}.bar i+i{background:#febc2e}.bar i+i+i{background:#28c840}
+  .bar b{flex:1;padding-right:42px;text-align:center;font-weight:500}
+  .fxb{display:flex;align-items:center;gap:12px;height:36px;padding:0 13px;border-bottom:1px solid var(--gl);font-size:13.5px;white-space:nowrap;overflow:hidden}
+  .fxb em{font-family:Georgia,serif;color:#66655c}
+  .row{display:grid;grid-template-columns:var(--n) minmax(0,1fr) minmax(0,150px);align-items:center;height:52px;border-bottom:1px solid var(--gl);color:var(--ink);font-size:16.5px;font-weight:700;text-decoration:none}
+  .row>*{display:flex;align-items:center;height:100%;padding:0 14px}
+  .row>:first-child{justify-content:center;padding:0;background:#ecebe4;color:#66655c;font-size:12.5px;font-weight:500}
+  .row>:last-child{border-left:1px solid var(--gl);color:var(--xl);font-weight:500;font-size:15px}
+  .row>:nth-child(2){border-left:1px solid var(--gl)}
+  a.row:hover,a.row:focus-visible{background:#eaf6ef;outline:2px solid var(--xl);outline-offset:-2px}
+  .bad>:nth-child(2){display:block;min-width:0}.bad code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 15px/52px ui-monospace,Menlo,monospace}
+  .bad>:last-child{position:relative;background:#fde2e1;color:var(--red);font-weight:700}
+  .bad svg{position:absolute;left:0;top:-7px;width:104px;height:64px;padding:0;overflow:visible}
+  .bad path{fill:none;stroke:#d3343b;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:300;animation:ink .8s ease-out both .9s}
+  @keyframes ink{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+  .hand{margin:14px 6px 0;text-align:right;font-family:'Nothing You Could Do',cursive;font-size:20px;color:#ff8d92;transform:rotate(-2deg)}
+  @media (max-width:900px){main{grid-template-columns:minmax(0,1fr);max-width:560px}.desk{padding-top:104px}.mago{width:106px;right:14px}}
+  @media (max-width:480px){:root{--n:32px}.row{grid-template-columns:var(--n) minmax(0,1fr) 112px;font-size:15.5px}.row>:last-child{font-size:14px}.bad svg{width:94px;left:-2px}}
+  @media (prefers-reduced-motion:reduce){.mago,.bad path{animation:none}}
 </style>
 </head>
 <body>
 <main>
-  <img src="/assets/img/mago-404.webp" width="414" height="480" alt="" aria-hidden="true" />
-  <p class="code">Error 404</p>
-  <h1 data-es="Esta página se perdió entre los datos" data-en="This page got lost in the data">This page got lost in the data</h1>
-  <p class="lede" data-es="El enlace puede estar viejo o mal escrito. Desde aquí te llevamos a lo que sí existe." data-en="The link may be outdated or mistyped. Here is what does exist.">The link may be outdated or mistyped. Here is what does exist.</p>
-  <nav>
-    <a class="pill fill" href="/" data-href-es="/es/" data-es="Ir al inicio" data-en="Go to the home page">Go to the home page</a>
-    <a class="pill ghost" href="/en/services/" data-href-es="/servicios/" data-es="Ver servicios" data-en="See services">See services</a>
-    <a class="pill ghost" href="https://wa.me/50240464716" data-es="Escribir por WhatsApp" data-en="Message us on WhatsApp" rel="noopener noreferrer">Message us on WhatsApp</a>
-  </nav>
+  <div>
+    <h1 data-es="Esta página se perdió entre los datos" data-en="This page got lost in the data">This page got lost in the data</h1>
+    <p class="lede" data-es="El enlace puede estar viejo o mal escrito. Las demás filas sí funcionan: elige una." data-en="The link may be outdated or mistyped. The other rows do work, so pick one.">The link may be outdated or mistyped. The other rows do work, so pick one.</p>
+    <a class="wa" href="https://wa.me/50240464716" data-es="O escríbenos por WhatsApp" data-en="Or message us on WhatsApp" rel="noopener noreferrer">Or message us on WhatsApp</a>
+  </div>
+  <div class="desk">
+    <img class="mago" src="/assets/img/mago-404.webp" width="414" height="480" alt="" aria-hidden="true" />
+    <div class="win">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><b data-es="Paginas_FINAL_v3.xlsx" data-en="Pages_FINAL_v3.xlsx">Pages_FINAL_v3.xlsx</b></div>
+      <div class="fxb" aria-hidden="true"><em>fx</em><span id="fx">=PAGE()</span></div>
+      <div class="row bad"><span aria-hidden="true">1</span><code id="lost">/</code><span>#REF!<svg viewBox="0 0 104 64" aria-hidden="true"><path d="M84 14C60 3 17 7 8 27c-8 19 22 31 48 29 26-1 45-14 41-29C93 11 58 6 34 11"/></svg></span></div>
+      <nav aria-label="Pages">
+        <a class="row" href="/" data-href-es="/es/"><span aria-hidden="true">2</span><span data-es="Inicio" data-en="Home">Home</span><span aria-hidden="true" data-es="aquí está →" data-en="found →">found →</span></a>
+        <a class="row" href="/en/services/" data-href-es="/servicios/"><span aria-hidden="true">3</span><span data-es="Servicios" data-en="Services">Services</span><span aria-hidden="true" data-es="aquí está →" data-en="found →">found →</span></a>
+        <a class="row" href="/portfolio/" data-href-es="/es/portfolio/"><span aria-hidden="true">4</span><span data-es="Portafolio" data-en="Portfolio">Portfolio</span><span aria-hidden="true" data-es="aquí está →" data-en="found →">found →</span></a>
+        <a class="row" href="/en/web/" data-href-es="/web/"><span aria-hidden="true">5</span><span data-es="Páginas web" data-en="Websites">Websites</span><span aria-hidden="true" data-es="aquí está →" data-en="found →">found →</span></a>
+      </nav>
+    </div>
+    <p class="hand" aria-hidden="true" data-es="¿quién borró esta?" data-en="who deleted this one?">who deleted this one?</p>
+  </div>
 </main>
 <script>
-  if (/^\/(es|servicios|guias|web)(\/|$)/.test(location.pathname)) {
+  var es = /^\/(es|servicios|guias|web)(\/|$)/.test(location.pathname);
+  if (es) {
     document.documentElement.lang = 'es';
     document.title = 'Página no encontrada | Sagepoint Analytics';
+    document.querySelector('nav').setAttribute('aria-label', 'Páginas');
     document.querySelectorAll('[data-es]').forEach(function (el) { el.textContent = el.getAttribute('data-es'); });
     document.querySelectorAll('[data-href-es]').forEach(function (el) { el.setAttribute('href', el.getAttribute('data-href-es')); });
   }
+  var path = location.pathname;
+  try { path = decodeURI(path); } catch (e) {}
+  document.getElementById('lost').textContent = path;
+  document.getElementById('fx').textContent = (es ? '=PAGINA("' : '=PAGE("') + path + '")';
 </script>
 </body>
 </html>

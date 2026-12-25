@@ -1,15 +1,17 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { getLeadAttribution, trackEvent } from '../utils/analytics';
 import { submitToGoogleSheet } from '../utils/sheetUtils';
+import './office.css';
 import './leonardoForm.css';
 import { translateLeo, type LeoLanguage } from './leonardoEnglish';
 
 /**
  * Package ids are the ones the Google Sheet already keys on, so they must not change.
  * The labels are the Leonardo names, which is what the visitor actually read on the page.
+ * `short` is only for the list on screen; the Sheet always receives `label`.
  */
-export const BOOKING_PACKAGES: { id: string; label: string }[] = [
-  { id: 'general', label: 'Diagnóstico gratuito / consultoría general' },
+export const BOOKING_PACKAGES: { id: string; label: string; short?: string }[] = [
+  { id: 'general', label: 'Diagnóstico gratuito / consultoría general', short: 'Diagnóstico gratuito' },
   { id: 'quick-win', label: 'Radiografía de Datos ($750)' },
   { id: 'executive', label: 'Cockpit Ejecutivo (desde $2,500)' },
   { id: 'custom', label: 'Sala de Control (desde $12,000)' },
@@ -207,19 +209,24 @@ export default function BookingModal({ lang, open, packageId, source, onClose }:
   };
 
   const sending = state === 'sending';
+  /** A row of the sheet gets its green check as soon as what it holds is usable. */
+  const ok = (filled: boolean) => (filled ? '' : undefined);
 
   return (
     <dialog className="bk" ref={ref} aria-labelledby={`${dialogId}-title`}>
-      <button className="bk-x" type="button" onClick={handleClose} aria-label={t("Cerrar")}>
-        ✕
-      </button>
+      <div className="bk-bar">
+        <i /><i /><i />
+        <b aria-hidden="true">{lang === 'es' ? 'Diagnostico_gratuito.xlsx' : 'Free_call.xlsx'}</b>
+        <button className="bk-x" type="button" onClick={handleClose} aria-label={t("Cerrar")}>
+          ✕
+        </button>
+      </div>
 
       {state === 'success' || state === 'pending' ? (
         <div className="bk-done" role="status">
           {state === 'success' && (
             <img className="bk-mago" src="/assets/img/mago-ok.webp" width={102} height={120} alt="" aria-hidden="true" />
           )}
-          <p className="bk-eyebrow">{t(state === 'pending' ? 'Recepción no confirmada' : 'Solicitud recibida')}</p>
           <h2 id={`${dialogId}-title`} className="bk-title">
             {t(state === 'pending' ? 'No pudimos confirmar la recepción.' : 'Listo. Te escribimos en menos de 24 horas.')}
           </h2>
@@ -237,16 +244,17 @@ export default function BookingModal({ lang, open, packageId, source, onClose }:
         </div>
       ) : (
         <form className="bk-form" onSubmit={submit} noValidate>
-          <p className="bk-eyebrow">{t("Diagnóstico gratuito")}</p>
-          <h2 id={`${dialogId}-title`} className="bk-title">
-            {t("De 30 a 45 minutos, sin compromiso")}
-          </h2>
-          <p className="bk-lede">
-            {t("Déjanos cómo contactarte y qué quieres resolver. NDA antes de tocar un archivo.")}
-          </p>
+          <div className="bk-top">
+            <h2 id={`${dialogId}-title`} className="bk-title">
+              {t("De 30 a 45 minutos, sin compromiso")}
+            </h2>
+            <p className="bk-lede">
+              {t("Déjanos cómo contactarte y qué quieres resolver. NDA antes de tocar un archivo.")}
+            </p>
+          </div>
 
           <div className="bk-grid">
-            <label className="bk-f">
+            <label className="bk-f" data-ok={ok(values.name.trim().length >= 2)}>
               <span>
                 {t("Nombre")} <i>*</i>
               </span>
@@ -266,7 +274,7 @@ export default function BookingModal({ lang, open, packageId, source, onClose }:
               {errors.name ? <em id={`${dialogId}-name-error`} className="bk-err" role="alert">{t(errors.name)}</em> : null}
             </label>
 
-            <label className="bk-f">
+            <label className="bk-f" data-ok={ok(EMAIL_RE.test(values.email.trim()))}>
               <span>
                 {t("Correo de trabajo")} <i>*</i>
               </span>
@@ -287,7 +295,7 @@ export default function BookingModal({ lang, open, packageId, source, onClose }:
               {errors.email ? <em id={`${dialogId}-email-error`} className="bk-err" role="alert">{t(errors.email)}</em> : null}
             </label>
 
-            <label className="bk-f">
+            <label className="bk-f" data-ok={ok(values.phone.trim().length >= 7)}>
               <span>WhatsApp</span>
               <input
                 name="phone"
@@ -299,7 +307,7 @@ export default function BookingModal({ lang, open, packageId, source, onClose }:
               />
             </label>
 
-            <label className="bk-f">
+            <label className="bk-f" data-ok={ok(!!values.country)}>
               <span>{t("País")}</span>
               <select
                 name="country"
@@ -315,7 +323,7 @@ export default function BookingModal({ lang, open, packageId, source, onClose }:
               </select>
             </label>
 
-            <label className="bk-f bk-f--wide">
+            <label className="bk-f" data-ok={ok(!!values.service)}>
               <span>{t("Me interesa")}</span>
               <select
                 name="service"
@@ -324,13 +332,13 @@ export default function BookingModal({ lang, open, packageId, source, onClose }:
               >
                 {BOOKING_PACKAGES.map((p) => (
                   <option value={p.id} key={p.id}>
-                    {t(p.label)}
+                    {t(p.short ?? p.label)}
                   </option>
                 ))}
               </select>
             </label>
 
-            <label className="bk-f bk-f--wide">
+            <label className="bk-f bk-f--tall" data-ok={ok(!!values.details.trim())}>
               <span>{t("Cuéntanos el contexto")}</span>
               <textarea
                 name="details"

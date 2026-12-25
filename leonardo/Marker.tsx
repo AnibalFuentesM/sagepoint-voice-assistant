@@ -32,10 +32,14 @@ const SHAPES: Record<string, { ms: number; ink: number; strokes: Stroke[] }> = {
   },
   under: { ms: 750, ink: 3.4, strokes: [(t) => [t, 0.62 - 0.42 * Math.sin(t * 2.5) + 0.12 * t]] },
   strike: { ms: 600, ink: 3.4, strokes: [(t) => [t, 0.66 - 0.34 * t + 0.05 * Math.sin(t * 5)]] },
+  check: { ms: 420, ink: 2.8, strokes: [(t) => (t < 0.32 ? [0.08 + 0.9 * t, 0.52 + 1.15 * t] : [0.37 + 0.84 * (t - 0.32), 0.89 - 1.2 * (t - 0.32)])] },
+  // An accountant's double rule under a total that ties out.
+  double: { ms: 900, ink: 2.4, strokes: [(t) => [t, 0.2 + 0.06 * Math.sin(t * 5)], (t) => [0.01 + t * 0.97, 0.78 + 0.07 * Math.sin(t * 4 + 1)]] },
   arrow: { ms: 750, ink: 1.9, strokes: [quad([0.96, 0.12], [0.42, 0.08], [0.12, 0.84]), quad([0.4, 0.68], [0.24, 0.78], [0.11, 0.86]), quad([0.11, 0.86], [0.1, 0.66], [0.12, 0.5])] },
 };
 
-type Tone = 'mint' | 'copper' | 'red';
+/** `green` is the mint of the site as real ink, for paper. */
+type Tone = 'mint' | 'copper' | 'red' | 'green';
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // A hand starts slow, runs, and brakes at the end of the stroke.
@@ -138,9 +142,11 @@ function useInk(
 }
 
 function drawStrokes(el: HTMLElement, t: number) {
-  const { ink, strokes } = SHAPES[el.dataset.shape as string];
+  const { ink: full, strokes } = SHAPES[el.dataset.shape as string];
   const w = el.offsetWidth;
   const h = el.offsetHeight;
+  // Crossing out small handwriting takes a finer line than crossing out a headline.
+  const ink = el.dataset.shape === 'strike' ? Math.min(full, 1.1 + h * 0.13) : full;
   const paths = el.querySelectorAll('path');
   // The first stroke is the long one; the rest (arrow heads) share the last third.
   const share = strokes.length > 1 ? 0.66 : 1;
@@ -162,7 +168,7 @@ type Common = {
   play?: boolean;
 };
 
-export function MarkerStroke({ shape, tone = 'mint', delay = 0, className = '', eager = false, play }: Common & { shape: 'circle' | 'under' | 'strike' | 'arrow' }) {
+export function MarkerStroke({ shape, tone = 'mint', delay = 0, className = '', eager = false, play }: Common & { shape: 'circle' | 'under' | 'strike' | 'arrow' | 'check' | 'double' }) {
   const ref = useRef<HTMLSpanElement>(null);
   const s = SHAPES[shape];
   useInk(ref, { ms: s.ms, delay, eager, play }, drawStrokes);

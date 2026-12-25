@@ -3,6 +3,7 @@ import HeroCockpit from './HeroCockpit';
 import HeroStory, { fileWidth, type Landing } from './HeroStory';
 import CtaReassure from './CtaReassure';
 import { MarkerNote, MarkerStroke } from './Marker';
+import { dragNote } from './dragNote';
 import { useMondayLoop, type Box } from './useMondayLoop';
 import { translateLeo, type LeoLanguage } from './leonardoEnglish';
 import './sheetHero.css';
@@ -78,28 +79,6 @@ const useBeforePaint = typeof window === 'undefined' ? useEffect : useLayoutEffe
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const refName = (i: number, shift: number) => `${COLS[CELLS[i].c]}${CELLS[i].r + shift + 1}`;
 const Cockpit = memo(HeroCockpit);
-
-/** Sticky notes can be picked up and moved with the mouse. */
-function dragNote(e: React.PointerEvent<HTMLParagraphElement>) {
-  if (e.pointerType !== 'mouse' || e.button !== 0) return;
-  e.preventDefault();
-  const el = e.currentTarget;
-  const startX = e.clientX - (Number(el.dataset.x) || 0);
-  const startY = e.clientY - (Number(el.dataset.y) || 0);
-  el.setPointerCapture(e.pointerId);
-  el.dataset.held = '';
-  const move = (ev: PointerEvent) => {
-    el.dataset.x = String(ev.clientX - startX);
-    el.dataset.y = String(ev.clientY - startY);
-    el.style.translate = `${el.dataset.x}px ${el.dataset.y}px`;
-  };
-  const drop = () => {
-    delete el.dataset.held;
-    el.removeEventListener('pointermove', move);
-  };
-  el.addEventListener('pointermove', move);
-  el.addEventListener('lostpointercapture', drop, { once: true });
-}
 
 const at = (b: Box): React.CSSProperties => ({ transform: `translate(${b.x}px,${b.y}px)`, width: b.w, height: b.h });
 

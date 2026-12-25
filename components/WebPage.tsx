@@ -1,25 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import {
-  ArrowRight,
-  CalendarDays,
-  Check,
-  ChevronDown,
-  Globe,
-  LineChart,
-  Mail,
-  MessageCircle,
-  Minus,
-  Smartphone,
-  X,
-} from 'lucide-react';
 import WhatsAppButton from './WhatsAppButton';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { getLangFromPath, localizedPath, pairedAlternates } from '../utils/i18nRoutes';
 import { trackPageView, trackScheduleCall, trackSelectPackage, trackWhatsAppClick } from '../utils/analytics';
 import { getEnglishBookingUrl } from '../leonardo/booking';
-import { SiteHeader, SiteFooter } from '../leonardo/ServicesLayout';
-import './webSkin.css';
+import { ServicesLayout } from '../leonardo/ServicesLayout';
+import { MarkerNote, MarkerStroke } from '../leonardo/Marker';
+import SiteStory from '../leonardo/SiteStory';
+import '../leonardo/office.css';
+import './webPage.css';
 
 const WHATSAPP_PHONE = '50240464716';
 
@@ -50,18 +40,12 @@ export const webContent = {
       description:
         'Páginas web para negocios en Guatemala con dominio, hosting, WhatsApp y un panel para medir visitas y contactos. Precio y plazo definidos.',
     },
-    nav: {
-      home: 'Inicio',
-      web: 'Páginas web',
-      portfolio: 'Portfolio',
-      contact: 'Contáctanos',
-    },
     hero: {
       eyebrow: 'Páginas web con panel de clientes · Guatemala',
       title_lead: 'Ya tienes Facebook.',
       title_sub: 'Te falta lo que cierra la venta.',
       description:
-        'En Guatemala, 61% de los compradores en línea cerró su última compra en una página web y solo 14% en redes sociales. Te armamos el sitio —con dominio, hosting y WhatsApp— y te dejamos un panel donde ves cuántos clientes entraron y de dónde vinieron.',
+        'En Guatemala, 61% de los compradores en línea cerró su última compra en una página web y solo 14% en redes sociales. Te armamos el sitio con dominio, hosting y WhatsApp, y te dejamos un panel donde ves cuántos clientes entraron y de dónde vinieron.',
       cta_primary: 'Ver paquetes y precios',
       cta_whatsapp: 'Escríbenos por WhatsApp',
       proof: [
@@ -82,7 +66,6 @@ export const webContent = {
       },
     },
     proof: {
-      eyebrow: 'El dato que cambió el juego',
       title: 'En dos años, la compra se mudó a la web.',
       description:
         'Esto no es opinión nuestra. Es el 7º Estudio Nacional de Comercio Electrónico de la Cámara de Comercio de Guatemala: dónde el guatemalteco cerró su última compra.',
@@ -98,7 +81,6 @@ export const webContent = {
       kicker: 'Tu cliente ya no cierra la compra donde lo estás esperando.',
     },
     diff: {
-      eyebrow: 'Lo que nadie más te da',
       title: 'Todos te venden una página. Nosotros te decimos si está funcionando.',
       description:
         'Somos una consultora de analítica que también construye sitios, no una agencia de diseño que aprendió a poner gráficas. El panel no es un extra: es la razón de contratarnos.',
@@ -133,7 +115,6 @@ export const webContent = {
       ],
     },
     packages: {
-      eyebrow: 'Paquetes y precios',
       title: 'Precio cerrado, plazo definido, en quetzales.',
       description:
         'Sin “depende”, sin cotizaciones infladas y sin amarrarte el dominio. Lo que ves es lo que cuesta.',
@@ -211,7 +192,6 @@ export const webContent = {
       payment: 'Pago en dos partes: 50% para empezar y 50% contra entrega.',
     },
     compare: {
-      eyebrow: 'Comparación honesta',
       title: '¿Y si mejor uso Wix o me quedo solo en Facebook?',
       description:
         'Son opciones legítimas y para algunos negocios son la correcta. Esta es la comparación sin maquillaje.',
@@ -228,7 +208,6 @@ export const webContent = {
         'Un sitio propio no reemplaza tus redes: hace que el tráfico que ya generas termine en una venta en vez de en un comentario sin responder.',
     },
     process: {
-      eyebrow: 'Cómo trabajamos',
       title: 'Cuatro pasos, sin misterio.',
       steps: [
         { n: '01', title: 'Llamada de 20 minutos', desc: 'Vemos tu negocio, qué vendes y a quién. Sin costo y sin compromiso.' },
@@ -238,7 +217,6 @@ export const webContent = {
       ],
     },
     faq: {
-      eyebrow: 'Preguntas frecuentes',
       title: 'Lo que nos preguntan antes de decidir.',
       items: [
         {
@@ -272,19 +250,11 @@ export const webContent = {
       ],
     },
     cta: {
-      eyebrow: 'Siguiente paso',
       title: 'Veinte minutos y sabes si te conviene.',
       description:
         'Escríbenos por WhatsApp y te decimos qué necesita tu negocio, cuánto costaría y en cuánto tiempo. Si la respuesta honesta es que todavía no lo necesitas, también te la damos.',
       whatsapp: 'Escribir por WhatsApp',
       email: 'Escribir un correo',
-    },
-    footer: {
-      tagline: 'Sistemas útiles, evidencia visible y decisiones con contexto humano.',
-      home: 'Inicio',
-      web: 'Páginas web',
-      portfolio: 'Portfolio',
-      rights: '© 2026 Sagepoint Analytics. Guatemala y Estados Unidos.',
     },
     wa_messages: {
       'web-general': 'Hola, vi la página de sitios web y me interesa saber más.',
@@ -299,13 +269,7 @@ export const webContent = {
     meta: {
       title: 'Small Business Websites with a Dashboard | Sagepoint',
       description:
-        'Small business websites with domain, hosting and a dashboard that shows visits and leads. Live in 7 business days, fixed price in US dollars.',
-    },
-    nav: {
-      home: 'Home',
-      web: 'Websites',
-      portfolio: 'Portfolio',
-      contact: 'Book a free call',
+        'Small business websites with domain, hosting and a dashboard that shows visits and leads. Live in as little as 7 business days, fixed price in US dollars.',
     },
     hero: {
       eyebrow: 'Websites with a customer dashboard · US small businesses',
@@ -315,7 +279,7 @@ export const webContent = {
         'Most small business websites get built and then nobody knows whether they work. We build yours with domain, hosting and contact buttons included, and hand you a dashboard that shows how many people visited, where they came from and how many contacted you.',
       cta_primary: 'See packages and pricing',
       cta_whatsapp: 'Book a free call',
-      proof: ['Live in 7 business days', 'Fixed price in US dollars', 'The domain stays in your name'],
+      proof: ['Live in as little as 7 business days', 'Fixed price in US dollars', 'The domain stays in your name'],
       card: {
         label: 'Customer dashboard · sample view',
         updated: 'Updated 4 min ago',
@@ -331,7 +295,6 @@ export const webContent = {
     /** The Spanish page shows a Guatemalan e-commerce study here. There is no verified US equivalent, so the English page skips the section. */
     proof: null,
     diff: {
-      eyebrow: 'What nobody else gives you',
       title: 'Everyone sells you a website. We tell you whether it works.',
       description:
         'We are an analytics firm that also builds sites, not a design agency that learned to add charts. The dashboard is not an extra: it is the reason to hire us.',
@@ -366,7 +329,6 @@ export const webContent = {
       ],
     },
     packages: {
-      eyebrow: 'Packages and pricing',
       title: 'Fixed price, defined timeline, in US dollars.',
       description: 'No "it depends", no inflated quotes and no holding your domain hostage.',
       timeline_label: 'Delivery',
@@ -443,7 +405,6 @@ export const webContent = {
       payment: 'Paid in two parts: 50% to start and 50% on delivery.',
     },
     compare: {
-      eyebrow: 'Honest comparison',
       title: 'What about Wix, or just staying on Facebook?',
       description: 'Both are legitimate, and for some businesses they are the right call. Here is the comparison without makeup.',
       headers: ['', 'Facebook only', 'Wix or Squarespace (DIY)', 'Sagepoint'],
@@ -459,7 +420,6 @@ export const webContent = {
         'Your own site does not replace social media: it makes the traffic you already generate end in a sale instead of an unanswered comment.',
     },
     process: {
-      eyebrow: 'How we work',
       title: 'Four steps, no mystery.',
       steps: [
         { n: '01', title: 'Free call', desc: 'We look at your business, what you sell and to whom. No commitment.' },
@@ -469,7 +429,6 @@ export const webContent = {
       ],
     },
     faq: {
-      eyebrow: 'Frequently asked',
       title: 'What people ask before deciding.',
       items: [
         {
@@ -503,19 +462,11 @@ export const webContent = {
       ],
     },
     cta: {
-      eyebrow: 'Next step',
       title: 'One call and you will know.',
       description:
         'Book a free call and we will tell you what your business needs, what it would cost and how long it takes. If the honest answer is that you do not need it yet, we will say that too.',
       whatsapp: 'Book a free call',
       email: 'Send an email',
-    },
-    footer: {
-      tagline: 'Useful systems, visible evidence and decisions with human context.',
-      home: 'Home',
-      web: 'Websites',
-      portfolio: 'Portfolio',
-      rights: '© 2026 Sagepoint Analytics. Guatemala and United States.',
     },
     wa_messages: {
       'web-general': 'Hi, I saw the websites page and would like to know more.',
@@ -528,8 +479,6 @@ export const webContent = {
 };
 
 type Lang = 'es' | 'en';
-
-const DIFF_ICONS = [Globe, MessageCircle, LineChart, Mail];
 
 function waHref(lang: Lang, pkg: WebPackageId) {
   const message = webContent[lang].wa_messages[pkg];
@@ -555,22 +504,13 @@ export default function WebPage() {
   useDocumentMeta(t.meta.title, t.meta.description, path, pairedAlternates('/web/'));
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
-
-  useEffect(() => {
     trackPageView(path, t.meta.title, lang);
   }, [path, t.meta.title, lang]);
 
   return (
-    <div className="web-skin relative isolate flex min-h-screen flex-col overflow-x-hidden bg-black font-sans text-slate-300 selection:bg-sage/30 selection:text-sage">
-      <div className="leo service-site leo-chrome relative z-20">
-        <a className="skip" href="#content">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
-        <SiteHeader lang={lang} source="web" switchPath="/web/" />
-      </div>
-
-      <main id="content" className="relative z-10 flex-grow pt-12 pb-24 sm:pt-16">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+    <>
+      <ServicesLayout lang={lang} source="web" switchPath="/web/">
+        <div className="wb">
           <Hero lang={lang} />
           <ProofSection lang={lang} />
           <DiffSection lang={lang} />
@@ -581,23 +521,9 @@ export default function WebPage() {
           <FaqSection lang={lang} />
           <FinalCta lang={lang} />
         </div>
-      </main>
-
-      <div className="leo service-site leo-chrome relative z-10">
-        <SiteFooter lang={lang} />
-      </div>
+      </ServicesLayout>
       <WhatsAppButton lang={lang} />
-    </div>
-  );
-}
-
-function SectionHeader({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {
-  return (
-    <div className="max-w-3xl">
-      <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-sage">{eyebrow}</span>
-      <h2 className="mt-4 font-serif text-3xl font-bold leading-tight text-ink sm:text-4xl lg:text-5xl">{title}</h2>
-      {description ? <p className="mt-5 text-base leading-relaxed text-muted">{description}</p> : null}
-    </div>
+    </>
   );
 }
 
@@ -605,125 +531,108 @@ function Hero({ lang }: { lang: Lang }) {
   const t = webContent[lang].hero;
 
   return (
-    <section className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+    <header className="wrap service-hero service-hero--split">
       <div>
-        <span className="inline-flex items-center gap-2 rounded-full border border-sage/25 bg-sage/[0.07] px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-sage">
-          <Smartphone size={12} />
-          {t.eyebrow}
-        </span>
-
-        <h1 className="mt-7 font-serif text-4xl font-bold leading-[1.05] text-ink sm:text-5xl lg:text-6xl">
-          <span className="block text-muted">{t.title_lead}</span>
-          <span className="block">{t.title_sub}</span>
+        <p className="wb-kind">{t.eyebrow}</p>
+        <h1>
+          {t.title_lead} {t.title_sub}
         </h1>
-
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{t.description}</p>
-
-        <div className="mt-9 flex flex-wrap items-center gap-3">
-          <a
-            href="#paquetes"
-            className="group inline-flex items-center gap-3 rounded-full bg-sage px-7 py-4 text-sm font-bold text-dark transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(99,230,190,0.25)]"
-          >
+        <p className="service-lede">{t.description}</p>
+        <div className="service-actions">
+          <a className="pill pill--fill" href="#paquetes">
             {t.cta_primary}
-            <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
           </a>
           <a
+            className="pill pill--ghost"
             href={contactHref(lang, 'web-general')}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackContact(lang, 'web_hero', 'web-general')}
-            className="inline-flex items-center gap-3 rounded-full border border-white/15 px-7 py-4 text-sm font-bold text-ink transition-all duration-300 hover:-translate-y-1 hover:border-sage/50 hover:text-sage"
           >
-            {lang === 'en' ? <CalendarDays size={17} /> : <MessageCircle size={17} />}
             {t.cta_whatsapp}
           </a>
         </div>
-
-        <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3">
-          {t.proof.map((item) => (
-            <li key={item} className="flex items-center gap-2 text-xs font-semibold text-muted">
-              <Check size={14} className="text-sage" strokeWidth={3} />
+        <ul className="wb-promises">
+          {t.proof.map((item, i) => (
+            <li key={item}>
+              <MarkerStroke shape="check" eager delay={700 + i * 350} />
               {item}
             </li>
           ))}
         </ul>
       </div>
-
-      {/* Sample dashboard card: the differentiator, shown rather than described. */}
-      <div className="relative rounded-[28px] border border-white/10 bg-[#0a1714]/80 p-6 shadow-[0_30px_80px_rgba(2,8,9,0.5)] sm:p-8">
-        <div className="flex items-center justify-between gap-4">
-          <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-muted">{t.card.label}</span>
-          <span className="flex items-center gap-1.5 text-[9px] font-mono uppercase tracking-wider text-sage">
-            <span className="h-1.5 w-1.5 rounded-full bg-sage" />
-            {t.card.updated}
-          </span>
-        </div>
-
-        <dl className="mt-6 space-y-3">
-          {t.card.rows.map((row) => (
-            <div key={row.label} className="flex items-baseline justify-between gap-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] px-4 py-3.5">
-              <dt className="text-xs font-medium text-muted">{row.label}</dt>
-              <dd className="flex items-baseline gap-2">
-                <span className="font-serif text-2xl font-bold text-ink">{row.value}</span>
-                {row.delta ? <span className="text-[10px] font-bold text-sage">{row.delta}</span> : null}
-              </dd>
-            </div>
-          ))}
-        </dl>
-
-        <p className="mt-5 text-[10px] leading-relaxed text-muted/60">{t.card.note}</p>
-      </div>
-    </section>
+      <SiteStory lang={lang} card={t.card} />
+    </header>
   );
 }
 
+/** The national study as a chart on paper: grey was 2024, colour is 2026. */
 function ProofSection({ lang }: { lang: Lang }) {
   const t = webContent[lang].proof;
   if (!t) return null;
 
   return (
-    <section className="mt-28 sm:mt-36">
-      <SectionHeader eyebrow={t.eyebrow} title={t.title} description={t.description} />
-
-      <div className="mt-12 overflow-hidden rounded-[28px] border border-white/10 bg-[#0a1714]/60">
-        <div className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-white/10 px-6 py-4 sm:px-8">
-          <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-muted">
-            {lang === 'es' ? 'Canal de la última compra' : 'Channel of last purchase'}
-          </span>
-          <span className="flex gap-6 text-[9px] font-bold uppercase tracking-[0.22em] text-muted">
-            <span className="w-10 text-right">{t.col_2024}</span>
-            <span className="w-10 text-right text-sage">{t.col_2026}</span>
-          </span>
-        </div>
-
-        <div className="divide-y divide-white/[0.06]">
+    <section className="wrap service-section wb-study">
+      <div>
+        <h2>{t.title}</h2>
+        <p>{t.description}</p>
+        <p className="wb-kicker">{t.kicker}</p>
+      </div>
+      <div className="wb-chart">
+        <dl>
           {t.rows.map((row) => (
-            <div key={row.label} className="px-6 py-5 sm:px-8">
-              <div className="grid grid-cols-[1fr_auto] items-center gap-4">
-                <span className="text-sm font-semibold text-ink">{row.label}</span>
-                <span className="flex gap-6 font-mono text-sm">
-                  <span className="w-10 text-right text-muted">{row.a}%</span>
-                  <span className={`w-10 text-right font-bold ${row.tone === 'up' ? 'text-sage' : 'text-copper'}`}>{row.b}%</span>
-                </span>
-              </div>
-              <div className="mt-3 space-y-1.5">
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
-                  <div className="h-full rounded-full bg-white/20" style={{ width: `${row.a}%` }} />
-                </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
-                  <div
-                    className={`h-full rounded-full ${row.tone === 'up' ? 'bg-sage' : 'bg-copper'}`}
-                    style={{ width: `${row.b}%` }}
-                  />
-                </div>
-              </div>
+            <div key={row.label} data-tone={row.tone}>
+              <dt>{row.label}</dt>
+              <dd>
+                <small>{t.col_2024}</small>
+                <i style={{ width: `${row.a}%` }} />
+                {row.a}%
+              </dd>
+              <dd>
+                <small>{t.col_2026}</small>
+                <i style={{ width: `${row.b}%` }} />
+                <b className="mk-wrap">
+                  {row.b}%{row.tone === 'up' ? <MarkerStroke shape="circle" tone="red" delay={900} /> : null}
+                </b>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
+        <p className="wb-source">{t.source}</p>
+      </div>
+    </section>
+  );
+}
 
-        <div className="border-t border-white/10 bg-white/[0.015] px-6 py-5 sm:px-8">
-          <p className="font-serif text-lg font-bold text-ink sm:text-xl">{t.kicker}</p>
-          <p className="mt-3 text-[10px] leading-relaxed text-muted/70">{t.source}</p>
+function DiffSection({ lang }: { lang: Lang }) {
+  const t = webContent[lang].diff;
+  const always = webContent[lang].always;
+
+  return (
+    <section className="wrap service-section">
+      <h2 className="wb-wide">{t.title}</h2>
+      <p>{t.description}</p>
+      <div className="wb-diff">
+        <ul className="service-list">
+          {t.items.map((item) => (
+            <li key={item.title}>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="pad">
+          <h3>{always.title}</h3>
+          <ul>
+            {always.items.map((item, i) => (
+              <li key={item}>
+                <MarkerStroke shape="check" tone="green" delay={i * 220} />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -773,93 +682,39 @@ const exampleSites = [
 function ExamplesSection({ lang }: { lang: Lang }) {
   const es = lang === 'es';
   return (
-    <section id="ejemplos" className="mt-28 scroll-mt-24 sm:mt-36">
-      <SectionHeader
-        eyebrow={es ? 'Sitios que ya hicimos' : 'Sites we have built'}
-        title={es ? 'Míralos funcionando antes de decidir.' : 'See them live before you decide.'}
-        description={
-          es
-            ? 'Cuatro sitios reales de clientes. Ábrelos en tu teléfono: así se verá el tuyo.'
-            : 'Four real client sites. Open them on your phone: that is how yours will look and feel.'
-        }
-      />
-      <div className="mt-12 grid gap-4 sm:grid-cols-2">
+    <section id="ejemplos" className="wrap service-section">
+      <h2>{es ? 'Míralos funcionando antes de decidir.' : 'See them live before you decide.'}</h2>
+      <p>
+        {es
+          ? 'Cuatro sitios reales de clientes. Ábrelos en tu teléfono: así se verá el tuyo.'
+          : 'Four real client sites. Open them on your phone: that is how yours will look and feel.'}
+      </p>
+      <div className="wb-sites">
         {exampleSites.map((site) => (
-          <a
-            key={site.url}
-            href={site.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.02] transition-colors hover:border-sage/40"
-          >
-            <div className="aspect-[16/9] overflow-hidden border-b border-white/10 bg-white/[0.03]">
-              <img
-                src={site.image}
-                alt={es ? `Sitio web de ${site.name}` : `${site.name} website`}
-                loading="lazy"
-                width={1280}
-                height={720}
-                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-              />
-            </div>
-            <div className="p-6">
-              <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-sage">{site.tag[lang]}</span>
-              <h3 className="mt-2 text-lg font-bold text-ink">{site.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{es ? site.es : site.en}</p>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-sage">
-                {es ? 'Ver sitio' : 'Visit site'} <span aria-hidden="true">↗</span>
-                <span className="font-normal text-muted/70">· {site.host}</span>
-              </span>
-            </div>
+          <a key={site.url} className="print" href={site.url} target="_blank" rel="noopener noreferrer">
+            <img
+              src={site.image}
+              alt={es ? `Sitio web de ${site.name}` : `${site.name} website`}
+              loading="lazy"
+              decoding="async"
+              width={1280}
+              height={720}
+            />
+            <h3>
+              {site.name} <small>{site.tag[lang]}</small>
+            </h3>
+            <p>{es ? site.es : site.en}</p>
+            <span className="wb-visit">
+              {es ? 'Ver sitio' : 'Visit site'} <span aria-hidden="true">↗</span> <small>{site.host}</small>
+            </span>
           </a>
         ))}
       </div>
-      <p className="mt-8 text-sm text-muted">
-        <Link to={localizedPath('/portfolio/', lang)} className="font-semibold text-sage underline-offset-4 hover:underline">
+      <p>
+        <Link to={localizedPath('/portfolio/', lang)} className="service-text-link">
           {es ? 'Ver el portafolio completo →' : 'See the full portfolio →'}
         </Link>
       </p>
-    </section>
-  );
-}
-
-function DiffSection({ lang }: { lang: Lang }) {
-  const t = webContent[lang].diff;
-  const always = webContent[lang].always;
-
-  return (
-    <section className="mt-28 sm:mt-36">
-      <SectionHeader eyebrow={t.eyebrow} title={t.title} description={t.description} />
-
-      <div className="mt-12 grid gap-4 sm:grid-cols-2">
-        {t.items.map((item, i) => {
-          const Icon = DIFF_ICONS[i % DIFF_ICONS.length];
-          return (
-            <div
-              key={item.title}
-              className="rounded-[24px] border border-white/10 bg-[#0a1714]/60 p-7 transition-colors duration-300 hover:border-sage/30"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#0d1b1c] text-sage">
-                <Icon size={18} />
-              </span>
-              <h3 className="mt-5 font-serif text-xl font-bold text-ink">{item.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{item.desc}</p>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="mt-4 rounded-[24px] border border-sage/20 bg-sage/[0.04] p-7 sm:p-8">
-        <h3 className="font-serif text-xl font-bold text-ink">{always.title}</h3>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-          {always.items.map((item) => (
-            <li key={item} className="flex gap-3 text-sm leading-relaxed text-muted">
-              <Check size={16} className="mt-0.5 shrink-0 text-sage" strokeWidth={3} />
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
     </section>
   );
 }
@@ -868,57 +723,42 @@ function PackagesSection({ lang }: { lang: Lang }) {
   const t = webContent[lang].packages;
 
   return (
-    <section id="paquetes" className="mt-28 scroll-mt-24 sm:mt-36">
-      <SectionHeader eyebrow={t.eyebrow} title={t.title} description={t.description} />
+    <section id="paquetes" className="wrap service-section">
+      <h2 className="wb-wide">{t.title}</h2>
+      <p>{t.description}</p>
 
-      <div className="mt-12 grid gap-5 lg:grid-cols-3">
+      <div className="wb-plans">
         {t.cards.map((card) => {
-          const featured = 'tag' in card && Boolean(card.tag);
+          const tag = 'tag' in card ? card.tag : undefined;
           return (
-            <div
-              key={card.id}
-              className={`relative flex flex-col rounded-[28px] border p-7 sm:p-8 ${
-                featured ? 'border-sage/40 bg-sage/[0.05] shadow-[0_24px_60px_rgba(99,230,190,0.08)]' : 'border-white/10 bg-[#0a1714]/60'
-              }`}
-            >
-              {featured ? (
-                <span className="absolute -top-3 left-7 rounded-full bg-sage px-3 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-dark">
-                  {(card as { tag: string }).tag}
-                </span>
-              ) : null}
-
-              <h3 className="font-serif text-2xl font-bold text-ink">{card.title}</h3>
-
-              <div className="mt-5 flex items-baseline gap-2">
-                {'pricePrefix' in card && card.pricePrefix ? (
-                  <span className="text-xs font-semibold uppercase tracking-wider text-muted">{card.pricePrefix}</span>
-                ) : null}
-                <span className="font-serif text-4xl font-bold text-ink">{card.price}</span>
-                <span className="text-xs font-medium text-muted">{card.period}</span>
-              </div>
-
-              <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.18em] text-sage">
+            <article key={card.id} className={tag ? 'wb-plan wb-plan--paper' : 'wb-plan'}>
+              {tag ? <span className="vh">{tag}</span> : null}
+              {tag ? <MarkerNote text={tag.toLowerCase()} tone="red" delay={1300} className="wb-popular" /> : null}
+              <h3>{card.title}</h3>
+              <p className="wb-price">
+                {'pricePrefix' in card && card.pricePrefix ? <small>{card.pricePrefix} </small> : null}
+                <b className="mk-wrap">
+                  {card.price}
+                  {tag ? <MarkerStroke shape="circle" tone="red" delay={300} /> : null}
+                </b>{' '}
+                <small>{card.period}</small>
+              </p>
+              <p className="wb-when">
                 {t.timeline_label}: {card.timeline}
               </p>
-
-              <p className="mt-5 text-sm leading-relaxed text-muted">{card.desc}</p>
-
-              <ul className="mt-6 flex-grow space-y-3">
+              <p>{card.desc}</p>
+              <ul>
                 {card.features.map((feature) => (
-                  <li key={feature} className="flex gap-3 text-sm leading-relaxed text-slate-300">
-                    <Check size={15} className="mt-0.5 shrink-0 text-sage" strokeWidth={3} />
-                    {feature}
-                  </li>
+                  <li key={feature}>{feature}</li>
                 ))}
               </ul>
-
               {card.excludes ? (
-                <p className="mt-6 border-t border-white/[0.08] pt-4 text-xs leading-relaxed text-muted/70">
-                  <span className="font-bold uppercase tracking-wider">{t.excludes_label}:</span> {card.excludes}
+                <p className="wb-excludes">
+                  {t.excludes_label}: {card.excludes}
                 </p>
               ) : null}
-
               <a
+                className={tag ? 'pill wb-pill-ink' : 'pill pill--ghost'}
                 href={contactHref(lang, card.id)}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -932,116 +772,102 @@ function PackagesSection({ lang }: { lang: Lang }) {
                   });
                   trackContact(lang, 'web_packages', card.id);
                 }}
-                className={`mt-7 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 ${
-                  featured
-                    ? 'bg-sage text-dark hover:shadow-[0_16px_36px_rgba(99,230,190,0.28)]'
-                    : 'border border-white/15 text-ink hover:border-sage/50 hover:text-sage'
-                }`}
               >
                 {card.cta}
-                <ArrowRight size={16} />
               </a>
-            </div>
+            </article>
           );
         })}
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-        <div className="rounded-[28px] border border-white/10 bg-[#0a1714]/60 p-7 sm:p-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <div>
-              <span className="rounded-full border border-copper/30 bg-copper/10 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-copper">
-                {t.care.tag}
-              </span>
-              <h3 className="mt-4 font-serif text-2xl font-bold text-ink">{t.care.title}</h3>
-            </div>
-            <div className="flex items-baseline gap-2">
-              <span className="font-serif text-3xl font-bold text-ink">{t.care.price}</span>
-              <span className="text-xs font-medium text-muted">{t.care.period}</span>
-            </div>
-          </div>
-          <p className="mt-4 text-sm leading-relaxed text-muted">{t.care.desc}</p>
+      <div className="wb-care">
+        <div>
+          <h3>
+            {t.care.title} <small>{t.care.tag}</small>
+          </h3>
+          <p className="wb-price">
+            <b>{t.care.price}</b> <small>{t.care.period}</small>
+          </p>
+        </div>
+        <div>
+          <p>{t.care.desc}</p>
           <a
+            className="service-text-link"
             href={contactHref(lang, t.care.id)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackContact(lang, 'web_care', t.care.id)}
-            className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-sage transition-colors hover:text-ink"
           >
-            {t.care.cta}
-            <ArrowRight size={16} />
+            {t.care.cta} →
           </a>
         </div>
-
-        <div className="space-y-4 rounded-[28px] border border-white/10 bg-white/[0.015] p-7 sm:p-8">
-          <p className="text-sm leading-relaxed text-muted">{t.renewal}</p>
-          <p className="border-t border-white/[0.08] pt-4 text-sm font-semibold leading-relaxed text-ink">{t.payment}</p>
+        <div>
+          <p>
+            <strong>{t.payment}</strong>
+          </p>
+          <p>{t.renewal}</p>
         </div>
       </div>
     </section>
   );
 }
 
-function CompareCell({ value }: { value: string }) {
-  if (value === 'yes') {
-    return <Check size={17} className="mx-auto text-sage" strokeWidth={3} aria-label="Sí" />;
-  }
-  if (value === 'no') {
-    return <X size={17} className="mx-auto text-copper" strokeWidth={3} aria-label="No" />;
-  }
-  if (value === '—') {
-    return <Minus size={17} className="mx-auto text-muted/50" strokeWidth={3} aria-hidden="true" />;
-  }
-  return <span className="text-xs font-semibold text-slate-300">{value}</span>;
+function CompareCell({ value, lang }: { value: string; lang: Lang }) {
+  if (value === 'yes') return <b className="yes">{lang === 'es' ? 'Sí' : 'Yes'}</b>;
+  if (value === 'no') return <b className="no">No</b>;
+  return <>{value}</>;
 }
 
+/** The comparison as the sheet it would be in real life, with our column selected. */
 function CompareSection({ lang }: { lang: Lang }) {
   const t = webContent[lang].compare;
 
   return (
-    <section className="mt-28 sm:mt-36">
-      <SectionHeader eyebrow={t.eyebrow} title={t.title} description={t.description} />
-
-      <div className="mt-12 overflow-x-auto rounded-[28px] border border-white/10 bg-[#0a1714]/60">
-        <table className="w-full sm:min-w-[620px] border-collapse text-center">
-          <caption className="sr-only">{t.title}</caption>
+    <section className="wrap service-section">
+      <h2 className="wb-wide">{t.title}</h2>
+      <p>{t.description}</p>
+      <div className="wb-sheet">
+        <table>
+          <caption className="vh">{t.title}</caption>
           <thead>
-            <tr className="border-b border-white/10">
+            <tr className="wb-letters" aria-hidden="true">
+              <td />
+              {['A', 'B', 'C', 'D'].map((letter) => (
+                <td key={letter}>{letter}</td>
+              ))}
+            </tr>
+            <tr>
+              <td className="wb-n" aria-hidden="true">1</td>
               {t.headers.map((header, i) => (
-                <th
-                  key={header || `col-${i}`}
-                  scope="col"
-                  className={`px-2 py-4 text-[9px] font-bold uppercase tracking-[0.12em] sm:px-5 sm:py-5 sm:text-[10px] sm:tracking-[0.18em] ${
-                    i === 3 ? 'text-sage' : 'text-muted'
-                  } ${i === 0 ? 'text-left' : ''}`}
-                >
-                  {header}
+                <th key={header || 'concept'} scope="col">
+                  {i === 3 ? (
+                    <span className="mk-wrap">
+                      {header}
+                      <MarkerStroke shape="circle" tone="green" delay={500} />
+                    </span>
+                  ) : (
+                    header
+                  )}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.06]">
-            {t.rows.map((row) => (
+          <tbody>
+            {t.rows.map((row, i) => (
               <tr key={row.label}>
-                <th scope="row" className="px-3 py-4 text-left text-[13px] font-semibold text-ink sm:px-5 sm:text-sm">
-                  {row.label}
-                </th>
-                <td className="px-2 py-4 sm:px-5">
-                  <CompareCell value={row.a} />
-                </td>
-                <td className="px-2 py-4 sm:px-5">
-                  <CompareCell value={row.b} />
-                </td>
-                <td className="bg-sage/[0.04] px-2 py-4 sm:px-5">
-                  <CompareCell value={row.c} />
-                </td>
+                <td className="wb-n" aria-hidden="true">{i + 2}</td>
+                <th scope="row">{row.label}</th>
+                {[row.a, row.b, row.c].map((value, col) => (
+                  <td key={col}>
+                    <CompareCell value={value} lang={lang} />
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-
-      <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted">{t.kicker}</p>
+      <p>{t.kicker}</p>
     </section>
   );
 }
@@ -1050,15 +876,17 @@ function ProcessSection({ lang }: { lang: Lang }) {
   const t = webContent[lang].process;
 
   return (
-    <section className="mt-28 sm:mt-36">
-      <SectionHeader eyebrow={t.eyebrow} title={t.title} />
-
-      <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {t.steps.map((step) => (
-          <li key={step.n} className="rounded-[24px] border border-white/10 bg-[#0a1714]/60 p-7">
-            <span className="font-mono text-xs font-bold text-sage">{step.n}</span>
-            <h3 className="mt-4 font-serif text-lg font-bold leading-snug text-ink">{step.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{step.desc}</p>
+    <section className="wrap service-section">
+      <h2>{t.title}</h2>
+      <ol className="service-steps">
+        {t.steps.map((step, i) => (
+          <li key={step.n}>
+            <span className="service-step-number" aria-hidden="true">
+              {i + 1}
+              <MarkerStroke shape="circle" delay={i * 350} />
+            </span>
+            <h3 className="wb-step">{step.title}</h3>
+            <p>{step.desc}</p>
           </li>
         ))}
       </ol>
@@ -1068,45 +896,17 @@ function ProcessSection({ lang }: { lang: Lang }) {
 
 function FaqSection({ lang }: { lang: Lang }) {
   const t = webContent[lang].faq;
-  const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="mt-28 sm:mt-36">
-      <SectionHeader eyebrow={t.eyebrow} title={t.title} />
-
-      <div className="mt-12 max-w-3xl divide-y divide-white/[0.08] border-y border-white/[0.08]">
-        {t.items.map((item, i) => {
-          const isOpen = open === i;
-          return (
-            <div key={item.q}>
-              <h3>
-                <button
-                  type="button"
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  aria-expanded={isOpen}
-                  aria-controls={`web-faq-panel-${i}`}
-                  id={`web-faq-trigger-${i}`}
-                  className="flex w-full items-center justify-between gap-6 py-6 text-left"
-                >
-                  <span className="font-serif text-lg font-bold text-ink sm:text-xl">{item.q}</span>
-                  <ChevronDown
-                    size={20}
-                    className={`shrink-0 text-sage transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
-                  />
-                </button>
-              </h3>
-              <div
-                id={`web-faq-panel-${i}`}
-                role="region"
-                aria-labelledby={`web-faq-trigger-${i}`}
-                hidden={!isOpen}
-                className="pb-7"
-              >
-                <p className="max-w-2xl text-sm leading-relaxed text-muted">{item.a}</p>
-              </div>
-            </div>
-          );
-        })}
+    <section className="wrap service-section service-split">
+      <h2>{t.title}</h2>
+      <div className="service-faq">
+        {t.items.map((item, i) => (
+          <details key={item.q} name="web-faq" open={i === 0}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
       </div>
     </section>
   );
@@ -1116,36 +916,22 @@ function FinalCta({ lang }: { lang: Lang }) {
   const t = webContent[lang].cta;
 
   return (
-    <section className="relative mt-28 overflow-hidden rounded-[32px] bg-sage p-8 text-dark sm:mt-36 sm:p-12 lg:p-14">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(rgba(7,16,18,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(7,16,18,0.08)_1px,transparent_1px)] [background-size:40px_40px]"
-      />
-      <div className="relative grid items-end gap-10 lg:grid-cols-[1fr_auto]">
-        <div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-dark/60">{t.eyebrow}</span>
-          <h2 className="mt-4 max-w-3xl font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">{t.title}</h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-dark/70">{t.description}</p>
-        </div>
-        <div className="flex flex-col gap-3">
-          <a
-            href={contactHref(lang, 'web-general')}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackContact(lang, 'web_final_cta', 'web-general')}
-            className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#071012] px-7 py-4 text-sm font-bold text-ink shadow-[0_18px_40px_rgba(7,16,18,0.22)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#0d1b1c]"
-          >
-            {lang === 'en' ? <CalendarDays size={17} /> : <MessageCircle size={17} />}
-            {t.whatsapp}
-          </a>
-          <a
-            href="mailto:info@sagepoint-analytics.com"
-            className="inline-flex w-fit items-center gap-3 rounded-full border border-dark/20 px-7 py-4 text-sm font-bold text-dark transition-all duration-300 hover:-translate-y-1 hover:border-dark/50"
-          >
-            <Mail size={17} />
-            {t.email}
-          </a>
-        </div>
+    <section className="wrap service-section service-close">
+      <h2>{t.title}</h2>
+      <p>{t.description}</p>
+      <div className="service-actions">
+        <a
+          className="pill pill--fill"
+          href={contactHref(lang, 'web-general')}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackContact(lang, 'web_final_cta', 'web-general')}
+        >
+          {t.whatsapp}
+        </a>
+        <a className="pill pill--ghost" href="mailto:info@sagepoint-analytics.com">
+          {t.email}
+        </a>
       </div>
     </section>
   );

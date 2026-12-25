@@ -1,0 +1,51 @@
+/* Two equal screens and the work behind each. See BehindScreen.tsx. Sizes follow each side (cqw). */
+.leo .bs{width:100%;max-width:600px;justify-self:end;min-width:0}
+.leo .bs p{margin:0;max-width:none}
+.leo .bs-pair{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);padding-top:8px}
+.leo .bs-side{container-type:inline-size;min-width:0}
+.leo .bs-stack{position:relative;height:118cqw}
+
+/* the screen in front, the same on both sides */
+.leo .bs-dash{position:absolute;z-index:8;inset:22cqw 0 auto;padding:6cqw 6.5cqw 6.5cqw;border-radius:10px;background:#0b1512;border:1px solid rgba(243,240,232,.2);box-shadow:0 26px 60px -18px #000;transform-origin:50% 0;transition:transform .8s cubic-bezier(.3,1.25,.5,1)}
+.leo .bs[data-open] .bs-dash{transform:translateY(-22cqw) scale(.74)}
+.leo .bs-dash p{font-size:max(11.5px,5cqw);line-height:1.3;color:#c3cfca}
+.leo .bs-dash dl{display:grid;grid-template-columns:1.3fr 1fr;gap:4cqw;margin:4cqw 0 5cqw}
+.leo .bs-dash dt{font-size:max(10.5px,4.4cqw);line-height:1.3;color:#a9b6b2}
+.leo .bs-dash dd{margin:0;font-family:var(--f-disp);font-weight:800;font-size:8cqw;line-height:1.15;letter-spacing:-.03em}
+.leo .bs-bars{display:flex;align-items:flex-end;gap:3cqw;height:27cqw}
+.leo .bs-bars i{flex:1;border-radius:2px 2px 0 0;background:#3f8f74}
+.leo .bs-bars i:last-child{background:var(--mint)}
+
+/* the files behind it */
+.leo .bs-file{--x:0cqw;--y:0cqw;--r:0deg;position:absolute;left:14cqw;top:30cqw;width:58cqw;height:42cqw;padding:0 0 3cqw;border-radius:5px;overflow:hidden;background:#fbfaf5;color:#121614;box-shadow:0 14px 26px -12px rgba(0,0,0,.9),0 0 0 1px rgba(18,22,20,.08);
+  opacity:0;transform:translate(0,0) scale(.9);transition:transform .75s cubic-bezier(.3,1.35,.5,1),opacity .15s}
+.leo .bs[data-open] .bs-file{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r));transition-delay:calc(var(--f) * .12s + .25s)}
+.leo .bs-file b{display:block;padding:2.6cqw 4cqw;background:#e4e2da;font-size:max(10.5px,4.6cqw);font-weight:600;line-height:1.3;white-space:nowrap}
+.leo .bs-file i{display:block;height:2.6cqw;margin:3cqw 4cqw 0;background:linear-gradient(90deg,#c9cdc4 0 46%,transparent 46% 58%,#c9cdc4 58%)}
+.leo .bs-file[data-mess] i:nth-of-type(3n+1){background:linear-gradient(90deg,#c9cdc4 0 34%,transparent 34% 58%,#ef9a97 58%)}
+.leo .bs-file[data-mess] i:nth-of-type(3n+2){background:linear-gradient(90deg,#ffe07a 0 62%,transparent 62% 70%,#c9cdc4 70% 92%,transparent 92%)}
+.leo .bs-side:nth-child(1) .bs-file{--x:7cqw;--y:32cqw;--r:-1deg}
+.leo .bs-side:nth-child(2) .bs-file:nth-child(1){--x:-13cqw;--y:25cqw;--r:-6deg}
+.leo .bs-side:nth-child(2) .bs-file:nth-child(2){--x:27cqw;--y:26cqw;--r:5deg}
+.leo .bs-side:nth-child(2) .bs-file:nth-child(3){--x:-9cqw;--y:45cqw;--r:5deg}
+.leo .bs-side:nth-child(2) .bs-file:nth-child(4){--x:23cqw;--y:42cqw;--r:-6deg}
+.leo .bs-side:nth-child(2) .bs-file:nth-child(5){--x:6cqw;--y:35cqw;--r:2deg}
+.leo .bs-stack .mk--circle{z-index:7;left:-5cqw;top:45cqw;width:111cqw;height:73cqw}
+
+/* and the work they mean */
+.leo .bs-name{padding:14px 0 8px;font-weight:700;font-size:15px;line-height:1.4}
+.leo .bs ol{list-style:none;margin:0;padding:0;min-height:calc(5 * 31px)}
+.leo .bs li{height:31px;border-top:1px solid var(--rule);font-size:14px;line-height:30px;color:#c3cfca;white-space:nowrap;opacity:0;translate:-8px 0;transition:opacity .3s,translate .3s}
+.leo .bs[data-open] li{opacity:1;translate:0 0;transition-delay:calc(var(--j) * .16s + .9s)}
+.leo .bs-pair>.bs-ask{position:absolute;left:50%;bottom:112px;margin-left:-6.2em;font-size:23px}
+.leo .bs-pair>.bs-answer{position:absolute;right:calc(50% + clamp(9px,1.5vw,20px));bottom:26px;font-size:20px}
+
+.leo .bs-tabs{display:flex;align-items:center;margin-top:20px;border-top:3px solid #f6f5f0;font-size:13.5px}
+.leo .bs-tabs button{padding:11px 20px;color:#a9b6b2;border:1px solid var(--rule);border-top:0;border-left-width:0;transition:color .2s,background .2s}
+.leo .bs-tabs button:hover{color:var(--bone)}
+.leo .bs-tabs button[aria-pressed="true"]{background:#f6f5f0;color:#1f7a4d;font-weight:700}
+.leo .bs-tabs button[aria-pressed="true"]:focus-visible{outline-color:#1f7a4d;outline-offset:-4px}
+.leo .bs-tabs span{margin-left:auto;font-size:12px;color:#a9b6b2}
+@media (max-width:900px){.leo .bs{justify-self:center}}
+@media (max-width:480px){.leo .bs li{font-size:13px;letter-spacing:-.01em}.leo .bs-tabs button{padding:11px 13px}.leo .bs-pair>.bs-answer{font-size:16px;bottom:34px}}
+@media (prefers-reduced-motion:reduce){.leo .bs *{transition:none!important}}

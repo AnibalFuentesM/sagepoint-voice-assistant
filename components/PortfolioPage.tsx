@@ -1,13 +1,17 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import WhatsAppButton from './WhatsAppButton';
 import { ServicesLayout, ServiceActions } from '../leonardo/ServicesLayout';
+import { MarkerNote, MarkerStroke } from '../leonardo/Marker';
+import { dragNote } from '../leonardo/dragNote';
+import '../leonardo/office.css';
 import './portfolio.css';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { getLangFromPath, localizedPath, pairedAlternates } from '../utils/i18nRoutes';
 import { trackPageView } from '../utils/analytics';
 
-export type CategoryId = 'all' | 'ai-automation' | 'operations-bi' | 'web-apps' | 'corporate-sites' | 'health-wellness' | 'gastronomy' | 'retail';
+export type CategoryId = 'all' | 'ai-automation' | 'operations-bi' | 'web-apps' | 'corporate-sites' | 'health-wellness' | 'gastronomy' | 'retail' | 'architecture';
 
 export type Project = {
   id: number;
@@ -30,32 +34,21 @@ export const portfolioContent = {
     },
     nav: {
       home: 'Inicio',
-      portfolio: 'Portfolio',
+      portfolio: 'Portafolio',
       contact: 'Agendar diagnóstico',
     },
     hero: {
-      eyebrow: 'Casos seleccionados',
-      title_lead: 'Nuestro portfolio.',
+      title_lead: 'Nuestro portafolio.',
       title_sub: 'Prueba, no promesas.',
       description: 'Dashboards, reportes automatizados, apps y páginas web que hemos hecho para clientes, más un dashboard de demostración con datos de muestra.',
-      cta_project: 'Agendar diagnóstico gratuito',
-      cta_explore: 'Explorar el archivo ↓',
-    },
-    aside: {
-      archive_label: 'Archivo activo',
-      status_online: 'En línea',
-      projects_label: 'Proyectos',
-      sectors_label: 'Áreas',
-      tagline: 'Sistemas útiles, evidencia visible y decisiones con contexto humano.',
     },
     evidence: [
       { value: 'Python + Playwright', label: 'Automatización de portales con MFA, sesiones y capturas.' },
-      { value: '11,327', label: 'Call units reconciliadas entre Zendesk Explore y API.' },
-      { value: '33,370', label: 'Filas consolidadas en reporting operativo BPO.' },
-      { value: 'Slack + Sheets', label: 'Alertas, logging y seguimiento para workflows operativos.' },
+      { value: '11,327', label: 'Llamadas reconciliadas entre Zendesk Explore y la API.' },
+      { value: '33,370', label: 'Filas consolidadas en los reportes operativos de un BPO.' },
+      { value: 'Slack + Sheets', label: 'Alertas, registro y seguimiento de procesos operativos.' },
     ],
     filterHeader: {
-      eyebrow: 'Índice de trabajo',
       title: 'Explora por especialidad.',
       showing: 'Mostrando',
       of: 'de',
@@ -70,6 +63,7 @@ export const portfolioContent = {
       'health-wellness': 'Salud & Bienestar',
       gastronomy: 'Gastronomía',
       retail: 'Comercio & Catálogos',
+      architecture: 'Arquitectura en 3D',
     } as Record<CategoryId, string>,
     projects: [
       {
@@ -78,9 +72,9 @@ export const portfolioContent = {
         title: 'Zendesk Talk API Reporting',
         category: 'Operaciones & BI',
         description:
-          'Flujo de Google Apps Script y Google Sheets conectado a Zendesk Talk para reemplazar exportaciones manuales, refrescar reportes por rango de fechas y validar la API como fuente de verdad frente a Explore.',
+          'Flujo de Google Apps Script y Google Sheets conectado a Zendesk Talk para reemplazar exportaciones manuales, refrescar reportes por rango de fechas y reconciliar 11,327 llamadas entre la API y Explore.',
         image: '/projects/zendesk-talk-reporting.jpg',
-        alt: 'Reporte operativo conectado a API de Zendesk Talk en Google Sheets',
+        alt: 'Dos columnas, API de Zendesk Talk y Zendesk Explore, con el mismo total: 11,327 llamadas',
         tall: false,
         link: 'mailto:info@sagepoint-analytics.com?subject=Zendesk%20Talk%20API%20Reporting',
         linkLabel: 'Solicitar Caso',
@@ -91,12 +85,25 @@ export const portfolioContent = {
         title: 'BPO Production Reporting',
         category: 'Operaciones & BI',
         description:
-          'Actualización y estabilización de un workbook ejecutivo con 33,370 filas, 20 meses, 79 semanas de producción, 14 PM systems y sincronización de tablas y gráficos semanales para revisión gerencial.',
+          'Actualización y estabilización de un libro de Excel ejecutivo con 33,370 filas, 20 meses, 79 semanas de producción, 14 sistemas y sincronización de tablas y gráficos semanales para revisión gerencial.',
         image: '/projects/bpo-production-reporting.jpg',
-        alt: 'Workbook ejecutivo de producción BPO con métricas semanales y gráficos sincronizados',
+        alt: 'Catorce hojas de sistemas distintos que llegan a un solo libro con 33,370 filas en orden',
         tall: false,
         link: 'mailto:info@sagepoint-analytics.com?subject=BPO%20Production%20Reporting',
         linkLabel: 'Solicitar Caso',
+      },
+      {
+        id: 17,
+        categoryId: 'architecture' as CategoryId,
+        title: 'Domus del Pacífico',
+        category: 'Arquitectura en 3D',
+        description:
+          'Anteproyecto de una casa en Monterrico inspirada en la domus romana. La casa se arma en 3D al bajar por la página, se camina por dentro, y se puede mover la hora del sol, quitar los techos o subir el agua de la calle. Incluye planos a escala, renders y videos.',
+        image: '/projects/domus-del-pacifico.jpg',
+        alt: 'Patio con piscina, columnas y buganvilia de la casa Domus del Pacífico, visto desde el vestíbulo',
+        tall: false,
+        link: '/projects/domus-del-pacifico/',
+        linkLabel: 'Recorrer la casa',
       },
       {
         id: 11,
@@ -151,6 +158,32 @@ export const portfolioContent = {
         linkLabel: 'Solicitar Demo',
       },
       {
+        id: 18,
+        categoryId: 'corporate-sites' as CategoryId,
+        title: 'ADYNCO, S.A.',
+        category: 'Sitios Corporativos',
+        description:
+          'Sitio para una empresa guatemalteca de diseño y construcción: proyectos con filtros por especialidad, un comparador que se arrastra del trazo al render, las cinco etapas de trabajo y solicitud de cotización por formulario o WhatsApp.',
+        image: '/projects/adynco.jpg',
+        alt: 'Portada del sitio de ADYNCO con el titular Del plano a la obra terminada',
+        tall: false,
+        link: 'https://adynco-web.vercel.app/',
+        linkLabel: 'Ver Sitio',
+      },
+      {
+        id: 19,
+        categoryId: 'corporate-sites' as CategoryId,
+        title: 'Grafi Artes Imprenta',
+        category: 'Sitios Corporativos',
+        description:
+          'Sitio para una imprenta fundada en 2004. Cuenta su historia como un collage de papel rasgado y cinta, muestra desde tarjetas hasta rótulos luminosos en 3D, y arma la solicitud de cotización lista para enviar por WhatsApp.',
+        image: '/projects/grafi-artes.jpg',
+        alt: 'Portada del sitio de Grafi Artes con fotos pegadas sobre papel rojo',
+        tall: false,
+        link: 'https://grafiartes-sitio.vercel.app/',
+        linkLabel: 'Ver Sitio',
+      },
+      {
         id: 14,
         categoryId: 'corporate-sites' as CategoryId,
         title: 'Plomeros Rapi2',
@@ -182,7 +215,7 @@ export const portfolioContent = {
         title: 'CRM Empresarial',
         category: 'Aplicaciones Web',
         description:
-          'CRM full-stack con tablero Kanban, directorio de 98+ clientes y empresas, reportes de asignaciones por agente y automatización de correos con plantillas. Construido con Next.js, TypeScript y Supabase.',
+          'CRM full-stack con tablero Kanban, directorio de 98+ clientes y empresas, reportes de asignaciones por agente y automatización de correos con plantillas. Construido con Next.js y TypeScript.',
         image: '/projects/crm.jpg',
         alt: 'Tablero Kanban del CRM empresarial con tarjetas de clientes',
         tall: false,
@@ -234,7 +267,7 @@ export const portfolioContent = {
         title: "Jen's Desserts GT",
         category: 'Gastronomía',
         description:
-          'Sitio web para repostería artesanal guatemalteca. Incluye catálogo de especialidades, sección de eventos, contacto por WhatsApp y diseño premium con identidad de marca propia.',
+          'Sitio web para repostería artesanal guatemalteca. Incluye catálogo de especialidades, sección de eventos, pedidos por WhatsApp y diseño premium con identidad de marca propia.',
         image: '/projects/jens-desserts.jpg',
         alt: "Sitio web de la repostería artesanal Jen's Desserts GT con catálogo de postres",
         tall: false,
@@ -256,7 +289,6 @@ export const portfolioContent = {
       },
     ],
     cta: {
-      eyebrow: 'Tu próxima decisión',
       title: '¿Quieres un resultado así para tu empresa?',
       description: 'Agenda un diagnóstico gratuito y te diremos exactamente qué paquete encaja con tu negocio.',
       button: 'Agendar diagnóstico gratuito',
@@ -280,28 +312,17 @@ export const portfolioContent = {
       contact: 'Book a free call',
     },
     hero: {
-      eyebrow: 'Selected Work',
       title_lead: 'Our portfolio.',
       title_sub: 'Proof, not promises.',
       description: 'Dashboards, automated reports, apps and websites we have built for clients, plus one dashboard demo with sample data.',
-      cta_project: 'Book a free call',
-      cta_explore: 'Explore the archive ↓',
-    },
-    aside: {
-      archive_label: 'Active Archive',
-      status_online: 'Online',
-      projects_label: 'Projects',
-      sectors_label: 'Sectors',
-      tagline: 'Actionable systems, visible evidence, and human-in-the-loop decisions.',
     },
     evidence: [
       { value: 'Python + Playwright', label: 'Portal automation with MFA handling, persistent sessions & screenshots.' },
-      { value: '11,327', label: 'Call units reconciled between Zendesk Explore and REST API.' },
+      { value: '11,327', label: 'Calls reconciled between Zendesk Explore and the API.' },
       { value: '33,370', label: 'Rows consolidated in executive BPO operational reporting.' },
       { value: 'Slack + Sheets', label: 'Alerts, logging, and audit trails for critical operational workflows.' },
     ],
     filterHeader: {
-      eyebrow: 'Work Index',
       title: 'Explore by specialty.',
       showing: 'Showing',
       of: 'of',
@@ -316,6 +337,7 @@ export const portfolioContent = {
       'health-wellness': 'Health & Wellness',
       gastronomy: 'Food & Hospitality',
       retail: 'Retail & Catalogs',
+      architecture: '3D Architecture',
     } as Record<CategoryId, string>,
     projects: [
       {
@@ -325,8 +347,8 @@ export const portfolioContent = {
         category: 'Operations & BI',
         description:
           'Google Apps Script & Sheets automated pipeline connected to Zendesk Talk REST API, eliminating manual CSV exports and reconciling 11,327 call records against Explore.',
-        image: '/projects/zendesk-talk-reporting.jpg',
-        alt: 'Operational reporting connected to Zendesk Talk API in Google Sheets',
+        image: '/projects/zendesk-talk-reporting-en.jpg',
+        alt: 'Two columns, Zendesk Talk API and Zendesk Explore, with the same total: 11,327 calls',
         tall: false,
         link: 'mailto:info@sagepoint-analytics.com?subject=Zendesk%20Talk%20API%20Reporting%20Case%20Study',
         linkLabel: 'Request Case Study',
@@ -338,11 +360,24 @@ export const portfolioContent = {
         category: 'Operations & BI',
         description:
           'Stabilization and overhaul of an executive master workbook with 33,370 rows, 20 months, 79 production weeks, and 14 PM systems with synchronized weekly management KPI charts.',
-        image: '/projects/bpo-production-reporting.jpg',
-        alt: 'Executive BPO production workbook with weekly metrics and synchronized charts',
+        image: '/projects/bpo-production-reporting-en.jpg',
+        alt: 'Fourteen sheets from different systems feeding one workbook with 33,370 rows in order',
         tall: false,
         link: 'mailto:info@sagepoint-analytics.com?subject=BPO%20Production%20Reporting%20Case%20Study',
         linkLabel: 'Request Case Study',
+      },
+      {
+        id: 17,
+        categoryId: 'architecture' as CategoryId,
+        title: 'Domus del Pacífico',
+        category: '3D Architecture',
+        description:
+          'Concept design for a house in Monterrico, Guatemala, modeled on the Roman domus. The house builds itself in 3D as you scroll, you can walk through it, and you can move the sun, lift off the roofs or flood the street. With scale plans, renders and videos. The tour is in Spanish.',
+        image: '/projects/domus-del-pacifico.jpg',
+        alt: 'Courtyard with pool, columns and bougainvillea of the Domus del Pacífico house, seen from the entrance hall',
+        tall: false,
+        link: '/projects/domus-del-pacifico/',
+        linkLabel: 'Walk the house',
       },
       {
         id: 11,
@@ -397,6 +432,32 @@ export const portfolioContent = {
         linkLabel: 'Request Demo',
       },
       {
+        id: 18,
+        categoryId: 'corporate-sites' as CategoryId,
+        title: 'ADYNCO, S.A.',
+        category: 'Corporate Sites',
+        description:
+          'Website for a Guatemalan design and construction firm: projects filtered by specialty, a slider that drags from line drawing to render, their five work stages and quote requests by form or WhatsApp.',
+        image: '/projects/adynco.jpg',
+        alt: 'ADYNCO homepage with a construction site behind the headline',
+        tall: false,
+        link: 'https://adynco-web.vercel.app/',
+        linkLabel: 'Visit Site',
+      },
+      {
+        id: 19,
+        categoryId: 'corporate-sites' as CategoryId,
+        title: 'Grafi Artes Print Shop',
+        category: 'Corporate Sites',
+        description:
+          'Website for a print shop founded in 2004. It tells their story as a collage of torn paper and tape, shows work from business cards to lit 3D signs, and writes the quote request so the customer only has to send it on WhatsApp.',
+        image: '/projects/grafi-artes.jpg',
+        alt: 'Grafi Artes homepage with photos taped over red paper',
+        tall: false,
+        link: 'https://grafiartes-sitio.vercel.app/',
+        linkLabel: 'Visit Site',
+      },
+      {
         id: 14,
         categoryId: 'corporate-sites' as CategoryId,
         title: 'Plomeros Rapi2',
@@ -428,7 +489,7 @@ export const portfolioContent = {
         title: 'Enterprise CRM Platform',
         category: 'Web Applications',
         description:
-          'Full-stack custom CRM with Kanban pipeline, directory of 98+ corporate accounts, agent assignment analytics, and automated templated email dispatch. Built with Next.js, TypeScript & Supabase.',
+          'Full-stack custom CRM with Kanban pipeline, directory of 98+ corporate accounts, agent assignment analytics, and automated templated email dispatch. Built with Next.js and TypeScript.',
         image: '/projects/crm.jpg',
         alt: 'Enterprise CRM Kanban board with client deal cards',
         tall: false,
@@ -502,7 +563,6 @@ export const portfolioContent = {
       },
     ],
     cta: {
-      eyebrow: 'Your Next Strategic Move',
       title: 'Want measurable results like these for your business?',
       description: 'On a free 30 to 45 minute call we look at your numbers and tell you which package fits, with the price in writing.',
       button: 'Book a free call',
@@ -516,10 +576,35 @@ export const portfolioContent = {
   },
 };
 
+/** The one fact worth writing by hand on each print. Always something its description backs up. */
+const INK_FACTS: Record<number, { es: string; en: string }> = {
+  8: { es: '11,327 llamadas reconciliadas', en: '11,327 calls reconciled' },
+  9: { es: '33,370 filas en orden', en: '33,370 rows in order' },
+  11: { es: 'demo con datos de muestra', en: 'demo on sample data' },
+  12: { es: '70 productos, cotizan por WhatsApp', en: '70 products, quotes on WhatsApp' },
+  4: { es: 'cuatro proyectos, una academia', en: 'four projects, one academy' },
+  13: { es: 'con entrada animada propia', en: 'with its own intro animation' },
+  14: { es: '206 páginas rehechas', en: '206 pages rebuilt' },
+  1: { es: 'bot, redes y cotizaciones', en: 'bot, social posts and quotes' },
+  2: { es: '98+ clientes en el directorio', en: '98+ accounts in the directory' },
+  3: { es: 'ingeniería eléctrica y solar', en: 'electrical and solar' },
+  15: { es: 'la cita se pide por WhatsApp', en: 'booking happens on WhatsApp' },
+  5: { es: 'precios y citas a la vista', en: 'prices and booking up front' },
+  6: { es: 'pedidos directo a WhatsApp', en: 'orders go to WhatsApp' },
+  17: { es: 'se camina antes de construirla', en: 'walk it before it is built' },
+  18: { es: 'del trazo al render, arrastrando', en: 'drag from drawing to render' },
+  19: { es: 'en papel, como su oficio', en: 'made of paper, like their trade' },
+  16: { es: 'desayunos, globos y flores', en: 'breakfasts, balloons, flowers' },
+};
+
+/** Prints on the wall behind the headline: client sites that are live today. */
+const WALL: [number, string][] = [[14, 'Plomeros Rapi2'], [5, 'Saludable'], [12, 'JKS Mobiliario'], [6, "Jen's Desserts"]];
+
 export default function PortfolioPage() {
   const location = useLocation();
   const lang: 'es' | 'en' = getLangFromPath(location.pathname);
   const t = portfolioContent[lang];
+  const es = lang === 'es';
   const [activeFilterId, setActiveFilterId] = useState<CategoryId>('all');
 
   useDocumentMeta(
@@ -536,76 +621,85 @@ export default function PortfolioPage() {
   const projects = t.projects;
   // Only offer filters that have at least one project, in the order the projects appear.
   const categoryKeys: CategoryId[] = ['all', ...Array.from(new Set(projects.map((project) => project.categoryId)))];
-  const filteredProjects = activeFilterId === 'all' ? projects : projects.filter((project) => project.categoryId === activeFilterId);
-  const sectorCount = categoryKeys.length - 1;
+  const inCategory = (key: CategoryId) => (key === 'all' ? projects : projects.filter((project) => project.categoryId === key));
+  const filteredProjects = inCategory(activeFilterId);
   const external = (link: string) => !link.startsWith('mailto:') && !link.startsWith('/');
+
+  /** The prints slide to their new place where the browser can do it (View Transitions). */
+  const filter = (key: CategoryId) => {
+    const doc = document as Document & { startViewTransition?: (update: () => void) => unknown };
+    if (!doc.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) setActiveFilterId(key);
+    else doc.startViewTransition(() => flushSync(() => setActiveFilterId(key)));
+  };
 
   return (
     <>
       <ServicesLayout lang={lang} source="portfolio" switchPath="/portfolio/">
         <div className="pf">
-          <header className="wrap service-hero">
-            <nav className="service-breadcrumb" aria-label={lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb'}>
-              <Link to={localizedPath('/', lang)}>{t.nav.home}</Link>
-              <span aria-hidden="true">›</span>
-              <span aria-current="page">{t.nav.portfolio}</span>
-            </nav>
-            <p className="eyebrow">{t.hero.eyebrow}</p>
-            <h1>
-              {t.hero.title_lead} <span className="pf-accent">{t.hero.title_sub}</span>
-            </h1>
-            <p className="service-lede">{t.hero.description}</p>
-            <ServiceActions lang={lang} source="portfolio_hero" />
-            <dl className="pf-stats">
-              <div>
-                <dt>{t.aside.projects_label}</dt>
-                <dd>{projects.length}</dd>
-              </div>
-              <div>
-                <dt>{t.aside.sectors_label}</dt>
-                <dd>{sectorCount}</dd>
-              </div>
-            </dl>
+          <header className="wrap service-hero service-hero--split">
+            <div>
+              <nav className="service-breadcrumb" aria-label={es ? 'Ruta de navegación' : 'Breadcrumb'}>
+                <Link to={localizedPath('/', lang)}>{t.nav.home}</Link>
+                <span aria-hidden="true">›</span>
+                <span aria-current="page">{t.nav.portfolio}</span>
+              </nav>
+              <h1>
+                {t.hero.title_lead}{' '}
+                <span className="mk-wrap">
+                  {t.hero.title_sub}
+                  <MarkerStroke shape="under" eager delay={900} />
+                </span>
+              </h1>
+              <p className="service-lede">{t.hero.description}</p>
+              <ServiceActions lang={lang} source="portfolio_hero" />
+            </div>
+            <div className="pf-wall" aria-hidden="true">
+              {WALL.map(([id, name]) => {
+                const project = projects.find((item) => item.id === id)!;
+                return (
+                  <figure key={id} className="print" onPointerDown={dragNote}>
+                    <img src={project.image} alt="" width={1280} height={720} draggable={false} decoding="async" />
+                    <figcaption>{name}</figcaption>
+                  </figure>
+                );
+              })}
+              <MarkerNote text={es ? 'las cuatro están en línea' : 'all four are live'} eager delay={1700} className="pf-live" />
+            </div>
           </header>
 
           <section id="project-grid" className="wrap service-section">
-            <p className="eyebrow">{t.filterHeader.eyebrow}</p>
             <h2>{t.filterHeader.title}</h2>
-            <div className="pf-filters" role="group" aria-label={lang === 'es' ? 'Filtrar proyectos por sector' : 'Filter projects by sector'}>
+            <div className="pf-tabs" role="group" aria-label={es ? 'Filtrar proyectos por sector' : 'Filter projects by sector'}>
               {categoryKeys.map((catKey) => (
-                <button key={catKey} type="button" className="pf-chip" onClick={() => setActiveFilterId(catKey)} aria-pressed={activeFilterId === catKey}>
-                  {t.categories[catKey]}
+                <button key={catKey} type="button" onClick={() => filter(catKey)} aria-pressed={activeFilterId === catKey}>
+                  {t.categories[catKey]} <small>{inCategory(catKey).length}</small>
                 </button>
               ))}
             </div>
-            <p className="pf-count" aria-live="polite">
-              {t.filterHeader.showing} <b>{filteredProjects.length}</b> {t.filterHeader.of} {projects.length} {t.filterHeader.projectsSuffix}
+            <p className="vh" aria-live="polite">
+              {t.filterHeader.showing} {filteredProjects.length} {t.filterHeader.of} {projects.length} {t.filterHeader.projectsSuffix}
             </p>
             <div className="pf-grid">
               {filteredProjects.map((project, index) => (
-                <article className="pf-card" key={project.id}>
-                  <div className="pf-shot">
-                    <img src={project.image} alt={project.alt} width={1280} height={720} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
-                    <span className="pf-cat">{project.category}</span>
-                  </div>
-                  <div className="pf-body">
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                    <a
-                      className="service-text-link"
-                      href={project.link}
-                      target={external(project.link) ? '_blank' : undefined}
-                      rel={external(project.link) ? 'noopener noreferrer' : undefined}
-                    >
-                      {project.linkLabel} →
-                    </a>
-                  </div>
+                <article className="print pf-card" key={project.id} style={{ viewTransitionName: `project-${project.id}` } as React.CSSProperties}>
+                  <img src={project.image} alt={project.alt} width={1280} height={720} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
+                  <MarkerNote text={INK_FACTS[project.id][lang]} tone="green" delay={(index % 3) * 260} />
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <a
+                    href={project.link}
+                    target={external(project.link) ? '_blank' : undefined}
+                    rel={external(project.link) ? 'noopener noreferrer' : undefined}
+                  >
+                    {project.linkLabel} <span aria-hidden="true">{external(project.link) ? '↗' : '→'}</span>
+                    <span className="vh">: {project.title}</span>
+                  </a>
                 </article>
               ))}
             </div>
           </section>
 
-          <section className="wrap service-section" aria-label={lang === 'es' ? 'Evidencia operativa' : 'Operational evidence'}>
+          <section className="wrap service-section" aria-label={es ? 'Evidencia operativa' : 'Operational evidence'}>
             <ul className="pf-evidence">
               {t.evidence.map((metric) => (
                 <li key={metric.value}>
@@ -617,7 +711,6 @@ export default function PortfolioPage() {
           </section>
 
           <section className="wrap service-section service-close">
-            <p className="eyebrow">{t.cta.eyebrow}</p>
             <h2>{t.cta.title}</h2>
             <p>{t.cta.description}</p>
             <ServiceActions lang={lang} source="portfolio_close" />
