@@ -32,10 +32,6 @@
 /* --- what the dashboard answers, and what every package includes --- */
 .service-site .wb-diff { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 50px clamp(36px, 6vw, 96px); align-items: center; margin-top: 44px; }
 .service-site .wb-diff .service-list p { color: #c3cfca; }
-.service-site .wb-pad { padding: 34px 34px 36px; background: #fdfcf7; color: #23302b; transform: rotate(-1deg); box-shadow: 0 34px 70px -26px rgba(0, 0, 0, .95), 6px 7px 0 -1px #e9e6da, 11px 13px 0 -2px #d8d5c9; }
-.service-site .wb-pad h3 { margin: 0 0 14px; font-size: 21px; font-weight: 800; text-wrap: balance; }
-.service-site .wb-pad ul { list-style: none; margin: 0; padding: 0; }
-.service-site .wb-pad li { display: flex; gap: 14px; padding: 11px 0; border-top: 1px solid #dcd9cd; font-size: 15px; line-height: 1.5; }
 
 /* --- client sites as prints --- */
 .service-site .wb-sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px 36px; margin: 52px 0 40px; }
@@ -120,8 +116,7 @@
   .service-site .wb-sites { grid-template-columns: minmax(0, 1fr); gap: 42px; }
   .service-site .wb-chart { padding: 22px 20px; }
   .service-site .wb-chart dd { padding-right: 66px; }
-  .service-site .wb-pad { padding: 28px 24px; }
-  .service-site .wb-sheet { margin-inline: -8px; }
+    .service-site .wb-sheet { margin-inline: -8px; }
   .service-site .wb-sheet table { font-size: 12.5px; }
   .service-site .wb-sheet thead th { font-size: 11.5px; letter-spacing: -.02em; }
   .service-site .wb-sheet :is(th, td) { padding: 12px 7px; overflow-wrap: break-word; }

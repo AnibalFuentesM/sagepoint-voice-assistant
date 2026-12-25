@@ -623,7 +623,7 @@ function DiffSection({ lang }: { lang: Lang }) {
             </li>
           ))}
         </ul>
-        <div className="wb-pad">
+        <div className="pad">
           <h3>{always.title}</h3>
           <ul>
             {always.items.map((item, i) => (

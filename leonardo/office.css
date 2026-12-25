@@ -109,3 +109,10 @@
 .leo .print::before{content:'';position:absolute;z-index:1;left:50%;top:-13px;width:96px;height:27px;margin-left:-48px;background:rgba(255,246,196,.62);transform:rotate(-2.4deg);box-shadow:0 1px 2px rgba(0,0,0,.18)}
 .leo .print img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid rgba(18,22,20,.1)}
 .leo .print figcaption{padding:9px 4px 0;font-family:var(--hand);font-weight:500;font-size:22px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* --- a pad of paper --- */
+.service-site .pad { padding: 34px 34px 36px; background: #fdfcf7; color: #23302b; transform: rotate(-1deg); box-shadow: 0 34px 70px -26px rgba(0, 0, 0, .95), 6px 7px 0 -1px #e9e6da, 11px 13px 0 -2px #d8d5c9; }
+.service-site .pad h3 { margin: 0 0 14px; font-size: 21px; font-weight: 800; text-wrap: balance; }
+.service-site .pad ul { list-style: none; margin: 0; padding: 0; }
+.service-site .pad li { display: flex; gap: 14px; padding: 11px 0; border-top: 1px solid #dcd9cd; font-size: 15px; line-height: 1.5; }
+@media (max-width:680px){.service-site .pad{padding:28px 24px}}
