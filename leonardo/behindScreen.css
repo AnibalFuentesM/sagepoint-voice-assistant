@@ -7,7 +7,7 @@
 
 /* the screen in front, the same on both sides */
 .leo .bs-dash{position:absolute;z-index:8;inset:22cqw 0 auto;padding:6cqw 6.5cqw 6.5cqw;border-radius:10px;background:#0b1512;border:1px solid rgba(243,240,232,.2);box-shadow:0 26px 60px -18px #000;transform-origin:50% 0;transition:transform .8s cubic-bezier(.3,1.25,.5,1)}
-.leo .bs[data-open] .bs-dash{transform:translateY(-22cqw) scale(.8)}
+.leo .bs[data-open] .bs-dash{transform:translateY(-22cqw) scale(.74)}
 .leo .bs-dash p{font-size:max(11.5px,5cqw);line-height:1.3;color:#c3cfca}
 .leo .bs-dash dl{display:grid;grid-template-columns:1.3fr 1fr;gap:4cqw;margin:4cqw 0 5cqw}
 .leo .bs-dash dt{font-size:max(10.5px,4.4cqw);line-height:1.3;color:#a9b6b2}
@@ -25,8 +25,8 @@
 .leo .bs-file[data-mess] i:nth-of-type(3n+1){background:linear-gradient(90deg,#c9cdc4 0 34%,transparent 34% 58%,#ef9a97 58%)}
 .leo .bs-file[data-mess] i:nth-of-type(3n+2){background:linear-gradient(90deg,#ffe07a 0 62%,transparent 62% 70%,#c9cdc4 70% 92%,transparent 92%)}
 .leo .bs-side:nth-child(1) .bs-file{--x:7cqw;--y:32cqw;--r:-1deg}
-.leo .bs-side:nth-child(2) .bs-file:nth-child(1){--x:-13cqw;--y:22cqw;--r:-8deg}
-.leo .bs-side:nth-child(2) .bs-file:nth-child(2){--x:27cqw;--y:25cqw;--r:7deg}
+.leo .bs-side:nth-child(2) .bs-file:nth-child(1){--x:-13cqw;--y:25cqw;--r:-6deg}
+.leo .bs-side:nth-child(2) .bs-file:nth-child(2){--x:27cqw;--y:26cqw;--r:5deg}
 .leo .bs-side:nth-child(2) .bs-file:nth-child(3){--x:-9cqw;--y:45cqw;--r:5deg}
 .leo .bs-side:nth-child(2) .bs-file:nth-child(4){--x:23cqw;--y:42cqw;--r:-6deg}
 .leo .bs-side:nth-child(2) .bs-file:nth-child(5){--x:6cqw;--y:35cqw;--r:2deg}

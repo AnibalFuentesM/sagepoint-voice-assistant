@@ -102,6 +102,13 @@
       "status": 308
     },
     {
+      "src": "^/projects/domus-del-pacifico$",
+      "headers": {
+        "Location": "/projects/domus-del-pacifico/"
+      },
+      "status": 308
+    },
+    {
       "src": "^/servicios$",
       "headers": {
         "Location": "/servicios/"

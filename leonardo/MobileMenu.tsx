@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
+import './office.css';
 import './mobileMenu.css';
 
 interface MobileMenuProps {
@@ -87,21 +88,26 @@ export default function MobileMenu({ items, cta, lang = 'es' }: MobileMenuProps)
     <div className="leo">
       <div className="leo-mobile-menu" id={id} ref={sheetRef} role="dialog" aria-modal="true" aria-label={t.mainMenu}>
         <div className="mm-sheet">
+          <div className="mm-bar">
+            <b aria-hidden="true">{lang === 'en' ? 'Menu.xlsx' : 'Menú.xlsx'}</b>
           <button className="mm-close" onClick={close} aria-label={t.closeMenu}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M18 6L6 18M6 6l12 12"/>
             </svg>
           </button>
+          </div>
+          <div className="mm-letters" aria-hidden="true"><span /><span>A</span><span>B</span></div>
           <nav className="mm-nav">
             {items.map((item, i) => {
               const isRouterLink = item.href.startsWith('/');
-              const num = String(i + 1).padStart(2, '0');
+              const num = i + 1;
               const style = { '--i': i } as React.CSSProperties;
               
               const linkContent = (
                 <>
-                  <span className="mm-num">{num}</span>
-                  {item.label}
+                  <span className="mm-num" aria-hidden="true">{num}</span>
+                  <span className="mm-cell">{item.label}</span>
+                  <span className="mm-go" aria-hidden="true">→</span>
                 </>
               );
 

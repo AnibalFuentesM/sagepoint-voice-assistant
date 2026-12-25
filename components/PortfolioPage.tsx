@@ -11,7 +11,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { getLangFromPath, localizedPath, pairedAlternates } from '../utils/i18nRoutes';
 import { trackPageView } from '../utils/analytics';
 
-export type CategoryId = 'all' | 'ai-automation' | 'operations-bi' | 'web-apps' | 'corporate-sites' | 'health-wellness' | 'gastronomy' | 'retail';
+export type CategoryId = 'all' | 'ai-automation' | 'operations-bi' | 'web-apps' | 'corporate-sites' | 'health-wellness' | 'gastronomy' | 'retail' | 'architecture';
 
 export type Project = {
   id: number;
@@ -63,6 +63,7 @@ export const portfolioContent = {
       'health-wellness': 'Salud & Bienestar',
       gastronomy: 'Gastronomía',
       retail: 'Comercio & Catálogos',
+      architecture: 'Arquitectura en 3D',
     } as Record<CategoryId, string>,
     projects: [
       {
@@ -73,7 +74,7 @@ export const portfolioContent = {
         description:
           'Flujo de Google Apps Script y Google Sheets conectado a Zendesk Talk para reemplazar exportaciones manuales, refrescar reportes por rango de fechas y reconciliar 11,327 llamadas entre la API y Explore.',
         image: '/projects/zendesk-talk-reporting.jpg',
-        alt: 'Reporte operativo conectado a API de Zendesk Talk en Google Sheets',
+        alt: 'Dos columnas, API de Zendesk Talk y Zendesk Explore, con el mismo total: 11,327 llamadas',
         tall: false,
         link: 'mailto:info@sagepoint-analytics.com?subject=Zendesk%20Talk%20API%20Reporting',
         linkLabel: 'Solicitar Caso',
@@ -86,10 +87,23 @@ export const portfolioContent = {
         description:
           'Actualización y estabilización de un libro de Excel ejecutivo con 33,370 filas, 20 meses, 79 semanas de producción, 14 sistemas y sincronización de tablas y gráficos semanales para revisión gerencial.',
         image: '/projects/bpo-production-reporting.jpg',
-        alt: 'Workbook ejecutivo de producción BPO con métricas semanales y gráficos sincronizados',
+        alt: 'Catorce hojas de sistemas distintos que llegan a un solo libro con 33,370 filas en orden',
         tall: false,
         link: 'mailto:info@sagepoint-analytics.com?subject=BPO%20Production%20Reporting',
         linkLabel: 'Solicitar Caso',
+      },
+      {
+        id: 17,
+        categoryId: 'architecture' as CategoryId,
+        title: 'Domus del Pacífico',
+        category: 'Arquitectura en 3D',
+        description:
+          'Anteproyecto de una casa en Monterrico inspirada en la domus romana. La casa se arma en 3D al bajar por la página, se camina por dentro, y se puede mover la hora del sol, quitar los techos o subir el agua de la calle. Incluye planos a escala, renders y videos.',
+        image: '/projects/domus-del-pacifico.jpg',
+        alt: 'Patio con piscina, columnas y buganvilia de la casa Domus del Pacífico, visto desde el vestíbulo',
+        tall: false,
+        link: '/projects/domus-del-pacifico/',
+        linkLabel: 'Recorrer la casa',
       },
       {
         id: 11,
@@ -144,6 +158,32 @@ export const portfolioContent = {
         linkLabel: 'Solicitar Demo',
       },
       {
+        id: 18,
+        categoryId: 'corporate-sites' as CategoryId,
+        title: 'ADYNCO, S.A.',
+        category: 'Sitios Corporativos',
+        description:
+          'Sitio para una empresa guatemalteca de diseño y construcción: proyectos con filtros por especialidad, un comparador que se arrastra del trazo al render, las cinco etapas de trabajo y solicitud de cotización por formulario o WhatsApp.',
+        image: '/projects/adynco.jpg',
+        alt: 'Portada del sitio de ADYNCO con el titular Del plano a la obra terminada',
+        tall: false,
+        link: 'https://adynco-web.vercel.app/',
+        linkLabel: 'Ver Sitio',
+      },
+      {
+        id: 19,
+        categoryId: 'corporate-sites' as CategoryId,
+        title: 'Grafi Artes Imprenta',
+        category: 'Sitios Corporativos',
+        description:
+          'Sitio para una imprenta fundada en 2004. Cuenta su historia como un collage de papel rasgado y cinta, muestra desde tarjetas hasta rótulos luminosos en 3D, y arma la solicitud de cotización lista para enviar por WhatsApp.',
+        image: '/projects/grafi-artes.jpg',
+        alt: 'Portada del sitio de Grafi Artes con fotos pegadas sobre papel rojo',
+        tall: false,
+        link: 'https://grafiartes-sitio.vercel.app/',
+        linkLabel: 'Ver Sitio',
+      },
+      {
         id: 14,
         categoryId: 'corporate-sites' as CategoryId,
         title: 'Plomeros Rapi2',
@@ -175,7 +215,7 @@ export const portfolioContent = {
         title: 'CRM Empresarial',
         category: 'Aplicaciones Web',
         description:
-          'CRM full-stack con tablero Kanban, directorio de 98+ clientes y empresas, reportes de asignaciones por agente y automatización de correos con plantillas. Construido con Next.js, TypeScript y Supabase.',
+          'CRM full-stack con tablero Kanban, directorio de 98+ clientes y empresas, reportes de asignaciones por agente y automatización de correos con plantillas. Construido con Next.js y TypeScript.',
         image: '/projects/crm.jpg',
         alt: 'Tablero Kanban del CRM empresarial con tarjetas de clientes',
         tall: false,
@@ -297,6 +337,7 @@ export const portfolioContent = {
       'health-wellness': 'Health & Wellness',
       gastronomy: 'Food & Hospitality',
       retail: 'Retail & Catalogs',
+      architecture: '3D Architecture',
     } as Record<CategoryId, string>,
     projects: [
       {
@@ -306,8 +347,8 @@ export const portfolioContent = {
         category: 'Operations & BI',
         description:
           'Google Apps Script & Sheets automated pipeline connected to Zendesk Talk REST API, eliminating manual CSV exports and reconciling 11,327 call records against Explore.',
-        image: '/projects/zendesk-talk-reporting.jpg',
-        alt: 'Operational reporting connected to Zendesk Talk API in Google Sheets',
+        image: '/projects/zendesk-talk-reporting-en.jpg',
+        alt: 'Two columns, Zendesk Talk API and Zendesk Explore, with the same total: 11,327 calls',
         tall: false,
         link: 'mailto:info@sagepoint-analytics.com?subject=Zendesk%20Talk%20API%20Reporting%20Case%20Study',
         linkLabel: 'Request Case Study',
@@ -319,11 +360,24 @@ export const portfolioContent = {
         category: 'Operations & BI',
         description:
           'Stabilization and overhaul of an executive master workbook with 33,370 rows, 20 months, 79 production weeks, and 14 PM systems with synchronized weekly management KPI charts.',
-        image: '/projects/bpo-production-reporting.jpg',
-        alt: 'Executive BPO production workbook with weekly metrics and synchronized charts',
+        image: '/projects/bpo-production-reporting-en.jpg',
+        alt: 'Fourteen sheets from different systems feeding one workbook with 33,370 rows in order',
         tall: false,
         link: 'mailto:info@sagepoint-analytics.com?subject=BPO%20Production%20Reporting%20Case%20Study',
         linkLabel: 'Request Case Study',
+      },
+      {
+        id: 17,
+        categoryId: 'architecture' as CategoryId,
+        title: 'Domus del Pacífico',
+        category: '3D Architecture',
+        description:
+          'Concept design for a house in Monterrico, Guatemala, modeled on the Roman domus. The house builds itself in 3D as you scroll, you can walk through it, and you can move the sun, lift off the roofs or flood the street. With scale plans, renders and videos. The tour is in Spanish.',
+        image: '/projects/domus-del-pacifico.jpg',
+        alt: 'Courtyard with pool, columns and bougainvillea of the Domus del Pacífico house, seen from the entrance hall',
+        tall: false,
+        link: '/projects/domus-del-pacifico/',
+        linkLabel: 'Walk the house',
       },
       {
         id: 11,
@@ -378,6 +432,32 @@ export const portfolioContent = {
         linkLabel: 'Request Demo',
       },
       {
+        id: 18,
+        categoryId: 'corporate-sites' as CategoryId,
+        title: 'ADYNCO, S.A.',
+        category: 'Corporate Sites',
+        description:
+          'Website for a Guatemalan design and construction firm: projects filtered by specialty, a slider that drags from line drawing to render, their five work stages and quote requests by form or WhatsApp.',
+        image: '/projects/adynco.jpg',
+        alt: 'ADYNCO homepage with a construction site behind the headline',
+        tall: false,
+        link: 'https://adynco-web.vercel.app/',
+        linkLabel: 'Visit Site',
+      },
+      {
+        id: 19,
+        categoryId: 'corporate-sites' as CategoryId,
+        title: 'Grafi Artes Print Shop',
+        category: 'Corporate Sites',
+        description:
+          'Website for a print shop founded in 2004. It tells their story as a collage of torn paper and tape, shows work from business cards to lit 3D signs, and writes the quote request so the customer only has to send it on WhatsApp.',
+        image: '/projects/grafi-artes.jpg',
+        alt: 'Grafi Artes homepage with photos taped over red paper',
+        tall: false,
+        link: 'https://grafiartes-sitio.vercel.app/',
+        linkLabel: 'Visit Site',
+      },
+      {
         id: 14,
         categoryId: 'corporate-sites' as CategoryId,
         title: 'Plomeros Rapi2',
@@ -409,7 +489,7 @@ export const portfolioContent = {
         title: 'Enterprise CRM Platform',
         category: 'Web Applications',
         description:
-          'Full-stack custom CRM with Kanban pipeline, directory of 98+ corporate accounts, agent assignment analytics, and automated templated email dispatch. Built with Next.js, TypeScript & Supabase.',
+          'Full-stack custom CRM with Kanban pipeline, directory of 98+ corporate accounts, agent assignment analytics, and automated templated email dispatch. Built with Next.js and TypeScript.',
         image: '/projects/crm.jpg',
         alt: 'Enterprise CRM Kanban board with client deal cards',
         tall: false,
@@ -511,6 +591,9 @@ const INK_FACTS: Record<number, { es: string; en: string }> = {
   15: { es: 'la cita se pide por WhatsApp', en: 'booking happens on WhatsApp' },
   5: { es: 'precios y citas a la vista', en: 'prices and booking up front' },
   6: { es: 'pedidos directo a WhatsApp', en: 'orders go to WhatsApp' },
+  17: { es: 'se camina antes de construirla', en: 'walk it before it is built' },
+  18: { es: 'del trazo al render, arrastrando', en: 'drag from drawing to render' },
+  19: { es: 'en papel, como su oficio', en: 'made of paper, like their trade' },
   16: { es: 'desayunos, globos y flores', en: 'breakfasts, balloons, flowers' },
 };
 

@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Domus del Pacífico: casa de playa en 3D | Sagepoint</title>
+<meta name="description" content="Anteproyecto de una casa inspirada en la domus romana para la costa sur de Guatemala. Se arma en 3D al bajar y se puede caminar por dentro.">
+<link rel="canonical" href="https://www.sagepoint-analytics.com/projects/domus-del-pacifico/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Domus del Pacífico: una casa que se arma en 3D">
+<meta property="og:description" content="Recorra una casa de playa antes de construirla: modelo 3D a escala, renders y videos.">
+<meta property="og:url" content="https://www.sagepoint-analytics.com/projects/domus-del-pacifico/">
+<meta property="og:image" content="https://www.sagepoint-analytics.com/projects/domus-del-pacifico/renders/vestibulo-dia.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+/* Layout: una columna de lectura; los dibujos rompen a ancho completo y son la pieza central */
+:root{
+  --bg:#f3f5f2; --surface:#ffffff; --fg:#1d2624; --muted:#5b6865; --line:#cfd7d3;
+  --accent:#8f2a23; --accent-soft:#f1e0dd;
+  --wall:#2a3331; --floor:#fbfaf6; --portico:#e9e2d2; --deck:#d9cdb6;
+  --water:#3fa9b5; --water-deep:#2b8794; --grass:#b9d3a4; --grass-dark:#6f9a5b;
+  --roof:#b5533c; --roof-a:#93402d; --roof-b:#a44a35;
+  --shade:#2a3331; --plaster:#f4efe4; --plaster-a:#d6cfbf; --plaster-b:#e5dfd1; --soil:#c9b99a; --wood:#8a6a48;
+  --display:"Cinzel","Trajan Pro",Georgia,serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141a19; --surface:#1c2423; --fg:#e7ecea; --muted:#9aa8a4; --line:#34403d;
+  --accent:#e08a7c; --accent-soft:#3a2522;
+  --wall:#dfe6e3; --floor:#27302e; --portico:#3a3a32; --deck:#4a4336;
+  --water:#3fa9b5; --water-deep:#2b8794; --grass:#35502f; --grass-dark:#5f8a50;
+  --roof:#b5533c; --roof-a:#7d3626; --roof-b:#98442f;
+  --plaster:#d9d3c6; --plaster-a:#a39d90; --plaster-b:#bfb9ab; --soil:#4b4233; --wood:#a98560;
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#141a19; --surface:#1c2423; --fg:#e7ecea; --muted:#9aa8a4; --line:#34403d;
+  --accent:#e08a7c; --accent-soft:#3a2522;
+  --wall:#dfe6e3; --floor:#27302e; --portico:#3a3a32; --deck:#4a4336;
+  --water:#3fa9b5; --water-deep:#2b8794; --grass:#35502f; --grass-dark:#5f8a50;
+  --roof:#b5533c; --roof-a:#7d3626; --roof-b:#98442f;
+  --plaster:#d9d3c6; --plaster-a:#a39d90; --plaster-b:#bfb9ab; --soil:#4b4233; --wood:#a98560;
+  color-scheme:dark }
+
+/* Layout: portada a sangre, luego un recorrido con minimapa fijo que avanza de la calle al huerto; los planos técnicos van al final */
+:root{ --on-img:#ffffff; --on-img-muted:rgba(255,255,255,.8); --on-img-line:rgba(255,255,255,.3); --ink:#0b100f; --maxw:1240px; --dado:#8f2a23; --dado-2:#7a221c; --cal:#fbf8f1 }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:.04em}
+h1{font-size:clamp(34px,7.4vw,78px);line-height:1.04}
+h2{font-size:clamp(25px,4.2vw,40px);line-height:1.15;color:var(--accent)}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+figcaption,.cap{font-size:14px;color:var(--muted)}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.read{max-width:66ch}
+.lede{font-size:clamp(18px,2.2vw,21px)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* barra de avance */
+.bar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:20}
+
+/* portada */
+.hero{position:relative;min-height:min(88vh,840px);display:flex;align-items:flex-end;overflow:hidden;background:var(--ink);color:var(--on-img)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,16,15,.92) 0%,rgba(11,16,15,.55) 38%,rgba(11,16,15,.05) 72%)}
+.hero-in{position:relative;z-index:2;width:100%;max-width:var(--maxw);margin-inline:auto;padding-block:140px 36px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:14px}
+.hero .eyebrow{color:var(--on-img-muted)}
+.hero .lede{color:var(--on-img-muted);max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-block:1px solid var(--on-img-line);margin-top:8px}
+.facts div{padding:12px 12px 12px 0;display:flex;flex-direction:column;gap:2px;min-width:0}
+.facts b{font-size:21px;font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:var(--on-img-muted)}
+.cue{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-img-muted)}
+
+/* bandas de contenido */
+.band{max-width:1040px;margin-inline:auto;padding-block:clamp(52px,9vw,104px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:24px}
+.band.wide{max-width:var(--maxw)}
+.band.tight{padding-bottom:clamp(20px,3vw,32px)}
+.head{display:flex;flex-direction:column;gap:10px}
+
+/* datos del clima */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));column-gap:32px;border-top:1px solid var(--line)}
+.stat{padding:18px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}
+.stat b{font-family:var(--display);font-size:clamp(24px,3vw,31px);line-height:1.15;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stat p{font-size:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.cols>div{min-width:0;display:flex;flex-direction:column;gap:8px}
+
+/* recorrido */
+.tour{max-width:var(--maxw);margin-inline:auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(16px,5vw,72px)}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 18px);align-self:start;display:flex;flex-direction:column;gap:10px;padding-bottom:18px}
+.rail svg{display:block;height:clamp(250px,74vh,680px);width:auto;aspect-ratio:14.2/37.6;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.rail-now{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;display:flex;flex-direction:column;line-height:1.3}
+.rail-now b{font-family:var(--display);color:var(--accent);font-size:17px;letter-spacing:.06em}
+.mm-dim{fill:var(--bg);opacity:0}
+.mm-out{fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:.3;opacity:0}
+.mm-dim.on{opacity:.62} .mm-out.on{opacity:1}
+.mm-dot{fill:var(--accent);stroke:var(--surface);stroke-width:.16}
+.mm-cone{fill:var(--accent);opacity:.38}
+.steps{min-width:0;display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(290px,31vw,410px));gap:clamp(20px,3.4vw,48px);align-items:center;
+  padding-block:clamp(44px,10vh,110px);border-top:1px solid var(--line)}
+.step:first-child{border-top:0;padding-top:8px}
+.step-txt{min-width:0;display:flex;flex-direction:column;gap:12px}
+.step-n{font-family:var(--display);font-size:14px;letter-spacing:.16em;color:var(--accent);font-variant-numeric:tabular-nums}
+.step h3{font-family:var(--display);font-size:clamp(22px,3vw,31px);line-height:1.15;letter-spacing:.03em}
+.lat{font-style:italic;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;flex-direction:row}
+.chips li{font-size:14px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;font-variant-numeric:tabular-nums;background:var(--surface)}
+.media{min-width:0}
+.media img,.media video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:var(--ink)}
+.js .step{opacity:.42}
+.js .step.on{opacity:1}
+
+/* del día a la noche */
+.dusk{position:relative}
+.js .dusk{height:250vh}
+.dusk-stage{position:sticky;top:0;height:100vh;max-width:var(--maxw);margin-inline:auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.dusk-media{position:relative;height:min(84vh,820px);aspect-ratio:1116/2000;max-width:100%;justify-self:end;border-radius:8px;overflow:hidden;background:var(--ink)}
+.dusk-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dusk-media .night{opacity:0}
+.dusk-copy{min-width:0;display:flex;flex-direction:column;gap:14px}
+.clock{font-family:var(--display);font-size:clamp(34px,6vw,64px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+
+/* tiras e imágenes */
+.shot img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:var(--surface)}
+.nightband{position:relative;min-height:min(72vh,640px);display:flex;align-items:flex-end;overflow:hidden;background:var(--ink);color:var(--on-img)}
+.nightband>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.nightband::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,16,15,.9) 0%,rgba(11,16,15,.5) 40%,rgba(11,16,15,0) 75%)}
+.nightband-in{position:relative;z-index:1;width:100%;max-width:var(--maxw);margin-inline:auto;padding-block:120px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:10px}
+.nightband h2,.nightband .eyebrow{color:var(--on-img)}
+.nightband .lede{color:var(--on-img-muted);max-width:52ch}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,330px));gap:clamp(14px,3vw,28px);justify-content:center}
+.pair .media{max-width:none}
+.pair.uno{grid-template-columns:minmax(0,420px)}
+.hint{display:none}
+
+/* dibujos y tablas */
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:820px;height:auto}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start}
+.duo .fig svg{min-width:0}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}
+th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.note{background:var(--accent-soft);border-radius:6px;padding:16px 18px}
+.src{font-size:14px;color:var(--muted)}
+
+@media (max-width:900px){
+  .hint{display:inline}
+  .step{grid-template-columns:minmax(0,1fr)}
+  .step .media{max-width:420px}
+}
+@media (max-width:760px){
+  .rail svg{height:214px}
+  .rail-now span{font-size:13px}
+  .dusk-stage{display:block;padding:0;max-width:none}
+  .dusk-media{position:absolute;inset:0;width:100%;height:auto;max-width:none;aspect-ratio:auto;justify-self:auto;border-radius:0}
+  .hero::after{background:linear-gradient(to top,rgba(11,16,15,.95) 0%,rgba(11,16,15,.82) 52%,rgba(11,16,15,.4) 82%,rgba(11,16,15,.12) 100%)}
+  .dusk-copy{position:absolute;left:0;right:0;bottom:0;color:var(--on-img);
+    padding:90px max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+    background:linear-gradient(to top,rgba(11,16,15,.9) 0%,rgba(11,16,15,.6) 55%,rgba(11,16,15,0) 100%)}
+  .dusk-copy h2,.dusk-copy .eyebrow{color:var(--on-img)}
+}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .js .rv.in{opacity:1;transform:none}
+  .js .step{transition:opacity .45s ease}
+  .mm-dim,.mm-out{transition:opacity .5s ease}
+  .mm-cam{transition:transform .8s cubic-bezier(.4,0,.2,1)}
+  .breeze{stroke-dasharray:.045 .02;animation:flow 1.5s linear infinite}
+}
+@keyframes flow{to{stroke-dashoffset:-.065}}
+
+
+.volver{position:absolute;z-index:3;left:max(16px,env(safe-area-inset-left,0px));top:16px;min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:22px;background:rgba(11,16,15,.62);color:#fff;font-weight:600;font-size:16px;text-decoration:none}
+.volver:hover{background:rgba(11,16,15,.86)}
+.autor{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;border-top:1px solid var(--line);padding-top:28px}
+.autor p{max-width:56ch}
+.autor .btn{text-decoration:none}
+
+/* zócalo pompeyano: franja blanca, línea roja y base roja, como los muros de la casa */
+.zocalo{background:var(--dado);color:#fff;border-top:7px solid var(--cal);box-shadow:inset 0 0 0 0 #000;position:relative}
+.zocalo::before{content:"";position:absolute;left:0;right:0;top:-4px;height:1.5px;background:var(--dado)}
+.indice{max-width:var(--maxw);margin-inline:auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  padding-block:8px;padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+.indice a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:10px 12px;border-radius:4px;min-height:44px;display:flex;align-items:center}
+.indice a:hover{background:rgba(255,255,255,.16)}
+.zocalo :focus-visible{outline-color:#fff}
+
+/* armado: el modelo queda fijo y los textos pasan encima */
+.arma{position:relative;background:#cfd9d4}
+.arma-fondo{position:sticky;top:0;height:100vh;overflow:hidden}
+.arma-fondo img,.lienzo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.anfitrion{position:absolute;inset:0}
+.anfitrion canvas{display:block;width:100%;height:100%;touch-action:pan-y;outline-offset:-4px;cursor:grab}
+.anfitrion canvas:active{cursor:grabbing}
+.con3d .arma-fondo>img,.con3d .lienzo>img{visibility:hidden}
+.arma-pasos{position:relative;margin-top:-100vh;pointer-events:none;max-width:var(--maxw);margin-inline:auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.paso{min-height:112vh;display:flex;align-items:center}
+.paso:last-child{min-height:124vh}
+.tarj{pointer-events:auto;width:min(100%,372px);border-radius:6px;overflow:hidden;background:var(--surface);color:var(--fg);box-shadow:0 14px 40px rgba(20,16,10,.28)}
+.tarj-t{padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px}
+.tarj h2{font-size:clamp(23px,2.5vw,29px)}
+.tarj .zocalo{padding:12px 22px 14px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px}
+.tarj .zocalo b{font-family:var(--display);font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
+.tarj .zocalo span{font-size:16px}
+
+/* botones */
+.btn{font:600 16px/1.2 var(--body);min-height:44px;padding:10px 16px;border-radius:5px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;text-align:center}
+.btn:hover{background:var(--accent-soft)}
+.solo3d{display:none!important}
+.con3d .solo3d{display:inline-flex!important;align-items:center;justify-content:center;align-self:flex-start}
+
+/* pompeya y esta casa */
+.roma{display:flex;flex-direction:column;border-top:1px solid var(--line);max-width:820px}
+.roma>div{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:4px 20px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.roma dt{font-style:italic;color:var(--accent);font-size:18px}
+.roma dd{margin:0;display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+.roma i{flex:none;height:20px;border-radius:2px;width:calc(var(--m)*3.6%)}
+.roma{margin:0}
+
+/* explorador 3D */
+.expl{background:var(--bg)}
+.expl-caja{height:100vh;min-height:600px;display:flex;flex-direction:column}
+.lienzo{position:relative;flex:1;min-height:0;overflow:hidden;background:#cfd9d4}
+.rot{position:absolute;left:0;top:0;transform:translate(-50%,-50%);background:var(--surface);color:var(--fg);font:600 14px/1.2 var(--body);padding:5px 9px;border-radius:4px;border:0;pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.rot small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.miniB{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:14px;width:clamp(210px,27vw,350px);background:var(--surface);color:var(--fg);border-radius:6px;padding:8px 8px 6px;box-shadow:0 6px 22px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:5px}
+.miniB svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.miniB p{font-size:14px;line-height:1.25;color:var(--muted)}
+.miniB b{color:var(--fg)}
+button.rot{cursor:pointer;pointer-events:auto;min-height:44px;text-align:center}
+button.rot:hover{background:var(--accent);color:var(--surface)}button.rot:hover small{color:inherit}
+.rot.ir{font-size:15px;padding:0 13px;display:flex;align-items:center;gap:7px;border-radius:22px;background:rgba(18,14,10,.74);color:#fff;transition:background .15s}
+.rot.ir:hover{background:#8f2a23;color:#fff}
+.rot.ir svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* nombre del cuarto al entrar */
+.cuarto{position:absolute;left:max(18px,env(safe-area-inset-left,0px));top:16px;max-width:calc(100% - clamp(210px,27vw,350px) - 50px);color:#fff;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 26px rgba(0,0,0,.6)}
+.cuarto.va{opacity:1;transform:none}
+.cuarto b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(24px,3.1vw,42px);line-height:1.1;text-wrap:balance}
+.cuarto span{display:block;font-size:17px;margin-top:5px;font-variant-numeric:tabular-nums}
+.pista{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(18,14,10,.78);color:#fff;font-size:16px;line-height:1.35;padding:10px 16px;border-radius:22px;pointer-events:none;width:max-content;max-width:min(430px,calc(100% - 340px));text-align:center}
+.paseo{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:16px;width:min(410px,calc(100% - 32px));background:var(--surface);color:var(--fg);border-radius:6px;overflow:hidden;box-shadow:0 10px 34px rgba(0,0,0,.34)}
+.paseo-t{padding:14px 18px 12px;display:flex;flex-direction:column;gap:4px}
+.paseo h3{font-size:21px;line-height:1.2}
+.paseo p{font-size:16.5px;line-height:1.42}
+.paseo .zocalo{padding:9px 12px 10px;display:flex;gap:8px;align-items:center}
+.paseo .btn{border-color:rgba(255,255,255,.75);color:#fff;padding:8px 14px}
+.paseo .btn:hover{background:rgba(255,255,255,.16)}
+.paseo .btn.pri{background:#fff;color:#7a221c;border-color:#fff}
+.paseo small{margin-left:auto;font-size:15px;font-variant-numeric:tabular-nums}
+.paseo i{position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent);transform-origin:0 0;transform:scaleX(0)}
+.anfitrion canvas.irse{cursor:pointer}
+.mandos{position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:16px;display:grid;grid-template-columns:repeat(3,48px);gap:6px}
+.mandos[hidden]{display:none}
+.mandos button{width:48px;height:48px;border:0;border-radius:6px;background:var(--surface);color:var(--fg);font:600 22px/1 var(--body);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.28);touch-action:none;user-select:none;-webkit-user-select:none}
+.mandos svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.panel{flex:none;padding-bottom:env(safe-area-inset-bottom,0px)}
+.panel-in{max-width:var(--maxw);margin-inline:auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px}
+.fichas{display:flex;gap:4px;border-bottom:1px solid rgba(255,255,255,.35)}
+.fichas button{font:600 17px/1.2 var(--body);color:#fff;background:transparent;border:0;border-bottom:4px solid transparent;padding:10px 14px;min-height:46px;cursor:pointer}
+.fichas button[aria-selected=true]{border-bottom-color:#fff}
+.grupo{min-height:150px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px 36px;align-items:start}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fila>span{font-size:15px;margin-right:2px}
+.panel .btn{border-color:rgba(255,255,255,.75);color:#fff}
+.panel .btn:hover{background:rgba(255,255,255,.16)}
+.panel .btn[aria-pressed=true],.panel .btn.pri{background:#fff;color:#7a221c;border-color:#fff}
+.lee{font-size:17px;line-height:1.45;max-width:52ch}
+.lee b{font-variant-numeric:tabular-nums}
+.desl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.desl label{font-size:15px}
+.barras{display:flex;align-items:flex-end;gap:2px;height:38px;padding-inline:11px}
+.barras i{flex:1;background:#ffd27a;min-height:1px;border-radius:1px 1px 0 0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:rgba(255,255,255,.55)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:rgba(255,255,255,.55)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10.5px;border-radius:50%;background:#fff;border:5px solid var(--dado-2);box-shadow:0 0 0 2px #fff}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--dado-2);box-shadow:0 0 0 2px #fff}
+.sin3d .panel,.sin3d .miniB,.sin3d .mandos,html:not(.con3d) .miniB,html:not(.con3d) .mandos,html:not(.con3d) .panel{display:none}
+.aviso{position:absolute;left:16px;bottom:16px;background:var(--surface);color:var(--fg);padding:8px 12px;border-radius:4px;font-size:15px;max-width:min(420px,calc(100% - 32px))}
+.con3d .aviso{display:none}
+.con3d #plan{cursor:crosshair}
+.mm-ir{fill:transparent;cursor:pointer}
+a:focus-visible .mm-ir{stroke:var(--accent);stroke-width:.35}
+.decide{list-style:none;padding:0;gap:0;max-width:820px}
+.decide li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center}
+.decide p{max-width:62ch}
+.decide .btn{align-self:center!important}
+
+@media (max-width:760px){
+  .paso{align-items:flex-end;padding-bottom:5vh;min-height:118vh}
+  .tarj-t{padding:16px 18px 13px;gap:7px}.tarj .zocalo{padding:9px 18px 11px}.tarj .zocalo b{font-size:25px}
+  .roma>div{grid-template-columns:minmax(0,1fr)}
+  .roma i{width:calc(var(--m)*3%)}
+  .fichas button{flex:1;padding:10px 2px;font-size:16px}
+  .grupo{grid-template-columns:minmax(0,1fr);gap:10px;min-height:196px;align-content:start}
+  .panel-in{padding-top:6px;gap:10px;padding-bottom:12px}
+  .panel .btn{padding:9px 12px}
+  .lee{font-size:16px;line-height:1.38}
+  .miniB{width:188px;padding:6px 6px 5px;top:10px;right:10px}
+  .mandos{right:10px;bottom:10px}
+  .cuarto{top:12px;left:12px;max-width:calc(100% - 214px)}.cuarto b{font-size:21px}.cuarto span{font-size:15px}
+  .pista{left:12px;bottom:14px;transform:none;max-width:calc(100% - 192px);border-radius:8px;font-size:15px;text-align:left;padding:9px 12px}
+  .paseo{left:10px;bottom:10px;width:calc(100% - 20px)}.paseo-t{padding:11px 14px 9px}.paseo h3{font-size:19px}.paseo p{font-size:16px}
+  .rot.ir{font-size:14px;padding:0 11px}
+  .barras{height:26px}
+  .decide li{grid-template-columns:minmax(0,1fr)}
+}
+
+/* dibujo */
+svg text{font-family:var(--body);fill:var(--fg)}
+.t-m{fill:var(--muted)} .t-a{fill:var(--accent)} .t-w{fill:#fff}
+.s-wall{fill:var(--wall)} .s-floor{fill:var(--floor)} .s-port{fill:var(--portico)} .s-deck{fill:var(--deck)}
+.s-water{fill:var(--water)} .s-deep{fill:var(--water-deep)} .s-grass{fill:var(--grass)} .s-tree{fill:var(--grass-dark)}
+.s-soil{fill:var(--soil)} .s-roof{fill:var(--roof)} .s-roof-a{fill:var(--roof-a)} .s-roof-b{fill:var(--roof-b)}
+.s-pl{fill:var(--plaster)} .s-pl-a{fill:var(--plaster-a)} .s-pl-b{fill:var(--plaster-b)}
+.s-wood{fill:var(--wood)} .s-surf{fill:var(--surface)} .s-acc{fill:var(--accent)}
+.l-dim{stroke:var(--muted);fill:none} .l-acc{stroke:var(--accent);fill:none} .l-wall{stroke:var(--wall);fill:none} .l-wood{stroke:var(--wood);fill:none}
+.l-water{stroke:var(--water-deep);fill:none} .l-tile{stroke:var(--roof-a);opacity:.55}
+.s-shade{fill:var(--shade)} .s-sky{fill:var(--water);opacity:.22} .s-wood-a{fill:var(--wood);filter:brightness(.78)} .s-wood-b{fill:var(--wood);filter:brightness(.9)}
+</style></head><body>
+
+<div class="bar" id="bar" aria-hidden="true"></div>
+
+<header class="hero">
+  <img src="renders/vestibulo-dia.jpg" width="2000" height="1116" alt="Vista desde el vestíbulo: piscina larga en el eje, pérgola con buganvilia a la izquierda, corredor de columnas a la derecha y la sala abierta al fondo.">
+  <a class="volver" href="/es/portfolio/">← Portafolio de Sagepoint</a>
+  <div class="hero-in">
+    <span class="eyebrow">Anteproyecto conceptual · Lote 13 × 35 m · Costa sur de Guatemala</span>
+    <h1>Domus del Pacífico</h1>
+    <p class="lede">Una casa de un nivel organizada como una domus romana: muros cerrados hacia afuera, y adentro un peristilo con columnas que rodea la piscina.</p>
+    <div class="facts">
+      <div><b>455 m²</b><span>lote (13 × 35 m)</span></div>
+      <div><b>≈ 215 m²</b><span>construcción cerrada</span></div>
+      <div><b>≈ 49 m²</b><span>corredores techados</span></div>
+      <div><b>3 × 10 m</b><span>piscina central</span></div>
+      <div><b>3 dormitorios</b><span>3 baños + visitas</span></div>
+    </div>
+    <p class="cue">Baje para recorrerla, de la calle al huerto&nbsp;<span aria-hidden="true">↓</span></p>
+  </div>
+</header>
+
+<div class="zocalo"><nav class="indice" aria-label="Secciones">
+  <a href="#armado">Verla armarse</a><a href="#recorrido">Recorrerla</a><a href="#explorar">Explorarla en 3D</a><a href="#clima">El clima</a><a href="#planos">Planos y medidas</a>
+</nav></div>
+
+<main>
+<section class="arma" id="armado" aria-label="La casa se arma pieza por pieza">
+  <div class="arma-fondo"><img src="renders/maqueta.jpg" width="2000" height="1116" alt="Maqueta de la casa vista desde arriba."><div class="anfitrion" id="host-a"></div></div>
+  <div class="arma-pasos">
+    <div class="paso"><div class="tarj"><div class="tarj-t"><h2>Un lote largo y angosto</h2><p>Trece metros de frente por treinta y cinco de fondo. A lo largo caben tres camionetas en fila, y en total es un poco más que una cancha de básquetbol.</p></div><div class="zocalo"><b>455 m²</b><span>de lote</span></div></div></div>
+    <div class="paso"><div class="tarj"><div class="tarj-t"><h2>Primero, la casa sube</h2><p>Todo se apoya en un podio un poco más alto que su rodilla. Si la calle se inunda, el agua se queda abajo.</p></div><div class="zocalo"><b>60 cm</b><span>sobre la calle</span></div></div></div>
+    <div class="paso"><div class="tarj"><div class="tarj-t"><h2>Muros cerrados hacia afuera</h2><p>Hacia los vecinos no hay ventanas, como en la domus original. Adentro quedan tres bloques: el frente, los dormitorios y la sala al fondo.</p></div><div class="zocalo"><b>≈ 215 m²</b><span>de construcción cerrada</span></div></div></div>
+    <div class="paso"><div class="tarj"><div class="tarj-t"><h2>Seis columnas y una pérgola</h2><p>Las columnas sostienen el corredor techado que une los cuartos con la sala. Del otro lado del patio, una pérgola espera la buganvilia.</p></div><div class="zocalo"><b>13.5 m</b><span>de corredor</span></div></div></div>
+    <div class="paso"><div class="tarj"><div class="tarj-t"><h2>Se llena la piscina</h2><p>Queda sobre el eje de la casa: se ve desde la puerta. En un extremo tiene un asoleadero de 30 cm para acostarse en el agua.</p></div><div class="zocalo"><b>≈ 33,600 L</b><span>en 3 × 10 m</span></div></div></div>
+    <div class="paso"><div class="tarj"><div class="tarj-t"><h2>Los techos bajan hacia el patio</h2><p>La lluvia cae hacia adentro, como en el <span class="lat">compluvium</span> romano, y termina en la cisterna.</p></div><div class="zocalo"><b>≈ 260 m²</b><span>de teja que recoge lluvia</span></div></div></div>
+    <div class="paso"><div class="tarj"><div class="tarj-t"><h2>Y la casa queda viva</h2><p>Árboles, sombra y una mesa para seis. Ahora entre a recorrerla.</p></div><div class="zocalo"><b>≈ 49 m²</b><span>de corredores techados</span></div></div></div>
+  </div>
+</section>
+
+<section class="band wide tight" id="recorrido">
+  <div class="head rv">
+    <span class="eyebrow">El recorrido · 35 metros en línea recta</span>
+    <h2>Una domus se recorre de la puerta al huerto</h2>
+    <p class="read lede">La casa romana se recorre en un eje: se entra por un pasillo estrecho, se llega a un patio con agua y al fondo está la sala principal. Aquí ese eje se ve completo desde la puerta, y la forma calza bien con un lote angosto y con el calor de la costa. El plano de la izquierda marca dónde va usted y, con un cono, hacia dónde mira cada imagen. Toque una zona para saltar a ella.</p>
+    <p class="read cap">Las imágenes y los videos son ilustrativos, generados con IA (Google Flow y Gemini) a partir del plano. Para medidas y distribución manda el plano.</p>
+  </div>
+  <dl class="roma rv">
+    <div><dt>Fauces</dt><dd><i style="--m:5;background:var(--roof)"></i>Vestíbulo · 5.0&nbsp;m</dd></div>
+    <div><dt>Atrium y peristylium</dt><dd><i style="--m:13.5;background:var(--water)"></i>Patio con piscina · 13.5&nbsp;m</dd></div>
+    <div><dt>Tablinum</dt><dd><i style="--m:7;background:var(--wood)"></i>Sala-comedor · 7.0&nbsp;m</dd></div>
+    <div><dt>Hortus</dt><dd><i style="--m:3.5;background:var(--grass-dark)"></i>Huerto · 3.5&nbsp;m</dd></div>
+  </dl>
+  <p class="read cap rv">En cursiva, las partes de una casa típica de Pompeya; junto a cada barra, las de esta, con su largo sobre el eje. En Pompeya el atrio y el peristilo solían ser dos patios. Aquí se juntan en uno, con la piscina en el lugar del estanque.</p>
+</section>
+
+<section class="tour" aria-label="Recorrido por la casa">
+  <div class="rail">
+    <p class="rail-now"><b><span id="now-n">1</span> / 7</b><span id="now-t">La calle</span></p>
+    <svg id="mini" viewBox="-0.6 -0.6 14.2 37.6" role="group" aria-label="Plano del lote con la calle abajo y el huerto arriba; resalta la parte de la casa que se describe y permite saltar a otra"></svg>
+  </div>
+  <div class="steps">
+    <article class="step on" data-i="0" id="parada-1">
+      <div class="step-txt">
+        <span class="step-n">1 / 7 · ACCESO</span>
+        <h3>Un muro blanco con dos portones</h3>
+        <p>Hacia la calle la casa es un muro cerrado, con zócalo rojo pompeyano, como en la domus original. Un portón peatonal queda justo sobre el eje; el otro abre a la cochera para dos vehículos. El jardín de acceso separa la casa de la calle y esconde el biodigestor.</p>
+        <ul class="chips"><li>6.00 m de fondo</li><li>Cochera 5.5 × 5.6 m</li><li>Podio a +0.60 m</li></ul>
+        <button class="btn solo3d" type="button" data-paso="-4.2,3.4,8">Pararme aquí en 3D</button>
+      </div>
+      <figure class="media"><img src="renders/fachada.jpg" width="768" height="1376" loading="lazy" alt="Fachada desde la calle: muro blanco con zócalo rojo, puerta peatonal de madera con alero de teja a la izquierda y portón de vehículos a la derecha; atrás asoma el techo de teja."><figcaption>Desde la calle, mirando hacia la casa.</figcaption></figure>
+    </article>
+    <article class="step" data-i="1" id="parada-2">
+      <div class="step-txt">
+        <span class="step-n">2 / 7 · <span class="lat">FAUCES</span></span>
+        <h3>El vestíbulo enmarca la piscina</h3>
+        <p>Un paso sombreado y estrecho que funciona como túnel de viento. Al cruzarlo se ve todo el eje: piscina, sala y huerto. A un lado quedan el baño de visitas y la bodega de piscina; al otro, la suite de huéspedes o estudio, con baño propio.</p>
+        <ul class="chips"><li>Vestíbulo 2.4 × 4.6 m</li><li>Suite 33.6 m²</li><li>Baño de visitas y bodega 11.5 m²</li></ul>
+        <button class="btn solo3d" type="button" data-paso="8.2,4.1,0">Pararme aquí en 3D</button>
+      </div>
+      <figure class="media"><video muted loop playsinline controls preload="none" data-auto poster="videos/entrada.jpg" src="videos/entrada.mp4" aria-label="Video: en la penumbra del vestíbulo se abren dos puertas de madera y la cámara avanza hasta la cabecera de la piscina, con la sala de columnas al fondo"></video><figcaption>Desde el vestíbulo: se abren las puertas y la cámara entra hasta la piscina.</figcaption></figure>
+    </article>
+    <article class="step" data-i="2" id="parada-3">
+      <div class="step-txt">
+        <span class="step-n">3 / 7 · <span class="lat">PERISTYLIUM · IMPLUVIUM</span></span>
+        <h3>El patio y la piscina, centro de la casa</h3>
+        <p>Trece metros y medio de patio con la piscina en medio, el <span class="lat">impluvium</span> de esta casa, que refresca el aire por evaporación. Al oriente, una pérgola con enredadera; al poniente, el corredor de columnas. Los techos bajan hacia el patio, como el <span class="lat">compluvium</span> romano, y llevan la lluvia a la cisterna.</p>
+        <ul class="chips"><li>Piscina 3 × 10 m</li><li>1.30 m de fondo</li><li>Asoleadero de 30 cm</li><li>Patio 13.5 × 4.6 m</li></ul>
+        <button class="btn solo3d" type="button" data-paso="11.8,4.1,0">Pararme aquí en 3D</button>
+      </div>
+      <figure class="media"><video muted loop playsinline controls preload="none" data-auto poster="videos/patio.jpg" src="videos/patio.mp4" aria-label="Video: cámara fija al ras del agua; cae una flor de buganvilia sobre la piscina y abre ondas"></video><figcaption>A ras del agua, desde la cabecera de la piscina hacia la sala.</figcaption></figure>
+    </article>
+    <article class="step" data-i="3" id="parada-4">
+      <div class="step-txt">
+        <span class="step-n">4 / 7 · <span class="lat">PORTICUS</span></span>
+        <h3>El corredor, la calle interior</h3>
+        <p>Seis columnas toscanas de concreto armado sostienen un techo de teja a todo lo largo del patio. Es la circulación de la casa: se camina bajo techo, a cubierto de la lluvia y del sol alto, con la piscina a un lado y las puertas de los dormitorios al otro.</p>
+        <ul class="chips"><li>13.5 × 2.0 m</li><li>6 columnas</li><li>27 m² techados</li></ul>
+        <button class="btn solo3d" type="button" data-paso="12.6,7.4,3">Pararme aquí en 3D</button>
+      </div>
+      <figure class="media"><video muted loop playsinline controls preload="none" data-auto poster="videos/corredor.jpg" src="videos/corredor.mp4" aria-label="Video: la cámara se desliza de lado por el corredor; las columnas pasan en primer plano y, al otro lado de la piscina, la pérgola con buganvilia frente al muro blanco"></video><figcaption>De lado por el corredor, mirando la piscina.</figcaption></figure>
+    </article>
+    <article class="step" data-i="4" id="parada-5">
+      <div class="step-txt">
+        <span class="step-n">5 / 7 · <span class="lat">CUBICULA</span></span>
+        <h3>Dormitorios en fila, a la sombra</h3>
+        <p>El ala de dormitorios ocupa el lado poniente y le da sombra a la piscina por la tarde. Cada cuarto abre al corredor con puerta de celosía y montante, por donde entra el aire; no hay ventanas hacia el vecino. Baños y closets van contra ese muro y sirven de colchón térmico.</p>
+        <ul class="chips"><li>Dormitorio principal 18.5 m²</li><li>Baño y vestidor 10.5 m²</li><li>Dormitorio 2 · 16.8 m²</li><li>Cielos de 3.20 m</li></ul>
+        <button class="btn solo3d" type="button" data-paso="21.15,10.9,-125">Pararme aquí en 3D</button>
+      </div>
+      <figure class="media"><img src="renders/dormitorio.jpg" width="768" height="1376" loading="lazy" alt="Dormitorio principal: cama con ropa de lino, vigas de madera y ventilador; la puerta de celosía abierta deja ver una columna del corredor, la piscina y la pérgola."><figcaption>Desde el dormitorio principal, mirando hacia el patio.</figcaption></figure>
+    </article>
+    <article class="step" data-i="5" id="parada-6">
+      <div class="step-txt">
+        <span class="step-n">6 / 7 · <span class="lat">TRICLINIUM · CULINA</span></span>
+        <h3>La sala, abierta por los dos lados</h3>
+        <p>Hace de <span class="lat">triclinium</span> y de <span class="lat">tablinum</span> a la vez: comedor y sala principal en el espacio más alto de la casa. Las puertas plegables de piso a techo la abren hacia la piscina por un lado y hacia el huerto por el otro, de modo que la brisa la atraviesa. La cocina, la <span class="lat">culina</span>, queda al lado, con una barra de 3 m hacia la sala y un paso de 1 m a un costado, además de despensa, lavandería y salida propia al huerto.</p>
+        <ul class="chips"><li>Sala-comedor 55.8 m²</li><li>Cielo de 4.20 m</li><li>Cocina y servicio 28.6 m²</li></ul>
+        <button class="btn solo3d" type="button" data-paso="30.6,3.7,172">Pararme aquí en 3D</button>
+      </div>
+      <figure class="media"><img src="renders/sala-cocina.jpg" width="768" height="1376" loading="lazy" alt="Sala-comedor hacia la cocina abierta: mesa de madera para seis, barra con bancos, techo alto de vigas; a la izquierda las puertas plegables al huerto y a la derecha las que dan al patio."><figcaption>Desde el costado oriente de la sala, mirando hacia la cocina.</figcaption></figure>
+    </article>
+    <article class="step" data-i="6" id="parada-7">
+      <div class="step-txt">
+        <span class="step-n">7 / 7 · <span class="lat">HORTUS</span></span>
+        <h3>El huerto, por donde entra la brisa</h3>
+        <p>Al fondo del lote quedan los frutales, la ducha exterior, el pozo y la cisterna enterrada que guarda la lluvia de los techos. Si el fondo da al sur, por aquí entra la brisa del mar durante el día y recorre la casa en sentido contrario al suyo.</p>
+        <ul class="chips"><li>Huerto 3.5 × 12.6 m</li><li>≈ 400 m³ de lluvia al año</li></ul>
+        <button class="btn solo3d" type="button" data-paso="32.7,10.7,-90">Pararme aquí en 3D</button>
+      </div>
+      <figure class="media"><img src="renders/huerto.jpg" width="768" height="1376" loading="lazy" alt="Huerto visto a lo largo: a la izquierda la pared trasera de la casa con la puerta de servicio y el vano ancho de la sala con gradas; a la derecha el muro del lote con bananos, frutales y la ducha exterior; en primer plano el pozo con bomba de mano."><figcaption>Desde el extremo poniente del huerto, con la casa a la izquierda.</figcaption></figure>
+    </article>
+  </div>
+</section>
+
+<section class="dusk" id="dusk" aria-label="La misma vista desde la sala, del día a la noche">
+  <div class="dusk-stage">
+    <div class="dusk-media">
+      <img src="renders/sala-dia.jpg" width="1116" height="2000" loading="lazy" alt="Vista desde la sala hacia el patio, de día.">
+      <img class="night" id="night" src="renders/sala-noche.jpg" width="1116" height="2000" loading="lazy" alt="La misma vista al anochecer, con la piscina iluminada y los faroles del corredor encendidos.">
+    </div>
+    <div class="dusk-copy">
+      <span class="eyebrow">La misma vista desde la sala</span>
+      <span class="clock" id="clock">5:20 p. m.</span>
+      <h2>Del día a la noche</h2>
+      <p>Siga bajando. Cae la tarde, se encienden los faroles del corredor y la piscina queda como la lámpara del patio.</p>
+    </div>
+  </div>
+</section>
+
+<section class="nightband" aria-label="El patio de noche">
+  <img src="renders/vestibulo-noche.jpg" width="1116" height="2000" loading="lazy" alt="Vista nocturna desde el vestíbulo: piscina iluminada, corredor de columnas y la sala encendida al fondo.">
+  <div class="nightband-in">
+    <span class="eyebrow">De noche · desde el vestíbulo</span>
+    <h2>El patio encendido</h2>
+    <p class="lede">Con las luces bajo el agua y los faroles del corredor, el eje de la casa se lee igual que de día.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="pair rv">
+    <figure class="media">
+      <video muted loop playsinline controls preload="none" data-auto poster="videos/luces-a.jpg" src="videos/luces-a.mp4" aria-label="Video: cae la tarde y se encienden las luces del patio y de la piscina"></video>
+      <figcaption>Cae la tarde, visto desde la sala.</figcaption>
+    </figure>
+    <figure class="media">
+      <video muted loop playsinline controls preload="none" data-auto poster="videos/luces-b.jpg" src="videos/luces-b.mp4" aria-label="Video: el patio de noche con la piscina iluminada"></video>
+      <figcaption>El agua en movimiento, de noche.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="expl" id="explorar">
+  <div class="band wide tight"><div class="head rv">
+    <h2>Ahora muévala usted</h2>
+    <p class="read lede">Este es un modelo a escala, hecho con las medidas del plano. Arrastre para girarlo. Entre a caminar por los cuartos o deje que el paseo guiado se los muestre. Después pruebe qué pasa con el sol, el agua y el viento.</p>
+  </div></div>
+  <div class="expl-caja">
+    <div class="lienzo" id="lienzo"><img src="renders/aerea.jpg" width="1116" height="2000" loading="lazy" alt="Vista aérea de la casa."><div class="anfitrion" id="host-b"></div><div id="rotulos"></div>
+      <div class="miniB"><svg id="miniB" viewBox="-0.7 -0.5 36.2 14" role="img" aria-label="Plano pequeño: toque un punto para pararse ahí"></svg><p id="donde" aria-live="polite">Toque el plano para pararse ahí.</p></div>
+      <div class="mandos" id="mandos-o"><button type="button" id="mas" aria-label="Acercar">+</button><button type="button" id="menos" aria-label="Alejar">−</button><button type="button" id="gira" aria-label="Girar la casa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.6h4.6"/></svg></button></div>
+      <div class="mandos" id="mandos-p" hidden><button type="button" data-tec="iz" aria-label="Girar a la izquierda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-tec="ad" aria-label="Caminar hacia adelante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg></button><button type="button" data-tec="de" aria-label="Girar a la derecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="salir" aria-label="Salir a la vista desde arriba" style="grid-column:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" data-tec="at" aria-label="Caminar hacia atrás"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5L12 19l6.5-6.5"/></svg></button></div>
+      <div class="cuarto" id="cuarto" aria-hidden="true"><b></b><span></span></div>
+      <p class="pista" id="pista" hidden></p>
+      <div class="paseo" id="paseo" role="region" aria-label="Paseo guiado" hidden><i></i><div class="paseo-t" aria-live="polite"><h3 id="ps-n"></h3><p id="ps-t"></p></div><div class="zocalo"><button class="btn pri" type="button" id="ps-sig">Siguiente</button><button class="btn" type="button" id="ps-fin">Terminar</button><small id="ps-c"></small></div></div>
+      <p class="aviso" id="aviso">Vista aérea de la casa. Para girar el modelo y caminar por dentro hace falta JavaScript.</p>
+    </div>
+    <div class="zocalo panel"><div class="panel-in">
+      <div class="fichas" role="tablist" aria-label="Qué quiere probar"><button type="button" role="tab" id="t-vis" aria-controls="g-vis" aria-selected="true">Vistas</button><button type="button" role="tab" id="t-sol" aria-controls="g-sol" aria-selected="false" tabindex="-1">Sol</button><button type="button" role="tab" id="t-agu" aria-controls="g-agu" aria-selected="false" tabindex="-1">Agua</button><button type="button" role="tab" id="t-air" aria-controls="g-air" aria-selected="false" tabindex="-1">Brisa</button><button type="button" role="tab" id="t-dec" aria-controls="g-dec" aria-selected="false" tabindex="-1">Cambios</button></div>
+      <div class="grupo" id="g-vis" role="tabpanel" aria-labelledby="t-vis">
+        <div class="fila"><button class="btn pri" type="button" id="caminar">Caminar por dentro</button><button class="btn" type="button" id="guiado">Paseo guiado</button><button class="btn" type="button" data-vista="aerea">Desde arriba</button><button class="btn" type="button" data-vista="calle">Desde la calle</button><button class="btn" type="button" data-vista="patio">El patio</button><button class="btn" type="button" data-vista="planta">Como plano</button><button class="btn" type="button" id="techos" aria-pressed="false">Quitar techos</button></div>
+        <p class="lee" id="l-vis" aria-live="polite">Adentro se camina tocando el piso. Las puertas llevan el nombre del cuarto al que dan.</p>
+      </div>
+      <div class="grupo" id="g-sol" role="tabpanel" aria-labelledby="t-sol" hidden>
+        <div><div class="desl"><label for="hora">Hora. Las barras muestran cuánta piscina recibe sol, con la sombra de techos y pérgola.</label><div class="barras" id="barras" aria-hidden="true"></div><input type="range" id="hora" min="5.5" max="20" step="0.25" value="10.5"></div>
+        <div class="fila" id="dias"><button class="btn" type="button" data-dia="355" aria-pressed="true">Diciembre</button><button class="btn" type="button" data-dia="80" aria-pressed="false">Marzo</button><button class="btn" type="button" data-dia="172" aria-pressed="false">Junio</button><button class="btn" type="button" id="corre" aria-pressed="false">Ver pasar el día</button></div></div>
+        <p class="lee" id="l-sol" aria-live="polite"></p>
+      </div>
+      <div class="grupo" id="g-agu" role="tabpanel" aria-labelledby="t-agu" hidden>
+        <div><div class="desl"><label for="nivel">Agua en la calle, de 0 a 100 cm</label><input type="range" id="nivel" min="0" max="100" step="1" value="0"></div>
+        <div class="fila"><button class="btn" type="button" id="lluvia" aria-pressed="false">Que llueva</button></div></div>
+        <p class="lee" id="l-agu" aria-live="polite"></p>
+      </div>
+      <div class="grupo" id="g-air" role="tabpanel" aria-labelledby="t-air" hidden>
+        <div class="fila"><button class="btn" type="button" id="brisa" aria-pressed="false">Mostrar la brisa del mar</button></div>
+        <p class="lee" id="l-air" aria-live="polite"></p>
+      </div>
+      <div class="grupo" id="g-dec" role="tabpanel" aria-labelledby="t-dec" hidden>
+        <div class="fila"><button class="btn" type="button" id="callejon" aria-pressed="false">Separar los cuartos 90 cm</button><button class="btn" type="button" id="terraza" aria-pressed="false">Terraza sobre la cocina</button><span class="fila" id="frentes" role="group" aria-label="Hacia dónde da el frente"><span>Frente al</span><button class="btn" type="button" data-f="0" aria-pressed="true">norte</button><button class="btn" type="button" data-f="90" aria-pressed="false">este</button><button class="btn" type="button" data-f="180" aria-pressed="false">sur</button><button class="btn" type="button" data-f="270" aria-pressed="false">oeste</button></span></div>
+        <p class="lee" id="l-dec" aria-live="polite"></p>
+      </div>
+    </div></div>
+  </div>
+  <div class="band tight"><p class="read cap">El sol se calcula para la costa sur (14° norte). La luz de los cuartos es una aproximación. La vegetación, los muebles, los carros y las casas vecinas son ilustrativos. La brisa muestra el patrón esperado, no es una simulación de viento.</p></div>
+</section>
+
+<section class="band">
+  <div class="head rv">
+    <span class="eyebrow">Desde arriba</span>
+    <h2>Toda la casa de un vistazo</h2>
+  </div>
+  <div class="pair uno rv">
+    <figure class="media">
+      <img src="renders/aerea.jpg" width="1116" height="2000" loading="lazy" alt="Vista aérea del lote: la calle abajo con los dos portones y la cochera, el patio con piscina al centro y el huerto al fondo.">
+      <figcaption>La calle abajo y el huerto al fondo.</figcaption>
+    </figure>
+  </div>
+  <figure class="shot rv">
+    <img src="renders/maqueta.jpg" width="2000" height="1116" loading="lazy" alt="Maqueta sin techos vista desde arriba: cochera, bloque del frente, patio con piscina y corredor, ala de dormitorios, sala-comedor con cocina abierta y huerto.">
+    <figcaption>Maqueta sin techos, con la calle a la izquierda. Se aparta del plano en cuatro puntos: el baño principal se entra desde el dormitorio principal, las columnas van en el borde junto a la piscina, la pérgola corre a todo lo largo del patio y la piscina mide 3 m de ancho.</figcaption>
+  </figure>
+</section>
+
+<section class="band" id="clima">
+  <div class="head rv">
+    <span class="eyebrow">El lugar · entre Tiquisate y Monterrico</span>
+    <h2>Calor todo el año, seis meses de lluvia</h2>
+    <p class="read lede">La franja costera (Sipacate, Puerto San José, Iztapa) tiene clima de sabana tropical: seis meses de lluvia fuerte y seis casi secos. Cada dato empuja una decisión de la casa.</p>
+  </div>
+  <div class="stats rv">
+    <div class="stat"><b>26–28 °C</b><span>Temperatura media · máximas de 32–35 °C</span><p>Sombra profunda, techos altos y ventilación cruzada antes que aire acondicionado.</p></div>
+    <div class="stat"><b>1,600–1,980 mm</b><span>Lluvia anual · Puerto San José a Sipacate</span><p>Techos con buena pendiente, aleros anchos y drenaje del patio bien resuelto.</p></div>
+    <div class="stat"><b>Mayo–octubre</b><span>Época lluviosa · sept. ≈ 325 mm, oct. ≈ 287 mm</span><p>Los corredores techados permiten usar la casa aunque llueva. Se puede cosechar agua.</p></div>
+    <div class="stat"><b>Nov.–abril</b><span>Época seca · enero ≈ 4 mm</span><p>Cisterna y pozo para riego y para reponer la piscina.</p></div>
+    <div class="stat"><b>69–84 %</b><span>Humedad relativa</span><p>Materiales que respiren (repello de cal), nada de madera sin tratar, closets ventilados.</p></div>
+    <div class="stat"><b>Sur–suroeste</b><span>Brisa del mar de día · terral del norte de noche</span><p>Abrir la casa en el eje largo para que la brisa la atraviese. Patrón general de la costa: se confirma en el lote.</p></div>
+  </div>
+  <div class="cols rv">
+    <div><h3>Inundación</h3><p>Es el riesgo principal de la zona. Los ríos Coyolate, Madre Vieja, Acomé y María Linda se desbordan en temporada, y Monterrico e Iztapa han tenido inundaciones y daños por oleaje en 2024 y 2026. Por eso toda la casa va sobre un podio de 60 cm, que además es un rasgo romano.</p></div>
+    <div><h3>Sismo</h3><p>La costa sur está frente a la zona de subducción y es de las de mayor amenaza sísmica del país. Estructura de mampostería reforzada o marcos de concreto, calculada según las normas AGIES NSE por un ingeniero colegiado. Las columnas del peristilo son de concreto armado, no decorativas.</p></div>
+    <div><h3>Suelo, sal y agua</h3><p>Suelo arenoso con nivel freático alto cerca del mar: hace falta estudio de suelos antes de definir cimientos y piscina. El aire salino corroe el acero; usar herrajes galvanizados o inoxidables y buen recubrimiento del refuerzo.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="head rv">
+    <span class="eyebrow">El clima adentro</span>
+    <h2>Cómo se mantiene fresca</h2>
+  </div>
+  <figure class="rv">
+    <div class="fig"><svg id="corte" viewBox="-1.5 -1.2 38.5 12.4" role="img" aria-label="Corte longitudinal por el eje de la piscina"></svg></div>
+    <figcaption>Corte por el eje de la piscina. La brisa del mar entra por el huerto, cruza la sala y barre el patio; el aire caliente sale por arriba. <span class="hint">Deslice el dibujo hacia los lados para verlo completo.</span></figcaption>
+  </figure>
+  <div class="cols rv">
+    <div><h3>Sombra</h3><ul>
+      <li>Corredor de 2 m de fondo: el sol no toca las paredes de los dormitorios.</li>
+      <li>El ala de dormitorios queda al poniente y da sombra a la piscina por la tarde.</li>
+      <li>Muros exteriores sin ventanas hacia los vecinos, como en la domus original.</li>
+    </ul></div>
+    <div><h3>Aire</h3><ul>
+      <li>Sala abierta en dos caras con puertas plegables de piso a techo.</li>
+      <li>Cielos de 3.2 m en dormitorios y 4.2 m en la sala, con ventiladores de techo.</li>
+      <li>Puertas con celosía y montante; salida de aire caliente en la cumbrera de cada dormitorio.</li>
+      <li>Cedazo en todos los vanos: el zancudo es parte del clima.</li>
+    </ul></div>
+    <div><h3>Agua</h3><ul>
+      <li>Unos 260 m² de techo recogen del orden de 400 m³ de lluvia al año.</li>
+      <li>Cisterna enterrada en el huerto para riego, inodoros y reposición de la piscina.</li>
+      <li>Biodigestor al frente, con acceso para limpieza y a más de 15 m del pozo.</li>
+      <li>Piscina de 1.3 m de fondo con asoleadero de 30 cm en un extremo.</li>
+    </ul></div>
+    <div><h3>Materiales</h3><ul>
+      <li>Block reforzado con repello de cal en blanco hueso y zócalo rojo pompeyano.</li>
+      <li>Columnas toscanas de concreto armado, fuste liso.</li>
+      <li>Teja de barro sobre estructura metálica galvanizada.</li>
+      <li>Piso de baldosa de barro o concreto pulido; piedra antideslizante alrededor de la piscina.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="band" id="planos">
+  <div class="head rv">
+    <span class="eyebrow">A escala, en metros</span>
+    <h2>Planos y medidas</h2>
+  </div>
+  <figure class="rv">
+    <div class="fig"><svg id="plan" viewBox="-2.6 -2.4 40.8 18.4" role="img" aria-label="Planta de la casa en el lote de 13 por 35 metros"></svg></div>
+    <figcaption>Planta a escala, medidas en metros. La calle está a la izquierda. Se asume que el frente da al norte y el fondo al sur; si su lote está orientado distinto, el plano se gira o se refleja. <span class="solo3d" style="display:none">Toque cualquier punto para pararse ahí en el modelo 3D.</span> <span class="hint">Deslice el dibujo hacia los lados para verlo completo.</span></figcaption>
+  </figure>
+  <div class="tablewrap rv"><table>
+    <tr><th>Ambiente</th><th class="n">Medidas (m)</th><th class="n">Área (m²)</th></tr>
+    <tr><td>Vestíbulo</td><td class="n">2.4 × 4.6</td><td class="n">11.0</td></tr>
+    <tr><td>Suite de huéspedes o estudio, con baño</td><td class="n">7.3 × 4.6</td><td class="n">33.6</td></tr>
+    <tr><td>Baño de visitas y bodega de piscina</td><td class="n">2.5 × 4.6</td><td class="n">11.5</td></tr>
+    <tr><td>Dormitorio 2</td><td class="n">4.0 × 4.2</td><td class="n">16.8</td></tr>
+    <tr><td>Baño 2</td><td class="n">2.0 × 4.2</td><td class="n">8.4</td></tr>
+    <tr><td>Dormitorio principal</td><td class="n">4.4 × 4.2</td><td class="n">18.5</td></tr>
+    <tr><td>Baño y vestidor principal</td><td class="n">2.5 × 4.2</td><td class="n">10.5</td></tr>
+    <tr><td>Sala-comedor</td><td class="n">6.8 × 8.2</td><td class="n">55.8</td></tr>
+    <tr><td>Cocina, despensa y lavandería</td><td class="n">6.8 × 4.2</td><td class="n">28.6</td></tr>
+    <tr><td>Corredor poniente (peristilo)</td><td class="n">13.5 × 2.0</td><td class="n">27.0</td></tr>
+    <tr><td>Pérgola oriente</td><td class="n">13.5 × 1.6</td><td class="n">21.6</td></tr>
+    <tr><td>Patio abierto, incluye piscina de 30 m²</td><td class="n">13.5 × 4.6</td><td class="n">62.1</td></tr>
+    <tr><td>Cochera para 2 vehículos</td><td class="n">5.5 × 5.6</td><td class="n">30.8</td></tr>
+    <tr><td>Huerto trasero</td><td class="n">3.5 × 12.6</td><td class="n">44.1</td></tr>
+  </table></div>
+  <div class="duo rv">
+    <figure>
+      <div class="fig"><svg id="persp" viewBox="-1.25 -0.78 2.5 1.38" role="img" aria-label="Perspectiva del peristilo y la piscina vista desde la entrada"></svg></div>
+      <figcaption>Vista desde el vestíbulo según las medidas del plano: piscina en el eje, corredor de columnas a la derecha y pérgola a la izquierda.</figcaption>
+    </figure>
+    <figure>
+      <div class="fig"><svg id="iso" viewBox="-13 -7.5 45 33" role="img" aria-label="Vista isométrica de la casa"></svg></div>
+      <figcaption>Vista isométrica desde la esquina de la calle. Los muros cercanos se dibujan recortados; en obra miden unos 2.6 m.</figcaption>
+    </figure>
+  </div>
+  <p class="read cap">Esto es un anteproyecto conceptual. Antes de construir necesita levantamiento topográfico, estudio de suelos, planos firmados por arquitecto e ingeniero colegiados y licencia municipal.</p>
+</section>
+
+<section class="band">
+  <h2>Fuentes</h2>
+  <ul class="src">
+    <li><a href="https://es.climate-data.org/location/53891/">Climate-Data: Puerto San José</a> y <a href="https://es.climate-data.org/america-del-norte/guatemala/escuintla-945/">departamento de Escuintla</a> (temperatura y lluvia, 1991–2021, datos modelados)</li>
+    <li><a href="https://www.climate-zone.com/climate/gt/puerto-san-jose/">Climate-Zone: Puerto San José</a> (humedad)</li>
+    <li><a href="https://emisorasunidas.com/2024/06/21/inundaciones-area-turistica-monterrico/">Emisoras Unidas: inundaciones en Monterrico, 2024</a></li>
+    <li><a href="https://emisorasunidas.com/nacional/2026/06/10/lluvias-oleaje-tormenta-cristina-danos-viviendas-iztapa-escuintla/">Emisoras Unidas: lluvias y oleaje en Iztapa, 2026</a></li>
+    <li><a href="https://agn.gt/?p=280834">AGN: desborde de ríos en Tiquisate</a></li>
+    <li><a href="https://icc.org.gt/wp-content/uploads/2018/12/13-Analisis-de-costo-beneficio-de-obras-de-mitigacion-ante-inundaciones.pdf">ICC: obras de mitigación de inundaciones en el río Coyolate</a></li>
+  </ul>
+  <p class="cap">El régimen de viento y la clasificación sísmica se describen como patrón general de la costa; no encontré normales oficiales de INSIVUMEH para citarlas.</p>
+  <div class="autor"><p class="lede">Esta presentación es una página web hecha por Sagepoint Analytics.</p><a class="btn" href="/web/">Quiero una página así</a></div>
+</section>
+</main>
+
+<script>
+(function(){
+var R=function(x0,y0,x1,y1,c,extra){return '<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0).toFixed(2)+'" height="'+(y1-y0).toFixed(2)+'" class="'+c+'" '+(extra||'')+'/>';};
+var T=function(x,y,s,size,c,extra){return '<text x="'+x+'" y="'+y+'" font-size="'+(size||0.46)+'" text-anchor="middle" class="'+(c||'')+'" '+(extra||'')+'>'+s+'</text>';};
+var L=function(x0,y0,x1,y1,c,w,extra){return '<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y1+'" class="'+c+'" stroke-width="'+(w||0.05)+'" '+(extra||'')+'/>';};
+var room=function(x0,y0,x1,y1,name,area,dy){var cx=(x0+x1)/2,cy=(y0+y1)/2+(dy||0);
+  var s=R(x0,y0,x1,y1,'s-floor');var lines=name.split('|');var off=-(lines.length-1)*0.28-(area?0.22:0)+0.16;
+  lines.forEach(function(l,i){s+=T(cx,cy+off+i*0.56,l,0.44,'','font-weight="600"');});
+  if(area)s+=T(cx,cy+off+lines.length*0.56-0.04,area+' m²',0.38,'t-m');return s;};
+
+/* ---------- PLANTA ---------- */
+var p='';
+p+=R(0,0,35,13,'s-grass');
+// acceso y cochera
+p+=R(0.2,7.0,5.8,12.6,'s-port')+T(3,9.72,'Cochera',0.44,'','font-weight="600"')+T(3,10.22,'2 vehículos',0.38,'t-m');
+p+=R(0.2,3.3,6,4.9,'s-deck');
+p+=T(3,1.6,'Jardín de acceso',0.42,'t-m');
+p+='<circle cx="1.6" cy="5.9" r="0.55" class="s-wall" opacity=".25"/>'+T(3.6,6.05,'biodigestor',0.34,'t-m');
+// bloques (muros)
+p+=R(6,0,11,13,'s-wall')+R(11,8.4,24.7,13,'s-wall')+R(24.5,0,31.7,13,'s-wall');
+// patio
+p+=R(11,0.2,24.5,1.8,'s-port')+R(11,1.8,24.5,6.4,'s-deck')+R(11,6.4,24.5,8.4,'s-port');
+for(var i=0;i<15;i++){p+=L(11.4+i*0.9,0.25,11.4+i*0.9,1.75,'l-wood',0.07);}
+p+=R(15.1,0.72,20.4,1.38,'s-port')+T(17.75,1.18,'Pérgola con enredadera',0.4,'t-m');
+p+=T(17.75,7.55,'Corredor · peristilo',0.44,'','font-weight="600"');
+// piscina
+p+=R(12.8,2.6,22.8,5.6,'s-water')+R(12.8,2.6,14.6,5.6,'s-deep','opacity=".35"');
+p+=L(14.6,2.6,14.6,5.6,'l-water',0.05,'stroke-dasharray=".2 .15"');
+p+=T(18.7,3.7,'PISCINA',0.6,'t-w','font-weight="700" letter-spacing=".12"')+T(18.7,4.95,'3.0 × 10.0 · fondo 1.30',0.4,'t-w');
+p+=T(13.7,3.3,'asoleadero',0.32,'t-w');
+// columnas
+for(var x=11.4;x<24.4;x+=2.55){p+='<circle cx="'+x.toFixed(2)+'" cy="6.4" r="0.2" class="s-wall"/><circle cx="'+x.toFixed(2)+'" cy="1.8" r="0.14" class="s-wood"/>';}
+// ambientes frente
+p+=room(6.2,0.2,10.8,2.7,'Baño visitas|y bodega','11.5');
+p+=room(6.2,2.9,10.8,5.3,'Vestíbulo','11.0');
+p+=room(6.2,5.5,10.8,12.8,'Suite de|huéspedes|o estudio','33.6');
+p+=R(8.6,10.8,10.8,12.8,'s-port')+L(8.6,10.8,10.8,10.8,'l-wall',0.1)+L(8.6,10.8,8.6,12.8,'l-wall',0.1)+T(9.7,11.95,'baño',0.36,'t-m');
+// ala
+p+=room(11.0,8.6,15.0,12.8,'Dormitorio 2','16.8',-1.2);
+p+=room(15.2,8.6,17.2,12.8,'Baño 2','8.4');
+p+=room(17.4,8.6,21.8,12.8,'Dormitorio|principal','18.5',-1.1);
+p+=room(22.0,8.6,24.5,12.8,'Baño y|vestidor','10.5');
+[[11.1,14.9],[17.5,21.7]].forEach(function(r){p+=R(r[0],12.2,r[1],12.8,'s-port')+T((r[0]+r[1])/2,12.63,'closet',0.3,'t-m');});
+// fondo
+p+=room(24.7,0.2,31.5,8.4,'Sala-comedor','55.8');
+p+=room(24.7,8.6,31.5,12.8,'Cocina, despensa|y lavandería','28.6');
+// vanos
+var gap=function(x0,y0,x1,y1){return R(x0,y0,x1,y1,'s-floor');};
+p+=gap(5.95,3.3,6.25,4.9)+gap(10.75,3.1,11.05,5.1)+gap(8,5.25,8.9,5.55)+gap(8,2.65,8.8,2.95);
+p+=gap(12.5,8.35,13.5,8.65)+gap(15.8,8.35,16.6,8.65)+gap(19,8.35,20.2,8.65)+gap(21.75,10,22.05,10.9);
+p+=gap(24.45,1.2,24.75,7.6)+gap(31.45,1.5,31.75,7)+gap(26,8.35,30,8.65)+gap(31.45,10,31.75,10.9);
+// mobiliario
+var F=function(x0,y0,x1,y1,rx){return '<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0).toFixed(2)+'" height="'+(y1-y0).toFixed(2)+'" rx="'+(rx||0.08)+'" class="l-dim" stroke-width="0.05" opacity=".75"/>';};
+var bed=function(x0,y0,x1,y1){return F(x0,y0,x1,y1)+F(x0+0.1,y1-0.55,x1-0.1,y1-0.1);};
+p+=bed(12.2,10.25,13.8,12.1)+bed(18.6,10.55,20.6,12.1)+bed(6.6,5.8,8.2,7.6);
+p+=F(25.6,0.5,28.4,1.4)+F(25.6,1.4,26.5,2.9)+F(27.2,1.9,28.2,2.6);
+p+=F(26.9,6.0,29.3,7.0);[27.3,28.1,28.9].forEach(function(x){p+='<circle cx="'+x+'" cy="5.75" r="0.18" class="l-dim" stroke-width="0.05" opacity=".75"/><circle cx="'+x+'" cy="7.25" r="0.18" class="l-dim" stroke-width="0.05" opacity=".75"/>';});
+p+=F(24.9,12.2,31.3,12.75)+F(27,8.45,30,9.2);
+p+=F(23.3,2.2,24.0,3.8)+F(23.3,4.5,24.0,6.1);
+p+=F(0.7,7.3,5.3,9.1,0.4)+F(0.7,10.5,5.3,12.3,0.4);
+// huerto
+p+=T(33.25,6.9,'Huerto',0.44,'','font-weight="600" transform="rotate(-90 33.25 6.9)"');
+[[33.3,1.4],[33.3,3.9],[33.3,9.3]].forEach(function(c){p+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="0.85" class="s-tree" opacity=".7"/>';});
+p+=R(32.3,11.2,34.5,12.5,'s-water','opacity=".5"')+T(33.4,12.0,'cisterna',0.32,'');
+// muro perimetral y portones
+p+='<rect x="0.1" y="0.1" width="34.8" height="12.8" class="l-wall" stroke-width="0.2"/>';
+p+=R(-0.05,3.3,0.25,4.9,'s-deck')+R(-0.05,7.2,0.25,12.4,'s-port');
+// eje
+[[-0.6,7.0],[10.0,26.0],[30.3,34.6]].forEach(function(g){p+=L(g[0],4.1,g[1],4.1,'l-acc',0.05,'stroke-dasharray=".35 .25" opacity=".8"');});
+var pBase=p;
+// cotas
+var dim=function(x0,x1,y,label){return L(x0,y,x1,y,'l-dim',0.04)+L(x0,y-0.25,x0,y+0.25,'l-dim',0.04)+L(x1,y-0.25,x1,y+0.25,'l-dim',0.04)+T((x0+x1)/2,y-0.25,label,0.42,'t-m');};
+p+=dim(0,35,-1.1,'35.00');
+[[0,6,'6.00 acceso'],[6,11,'5.00 frente'],[11,24.5,'13.50 peristilo'],[24.5,31.5,'7.00 sala y cocina'],[31.5,35,'3.50']].forEach(function(d){p+=dim(d[0],d[1],14.5,d[2]);});
+p+=L(36,0,36,13,'l-dim',0.04)+L(35.75,0,36.25,0,'l-dim',0.04)+L(35.75,13,36.25,13,'l-dim',0.04)+T(36.6,6.5,'13.00',0.42,'t-m','transform="rotate(90 36.6 6.5)"');
+p+=T(-1.3,6.5,'CALLE',0.5,'t-m','letter-spacing=".15" transform="rotate(-90 -1.3 6.5)"');
+// norte y brisa
+p+='<path d="M3.2 -1.75 L1.6 -1.75 M2.0 -2.0 L1.6 -1.75 L2.0 -1.5" class="l-acc" stroke-width="0.07"/>'+T(4.4,-1.6,'N (asumido)',0.4,'t-a');
+p+='<path d="M37.6 15.4 L33.6 15.4 M34.1 15.1 L33.6 15.4 L34.1 15.7" class="l-acc" stroke-width="0.07"/>'+T(31.4,15.52,'brisa del mar, de día',0.36,'t-a');
+p+=T(13,15.75,'Oriente arriba · poniente abajo · línea punteada: eje visual de la entrada al huerto',0.36,'t-m');
+document.getElementById('plan').innerHTML=p;
+
+/* ---------- MINIMAPA DEL RECORRIDO (calle abajo, huerto arriba) ---------- */
+var zones=[[0.1,0.1,6,12.9],[6,2.8,11,5.4],[11,0.2,24.5,6.4],[11,6.4,24.5,8.4],[11,8.4,24.6,12.9],[24.5,0.1,31.7,12.9],[31.7,0.1,34.9,12.9]];
+var mm='<g transform="rotate(-90) translate(-35,0)">'+pBase.replace(/<text[^>]*>[^<]*<\/text>/g,'');
+var nomZ=['La calle','Vestíbulo','Patio y piscina','Corredor','Dormitorios','Sala y cocina','Huerto'];
+zones.forEach(function(z){mm+='<path class="mm-dim" fill-rule="evenodd" d="M-0.3 -0.3H35.3V13.3H-0.3Z M'+z[0]+' '+z[1]+'H'+z[2]+'V'+z[3]+'H'+z[0]+'Z"/>'+
+  '<rect class="mm-out" x="'+z[0]+'" y="'+z[1]+'" width="'+(z[2]-z[0]).toFixed(2)+'" height="'+(z[3]-z[1]).toFixed(2)+'" rx="0.15"/>';});
+zones.forEach(function(z,i){mm+='<a href="#parada-'+(i+1)+'" aria-label="Ir a la parada '+(i+1)+': '+nomZ[i]+'"><rect class="mm-ir" x="'+z[0]+'" y="'+z[1]+'" width="'+(z[2]-z[0]).toFixed(2)+'" height="'+(z[3]-z[1]).toFixed(2)+'"/></a>';});
+mm+='<g id="mm-dot" class="mm-cam" style="transform:translate(-1.1px,2.6px) rotate(0deg)"><path class="mm-cone" d="M0 0L2.7 -1.3A3 3 0 0 1 2.7 1.3Z"/><circle class="mm-dot" r="0.5"/></g></g>';
+mm+=T(6.5,36.45,'CALLE',0.85,'t-m','letter-spacing=".2"');
+document.getElementById('mini').innerHTML=mm;
+document.getElementById('miniB').innerHTML=pBase.replace(/<text[^>]*>[^<]*<\/text>/g,'')+'<g id="mb-dot" pointer-events="none"><path class="mm-cone" d="M0 0L3.4 -1.7A3.8 3.8 0 0 1 3.4 1.7Z"/><circle class="mm-dot" r="0.6"/></g>';
+
+/* ---------- CORTE ---------- */
+var Y=function(z){return 7-z;};
+var Z=function(x0,z0,x1,z1,c,extra){return R(x0,Y(z1),x1,Y(z0),c,extra);};
+var poly=function(pts,c,extra){return '<polygon points="'+pts.map(function(q){return q[0]+','+Y(q[1]).toFixed(2);}).join(' ')+'" class="'+c+'" '+(extra||'')+'/>';};
+var c='';
+c+=Z(-1.5,-2.6,37,0,'s-soil');
+c+=L(-1.5,Y(-1.6),37,Y(-1.6),'l-water',0.05,'stroke-dasharray=".3 .2"')+T(4,Y(-2.1),'nivel freático: verificar con estudio de suelos',0.38,'t-m');
+c+=Z(6,0,31.7,0.6,'s-pl-a');
+// fondo: columnas y techo del ala
+for(var x2=11.4;x2<24.4;x2+=2.55){c+=Z(x2-0.15,0.6,x2+0.15,3.6,'s-pl-b');}
+c+=Z(11,3.6,24.5,3.85,'s-roof-b','opacity=".7"');
+// piscina
+c+=Z(12.6,-0.9,23,0.6,'s-pl-a')+Z(12.8,-0.7,22.8,0.5,'s-water')+Z(12.8,0.2,14.6,0.3,'s-pl-a')+Z(12.8,-0.7,14.6,0.2,'s-pl-a');
+c+=T(18.7,Y(-0.25),'piscina · 1.30 de fondo',0.4,'t-w');
+// muros perimetrales
+c+=Z(0,0,0.2,2.6,'s-wall')+Z(34.8,0,35,2.4,'s-wall');
+// bloque frente
+c+=Z(6,0.6,6.2,3.9,'s-wall')+Z(10.8,0.6,11,3.7,'s-wall')+Z(6.2,0.6,10.8,0.7,'s-floor');
+c+=Z(6,0.6,6.2,3.0,'s-surf','opacity=".85"')+Z(10.8,0.6,11,3.0,'s-surf','opacity=".85"');
+c+=poly([[5.4,4.55],[11.6,3.75],[11.6,3.98],[5.4,4.78]],'s-roof');
+c+=Z(5.2,0,6,0.3,'s-pl-a');
+// bloque fondo
+c+=Z(24.5,3.3,24.7,4.5,'s-wall')+Z(31.5,3.3,31.7,5.5,'s-wall');
+c+=poly([[23.9,4.4],[32.3,5.65],[32.3,5.9],[23.9,4.65]],'s-roof');
+c+=Z(31.5,4.7,31.7,5.3,'s-surf');
+// arbol
+c+='<circle cx="33.3" cy="'+Y(2.6)+'" r="1.1" class="s-tree" opacity=".8"/>'+Z(33.22,0,33.38,1.8,'s-wood');
+// brisa
+c+='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-acc"/></marker></defs>';
+c+='<path d="M37 '+Y(3.4)+' C34 '+Y(3.6)+' 33 '+Y(2.9)+' 31 '+Y(2.8)+' L25 '+Y(2.8)+' C21 '+Y(2.8)+' 17 '+Y(2.2)+' 12 '+Y(2.6)+'" class="l-acc breeze" pathLength="1" stroke-width="0.08" marker-end="url(#ah)"/>';
+c+='<path d="M17 '+Y(3.0)+' C17 '+Y(4.5)+' 16 '+Y(5.5)+' 14.5 '+Y(6.6)+'" class="l-acc" stroke-width="0.08" stroke-dasharray=".25 .2" marker-end="url(#ah)"/>';
+c+=T(34.6,Y(4.1),'brisa',0.4,'t-a')+T(18.6,Y(5.6),'aire caliente',0.38,'t-a');
+// rotulos
+[[3,'Acceso'],[8.5,'Vestíbulo'],[17.75,'Peristilo'],[28.1,'Sala-comedor'],[33.3,'Huerto']].forEach(function(q){c+=T(q[0],Y(-3.2),q[1],0.44,'','font-weight="600"');});
+c+=T(8.5,Y(1.6),'3.20 libre',0.36,'t-m')+T(28.1,Y(1.2),'4.20 libre',0.36,'t-m');
+c+=T(-0.6,Y(0.75),'+0.60',0.36,'t-m')+L(-0.1,Y(0.6),6,Y(0.6),'l-dim',0.03,'stroke-dasharray=".15 .15"');
+c+=T(3,Y(0.15),'podio contra inundación',0.36,'t-m');
+var person=function(x,z0){return '<g opacity=".85"><circle cx="'+x+'" cy="'+Y(z0+1.56)+'" r="0.14" class="s-acc"/><rect x="'+(x-0.13)+'" y="'+Y(z0+1.38)+'" width="0.26" height="1.38" rx="0.12" class="s-acc"/></g>';};
+c+=person(7.3,0.6)+person(26.0,0.6)+person(13.6,0.3)+person(0.8,0);
+c+=L(6.1,Y(0.6),6.1,Y(3.0),'l-wall',0.04,'stroke-dasharray=".2 .15"')+L(10.9,Y(0.6),10.9,Y(3.0),'l-wall',0.04,'stroke-dasharray=".2 .15"')+L(24.6,Y(0.6),24.6,Y(3.3),'l-wall',0.04,'stroke-dasharray=".2 .15"')+L(31.6,Y(0.6),31.6,Y(3.3),'l-wall',0.04,'stroke-dasharray=".2 .15"');
+c+=T(33.9,Y(5.6),'salida alta de aire',0.34,'t-m');
+document.getElementById('corte').innerHTML=c;
+(function(){var b=document.getElementById('corte').parentNode;b.scrollLeft=b.scrollWidth;})();
+
+/* ---------- ISOMÉTRICO ---------- */
+var P=function(x,y,z){var a=35-x,b=13-y;return [((a-b)*0.866).toFixed(2),((a+b)*0.5-z).toFixed(2)];};
+var pg=function(pts,cls,extra){return '<polygon points="'+pts.map(function(q){return q.join(',');}).join(' ')+'" class="'+cls+'" '+(extra||'')+'/>';};
+var box=function(x0,x1,y0,y1,z0,z1,k){ // caras visibles: superior, x=x0 (calle), y=y0 (oriente)
+  return pg([P(x0,y0,z0),P(x0,y1,z0),P(x0,y1,z1),P(x0,y0,z1)],k+'-a')+
+         pg([P(x0,y0,z0),P(x1,y0,z0),P(x1,y0,z1),P(x0,y0,z1)],k+'-b')+
+         pg([P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)],k);};
+var flat=function(x0,x1,y0,y1,z,cls,extra){return pg([P(x0,y0,z),P(x1,y0,z),P(x1,y1,z),P(x0,y1,z)],cls,extra);};
+var tree=function(x,y){var q=P(x,y,2.4),b0=P(x,y,0);return '<line x1="'+b0[0]+'" y1="'+b0[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" class="l-wood" stroke-width=".18"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="1.15" class="s-tree"/>';};
+var ln=function(a,b,w){return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" class="l-tile" stroke-width="'+(w||0.05)+'"/>';};
+var RT=0.22;
+var roofX=function(xa,za,xb,zb,y0,y1){var r=pg([P(xa,y0,za-RT),P(xa,y1,za-RT),P(xa,y1,za),P(xa,y0,za)],'s-roof-a')+
+  pg([P(xa,y0,za-RT),P(xb,y0,zb-RT),P(xb,y0,zb),P(xa,y0,za)],'s-roof-b')+
+  pg([P(xa,y0,za),P(xb,y0,zb),P(xb,y1,zb),P(xa,y1,za)],'s-roof');
+  for(var y=y0+0.6;y<y1-0.2;y+=0.6){r+=ln(P(xa,y,za),P(xb,y,zb));}return r;};
+var roofY=function(x0,x1,ya,za,yb,zb){var r=pg([P(x0,ya,za-RT),P(x0,yb,zb-RT),P(x0,yb,zb),P(x0,ya,za)],'s-roof-a')+
+  pg([P(x0,ya,za-RT),P(x1,ya,za-RT),P(x1,ya,za),P(x0,ya,za)],'s-roof-b')+
+  pg([P(x0,ya,za),P(x1,ya,za),P(x1,yb,zb),P(x0,yb,zb)],'s-roof');
+  for(var x=x0+0.6;x<x1-0.2;x+=0.6){r+=ln(P(x,ya,za),P(x,yb,zb));}return r;};
+var s='';
+s+=flat(0,35,0,13,0,'s-grass');
+s+=flat(0.2,5.2,3.3,4.9,0.02,'s-deck')+flat(0.2,5.8,7,12.6,0.02,'s-port');
+s+=box(34.8,35,0,13,0,2.4,'s-pl')+box(0,35,12.8,13,0,2.6,'s-pl');
+s+=tree(33.3,9.3)+tree(33.3,3.9)+tree(33.3,1.4);
+s+=box(6,31.7,0.2,12.8,0,0.6,'s-pl');
+s+=flat(11,24.5,0.2,8.4,0.61,'s-deck')+flat(11,24.5,0.2,0.9,0.615,'s-grass');
+// bloque fondo
+s+=box(24.5,31.7,0.2,12.8,0.6,4.4,'s-pl');
+s+=pg([P(24.5,0.2,4.4),P(31.7,0.2,4.4),P(31.7,0.2,5.45)],'s-pl-b');
+s+=pg([P(24.5,1.2,0.6),P(24.5,7.6,0.6),P(24.5,7.6,3.6),P(24.5,1.2,3.6)],'s-shade','opacity=".6"');
+s+=roofX(24.0,4.4,32.1,5.6,0.2,12.8);
+// ala
+s+=box(11,24.5,8.4,12.8,0.6,3.6,'s-pl');
+[12.5,15.8,19].forEach(function(dx,i){var w=[1,0.8,1.2][i];s+=pg([P(dx,8.4,0.6),P(dx+w,8.4,0.6),P(dx+w,8.4,2.9),P(dx,8.4,2.9)],'s-shade','opacity=".55"');});
+for(var xi=11.4;xi<24.4;xi+=2.55){s+=box(xi-0.15,xi+0.15,6.4,6.7,0.6,3.6,'s-pl');}
+s+=roofY(11,24.4,6.3,3.6,12.8,4.6);
+// piscina
+s+=flat(12.6,23,2.4,5.8,0.615,'s-pl')+flat(12.8,22.8,2.6,5.6,0.62,'s-water')+flat(12.8,14.6,2.6,5.6,0.63,'s-deep','opacity=".35"');
+// bloque frente
+s+=box(6,11,0.2,12.8,0.6,3.7,'s-pl');
+s+=pg([P(6,0.2,3.7),P(6,12.8,3.7),P(6,12.8,4.4),P(6,0.2,4.4)],'s-pl-a')+pg([P(6,0.2,3.7),P(11,0.2,3.7),P(6,0.2,4.4)],'s-pl-b');
+s+=pg([P(6,0.2,0.6),P(6,12.8,0.6),P(6,12.8,1.5),P(6,0.2,1.5)],'s-roof-a','opacity=".55"');
+s+=pg([P(6,3.3,0.6),P(6,4.9,0.6),P(6,4.9,3.1),P(6,3.3,3.1)],'s-shade','opacity=".8"');
+s+=roofX(5.6,4.62,11.4,3.75,0.2,12.8);
+s+=box(5.2,6,2.9,5.3,0,0.3,'s-pl');
+// pérgola oriente
+for(var xj=11.4;xj<24.4;xj+=2.55){s+=box(xj-0.1,xj+0.1,1.6,1.8,0.6,3.4,'s-wood');}
+s+='<g opacity=".4">';for(var k2=0;k2<8;k2++){var xs=11.6+k2*1.75;s+=box(xs,xs+0.12,0.2,1.9,3.4,3.5,'s-wood');}s+='</g>';
+s+=box(11,24.5,1.7,1.85,3.3,3.45,'s-wood');
+// cochera
+[[0.5,7.2],[5.5,7.2],[0.5,12.4],[5.5,12.4]].forEach(function(q){s+=box(q[0]-0.08,q[0]+0.08,q[1]-0.08,q[1]+0.08,0,2.6,'s-wood');});
+for(var k3=0;k3<7;k3++){var ys=7.1+k3*0.9;s+=box(0.3,5.8,ys,ys+0.14,2.6,2.72,'s-wood');}
+s+=tree(2.6,1.7);
+// muros cercanos recortados
+s+=box(0,0.2,0,3.3,0,0.5,'s-pl')+box(0,0.2,4.9,7.2,0,0.5,'s-pl')+box(0,0.2,12.4,13,0,0.5,'s-pl')+box(0,35,0,0.2,0,0.5,'s-pl');
+document.getElementById('iso').innerHTML=s;
+
+/* ---------- PERSPECTIVA DESDE EL VESTÍBULO ---------- */
+var cam={x:9.5,y:4.1,z:2.2};
+var Q=function(a){var d=a[0]-cam.x;return [((a[1]-cam.y)/d).toFixed(4),(-(a[2]-cam.z)/d).toFixed(4)];};
+var qp=function(pts,cls,extra){return pg(pts.map(Q),cls,extra);};
+var wallY=function(y,x0,x1,z0,z1,cls,extra){return qp([[x0,y,z0],[x1,y,z0],[x1,y,z1],[x0,y,z1]],cls,extra);};
+var wallX=function(x,y0,y1,z0,z1,cls,extra){return qp([[x,y0,z0],[x,y1,z0],[x,y1,z1],[x,y0,z1]],cls,extra);};
+var floorZ=function(z,x0,x1,y0,y1,cls,extra){return qp([[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]],cls,extra);};
+var v='<rect x="-1.3" y="-0.85" width="2.6" height="1.5" class="s-sky"/>';
+// fondo: sala
+v+=wallX(24,0,13,4.4,4.75,'s-roof-a')+wallX(24.5,0.2,12.8,0.6,4.4,'s-pl-b');
+v+=wallX(24.5,1.2,7.6,0.6,3.6,'s-shade','opacity=".75"');
+v+=wallX(31.5,1.5,7,0.6,3.2,'s-grass');
+var tq=Q([33.3,3.9,2.4]);v+='<circle cx="'+tq[0]+'" cy="'+tq[1]+'" r="0.045" class="s-tree"/>';
+// muros laterales
+v+=wallY(0.2,10,24.5,0,3.0,'s-pl-a')+wallY(0.2,10,24.5,0.6,1.5,'s-roof','opacity=".45"');
+v+=wallY(8.4,10,24.5,0.6,3.6,'s-pl-b')+wallY(8.4,10,24.5,0.6,1.5,'s-roof','opacity=".45"');
+[[12.5,13.5],[15.8,16.6],[19,20.2]].forEach(function(d){v+=wallY(8.4,d[0],d[1],0.6,2.9,'s-shade','opacity=".7"');});
+// piso
+v+=floorZ(0.6,9.8,24.5,0.2,8.4,'s-deck')+floorZ(0.6,9.8,24.5,6.4,8.4,'s-port')+floorZ(0.6,9.8,24.5,0.2,0.9,'s-grass');
+v+=floorZ(0.6,12.6,23,2.4,5.8,'s-pl')+floorZ(0.6,12.8,22.8,2.6,5.6,'s-water')+floorZ(0.6,12.8,14.6,2.6,5.6,'s-deep','opacity=".3"');
+[15.5,17.6,20.4].forEach(function(x){v+=floorZ(0.6,x,x+0.1,2.9,5.3,'s-surf','opacity=".3"');});
+// arbustos
+[22,19,16,13.5].forEach(function(x){var q=Q([x,0.6,1.0]);v+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(0.5/(x-cam.x)).toFixed(4)+'" class="s-tree"/>';});
+// corredor: cielo y cenefa
+v+=floorZ(3.6,10,24.5,6.3,8.4,'s-roof-a')+wallY(6.3,10,24.5,3.6,3.85,'s-roof');
+// columnas y pérgola, de lejos a cerca
+for(var kc=5;kc>=0;kc--){var cx=11.4+kc*2.55;
+  v+=wallY(1.8,cx,cx+0.2,0.6,3.3,'s-wood-a')+wallX(cx,1.6,1.8,0.6,3.3,'s-wood');
+  v+=wallY(6.25,cx,cx+0.3,0.6,3.6,'s-pl-a')+wallX(cx,6.25,6.55,0.6,3.6,'s-pl');
+  v+=wallX(cx,6.17,6.63,3.38,3.6,'s-pl')+wallX(cx,6.17,6.63,0.6,0.8,'s-pl');}
+for(var kp=7;kp>=0;kp--){var xp=11.6+kp*1.75;v+=floorZ(3.5,xp,xp+0.14,0.2,1.95,'s-wood-b');}
+v+=wallY(1.8,10,24.5,3.3,3.5,'s-wood-a');
+document.getElementById('persp').innerHTML=v;
+})();
+</script>
+
+<script>
+(function(){
+if(!('IntersectionObserver' in window))return;
+var root=document.documentElement;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+root.classList.add('js');
+var all=function(s){return [].slice.call(document.querySelectorAll(s));};
+
+/* aparición al entrar en pantalla */
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target);}});},{threshold:0.04});
+all('.rv').forEach(function(el){rio.observe(el);});
+
+/* recorrido: manda la parada que contiene la línea situada al 45 % de la altura de la pantalla.
+   Se calcula con la posición de cada parada en cada cuadro de scroll: dentro de un marco aislado
+   el navegador ignora el rootMargin de IntersectionObserver, así que no sirve para esto. */
+var names=['La calle','Vestíbulo','Patio y piscina','Corredor','Dormitorios','Sala y cocina','Huerto'];
+/* cámara de cada imagen: x, y y ángulo en el plano (0 = hacia el huerto, 90 = hacia el poniente, -90 = hacia el oriente) */
+var pos=[[-1.1,2.6,0],[6.5,4.1,0],[11.6,4.1,0],[16.5,7.4,-90],[19.6,11.9,-90],[27.9,1.0,90],[33.3,12.4,-90]];
+var steps=all('.step'),dims=all('.mm-dim'),outs=all('.mm-out'),dot=document.getElementById('mm-dot');
+var nowN=document.getElementById('now-n'),nowT=document.getElementById('now-t'),cur=-1;
+function setStep(i){if(i===cur)return;cur=i;
+  steps.forEach(function(s,k){s.classList.toggle('on',k===i);});
+  dims.forEach(function(d,k){d.classList.toggle('on',k===i);});
+  outs.forEach(function(d,k){d.classList.toggle('on',k===i);});
+  if(dot)dot.style.transform='translate('+pos[i][0]+'px,'+pos[i][1]+'px) rotate('+pos[i][2]+'deg)';
+  nowN.textContent=i+1;nowT.textContent=names[i];}
+function pickStep(){var line=window.innerHeight*0.45,best=0;
+  for(var k=0;k<steps.length;k++){if(steps[k].getBoundingClientRect().top<=line)best=k;}
+  setStep(best);}
+setStep(0);
+
+/* videos: se reproducen solos, sin sonido, mientras están a la vista */
+var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+  if(e.isIntersecting&&!reduce){var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}});},{threshold:0.55});
+all('video[data-auto]').forEach(function(v){vio.observe(v);});
+
+/* barra de avance y paso del día a la noche */
+var bar=document.getElementById('bar'),dusk=document.getElementById('dusk'),night=document.getElementById('night'),clock=document.getElementById('clock');
+function frame(){
+  pickStep();
+  var vh=window.innerHeight,h=root.scrollHeight-vh,y=window.pageYOffset||root.scrollTop||0;
+  bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,y/h)):0).toFixed(4)+')';
+  var r=dusk.getBoundingClientRect(),span=r.height-vh,p=span>0?Math.min(1,Math.max(0,-r.top/span)):0;
+  var t=Math.min(1,Math.max(0,(p-0.1)/0.72));t=t*t*(3-2*t);
+  night.style.opacity=t.toFixed(3);
+  var m=17*60+20+Math.round(t*85);clock.textContent=(Math.floor(m/60)-12)+':'+('0'+(m%60)).slice(-2)+' p. m.';}
+/* se llama directo en cada evento de scroll (como mucho uno por cuadro), sin requestAnimationFrame */
+window.addEventListener('scroll',frame,{passive:true});
+window.addEventListener('resize',frame);
+frame();
+})();
+</script>
+
+
+<script>
+/* Modelo 3D en la página: un solo lienzo que pasa del armado (#host-a) al explorador (#host-b) según lo que esté a la vista */
+(function(){
+var root=document.documentElement,$=function(i){return document.getElementById(i);},todos=function(s){return [].slice.call(document.querySelectorAll(s));};
+var quieto=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var hostA=$('host-a'),hostB=$('host-b'),arma=$('armado'),caja=$('lienzo'),pasos=todos('.paso');
+var casa=null,host=null,pedido=false,ultPinta=0;
+var DIAS={355:'21 de diciembre',80:'21 de marzo',172:'21 de junio'};
+/* lo que eligió quien visita: se conserva aunque suba y baje por la página */
+var E={hora:10.5,dia:355,frente:0,techos:true,nivel:0,lluvia:false,brisa:false,callejon:false,terraza:false,modo:'orbita',orb:null,pas:{x:8.2,p:4.1,a:0}};
+var AMB=[['Jardín de acceso',.2,6,.2,7,0],['Cochera',.2,6,7,12.8,0],['Baño de visitas',6.2,10.8,.2,2.8,11.5],['Vestíbulo',6.2,11,2.8,5.4,11],['Suite de huéspedes',6.2,10.8,5.4,12.8,33.6],['Patio y piscina',11,24.5,.2,6.4,62.1],['Corredor',11,24.5,6.4,8.5,27],['Dormitorio 2',11,15.1,8.5,12.8,16.8],['Baño 2',15.1,17.3,8.5,12.8,8.4],['Dormitorio principal',17.3,21.9,8.5,12.8,18.5],['Baño y vestidor',21.9,24.6,8.5,12.8,10.5],['Sala-comedor',24.5,31.6,.2,8.5,55.8],['Cocina',24.5,31.6,8.5,12.8,28.6],['Huerto',31.6,35,.2,12.8,44.1]];
+
+function alto(){return window.innerHeight;}
+function vertical(){return hostB.clientWidth<hostB.clientHeight*.95;}
+
+/* ---------- carga ---------- */
+$('aviso').textContent='El modelo 3D se está armando. Mientras tanto, esta es la vista aérea.';
+function pide(){if(pedido)return;pedido=true;
+  var c=document.createElement('canvas'),ok=false;try{ok=!!c.getContext('webgl2');}catch(e){}
+  if(!ok)return falla();
+  var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';s.integrity='sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O';s.crossOrigin='anonymous';s.onerror=falla;
+  s.onload=function(){var m=document.createElement('script');m.src='js/casa3d.js';m.onerror=falla;m.onload=arranca;document.head.appendChild(m);};document.head.appendChild(s);}
+function falla(){root.classList.add('sin3d');$('aviso').textContent='Este navegador no pudo abrir el modelo 3D. Le queda la vista aérea, y más abajo están las fotos y los planos.';}
+function arranca(){
+  try{casa=Casa3D.crear(THREE,{quieto:quieto,fresco:'renders/fresco.jpg',movil:window.innerWidth<760||(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches)});}catch(e){return falla();}
+  casa.canvas.setAttribute('role','img');casa.canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();root.classList.remove('con3d');falla();casa=null;});
+  root.classList.add('con3d');E.orb=vista('aerea');mandos();rotulos();revisa();requestAnimationFrame(cuadro);}
+
+/* ---------- vistas ---------- */
+function vista(v){var a=vertical();
+  return {aerea:a?{x:17.5,h:0,p:6.5,az:200,pol:40,r:62}:{x:17,h:0,p:6.3,az:230,pol:51,r:41},
+    calle:a?{x:6,h:1.6,p:6.5,az:186,pol:80,r:30}:{x:5,h:1.8,p:6.6,az:204,pol:78,r:23},
+    patio:a?{x:18.5,h:.6,p:4.8,az:190,pol:54,r:19}:{x:18.6,h:.6,p:5.7,az:195,pol:58,r:15.5},
+    planta:a?{x:17.5,h:0,p:6.5,az:180,pol:.6,r:58}:{x:17.5,h:0,p:6.5,az:90,pol:.6,r:41}}[v];}
+
+/* ---------- armado: la fase, la hora y la cámara salen de la posición de los textos ---------- */
+var CA=[[218,62,45,17.5,0,6.5],[212,58,38,17.5,0,6.5],[226,52,37,18,0,6.5],[246,48,25,18,1,5.6],[258,40,20,18,.6,4.6],[232,52,37,18,1,6.3],[214,62,36,16.5,1,6.3]];
+var CV=[[196,46,66,17.5,0,6.5],[194,44,60,17.5,0,6.5],[200,42,60,17.5,0,6.5],[206,46,42,18,1,5.4],[208,42,36,18,.6,4.6],[202,42,60,17.5,1,6.5],[196,52,58,16.5,1,6.5]];
+var giro=0;
+function avance(){var l=alto()*(window.innerWidth<=760?.72:.62),c=pasos.map(function(p){var r=p.firstElementChild.getBoundingClientRect();return r.top+r.height/2;}),n=c.length;
+  if(c[0]>=l)return 0;for(var i=0;i<n-1;i++)if(c[i+1]>l)return i+(l-c[i])/(c[i+1]-c[i]);return n-1;}
+/* la escena persigue a la posición de la página en vez de saltar con cada paso de la rueda */
+var tS=0,tA=0;
+function sigueA(ahora){var t=avance(),dt=(ahora-tA)/1000;tA=ahora;if(quieto||dt>.4||dt<0||Math.abs(t-tS)<.002)tS=t;else tS+=(t-tS)*(1-Math.exp(-dt*(5.5+2.5*Math.abs(t-tS))));escenaA(tS);}
+function escenaA(t){var i=Math.min(5,Math.floor(t)),f=t-i,ver=vertical()||hostA.clientWidth<hostA.clientHeight,K=ver?CV:CA,e=f*f*(3-2*f),q=K[i].map(function(v,k){return v+(K[i+1][k]-v)*e;});
+  casa.fase(t>=5.98?7:t);var h=7.6+t*1.42;if(Math.abs(h-casa.est.hora)>.015||casa.est.dia!==80)casa.luz({hora:h,dia:80,frente:0});
+  casa.desplaza(ver?0:-.15,ver?.13:0);casa.orbita({az:q[0]+giro,pol:q[1],r:q[2],x:q[3],h:q[4],p:q[5]});}
+
+/* ---------- qué anfitrión está a la vista ---------- */
+function vis(el){var r=el.getBoundingClientRect();return Math.max(0,Math.min(r.bottom,alto())-Math.max(r.top,0));}
+function guarda(){if(host===hostB&&casa){E.modo=casa.est.modo;E.orb=Object.assign({},casa.orb);E.pas=Object.assign({},casa.pas);}}
+function revisa(){
+  if(!pedido&&window.pageYOffset>alto()*.2)pide();
+  if(!casa)return;var a=vis(arma),b=vis(caja),h=b>a&&b>0?hostB:a>0?hostA:null;
+  if(h&&h!==host){guarda();host=h;h.appendChild(casa.canvas);
+    if(h===hostA){finPaseo();corre(false);giro=0;tS=avance();caja.classList.remove('camina');opciones(false,false,true);casa.techos(true,true);casa.nivel(0,true);casa.brisa(false);if(casa.est.lluvia)casa.lluvia(false,true);casa.canvas.setAttribute('aria-label','Modelo 3D de la casa que se arma al bajar');casa.canvas.removeAttribute('tabindex');}
+    else{casa.desplaza(0,0);casa.fase(7);opciones(E.callejon,E.terraza,true);casa.techos(E.techos,true);casa.nivel(E.nivel/100,true);casa.brisa(E.brisa);casa.luz({hora:E.hora,dia:E.dia,frente:E.frente});if(casa.est.lluvia!==E.lluvia)casa.lluvia(E.lluvia,true);
+      casa.canvas.setAttribute('aria-label','Modelo 3D de la casa. Con las flechas del teclado se gira la vista o se camina; adentro, un toque en el piso lleva hasta ese punto');casa.canvas.tabIndex=0;
+      if(E.modo==='paso')casa.parate(E.pas.x,E.pas.p,E.pas.a);else casa.orbita(E.orb);modo();lee();}}
+  if(host)casa.tam(host.clientWidth,host.clientHeight);
+  if(host&&performance.now()-ultPinta>70)dibuja(performance.now());}
+function opciones(c,t,directo,al){if(casa.est.op.callejon!==c||casa.est.op.terraza!==t)casa.opcion({callejon:c,terraza:t},al,directo);else if(al)al();}
+function dibuja(t){var dt=Math.min(.1,Math.max(0,(t-ultPinta)/1000));ultPinta=t;if(host===hostA){giro*=Math.exp(-dt*3);sigueA(t);}else{pasaDia(dt);pasaPaseo(dt);}casa.pinta(t);if(host===hostB)marca();}
+/* si el equipo no alcanza unos 30 cuadros por segundo, baja la resolución; si eso no ayuda, la devuelve y no insiste */
+var ritmo={t:0,s:0,n:0,antes:0,pr:0,fin:false};
+function mide(t){var d=t-ritmo.t;ritmo.t=t;if(ritmo.fin||d>250||d<=0)return;ritmo.s+=d;if(++ritmo.n<45)return;var m=ritmo.s/ritmo.n;ritmo.s=ritmo.n=0;
+  if(ritmo.antes&&m>ritmo.antes*.88){casa.calidad(ritmo.pr);ritmo.fin=true;return;}
+  if(m>34&&casa.pr()>1){ritmo.antes=m;ritmo.pr=casa.pr();casa.calidad(Math.max(1,casa.pr()*.72));}else if(m<=34)ritmo.antes=0;}
+function cuadro(t){if(!casa)return;if(host&&!document.hidden&&vis(host)>0&&(!quieto||casa.activo()||t-ultPinta>250||tecleo())){dibuja(t);if(!quieto)mide(t);}requestAnimationFrame(cuadro);}
+function tecleo(){var k=casa.tec;return k.ad||k.at||k.iz||k.de;}
+
+/* ---------- rótulos, puertas y plano pequeño ---------- */
+var et=[],pt=[],ROT=[2,3,4,5,6,7,8,9,10,11,12,13],CLAVE=['','','baño de visitas','vestibulo','suite','','corredor','dormitorio 2','baño 2','dormitorio principal','baño y vestidor','sala','cocina',''];
+var FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+/* cada puerta sabe a qué da de un lado y del otro: [x, p, eje que cruza, lado menor, lado mayor]; w: se corre con los cuartos */
+var PU=[[.1,4.1,'x',['La calle',-2.6,4.1],['Jardín de acceso',2.6,4.1]],[6.1,4.1,'x',['Jardín de acceso',3.4,4.1],['Vestíbulo',7.7,4.1]],[10.9,4.1,'x',['Vestíbulo',8.8,4.1],['Patio y piscina',11.8,4.1]],
+  [8.4,2.8,'p',['Baño de visitas',8.3,1.7],['Vestíbulo',8.4,4.1]],[8.45,5.4,'p',['Vestíbulo',8.45,4.1],['Suite de huéspedes',9.1,7]],[10.9,7.05,'x',['Suite de huéspedes',9.4,7.3],['Corredor',12,7.4],1],
+  [13,8.5,'p',['Corredor',13,7.4],['Dormitorio 2',12.6,9.5],1],[16.2,8.5,'p',['Corredor',16.2,7.4],['Baño 2',16,10.1],1],[19.6,8.5,'p',['Corredor',19.6,7.4],['Dormitorio principal',19.6,9.5],1],[21.9,10.45,'x',['Dormitorio principal',21.2,10.4],['Baño y vestidor',23,10.4],1],
+  [24.6,4.2,'x',['Patio y piscina',24.05,3.95],['Sala-comedor',26.2,4.2]],[31.6,4.2,'x',['Sala-comedor',29.9,4.2],['Huerto',32.7,4.4]],[31.6,10.45,'x',['Cocina',30.3,10.6],['Huerto',32.7,10.3]],[26.5,8.5,'p',['Sala-comedor',26.2,6.6],['Cocina',26.7,10.5]]];
+function rotulos(){
+  ROT.forEach(function(i){var a=AMB[i],d=document.createElement('button');d.type='button';d.className='rot';d.textContent=a[0];if(a[5]){var s=document.createElement('small');s.textContent=a[5]+' m²';d.appendChild(s);}d.hidden=true;d.setAttribute('aria-label','Entrar: '+a[0]);
+    d.onclick=function(){finPaseo();entra((a[1]+a[2])/2,(a[3]+a[4])/2-(corre9(a)?casa.corrido():0));};$('rotulos').appendChild(d);et.push([d,a]);});
+  for(var k=0;k<3;k++){var b=document.createElement('button');b.type='button';b.className='rot ir';b.hidden=true;b.innerHTML='<span></span>'+FL;$('rotulos').appendChild(b);pt.push({b:b,q:null});(function(o){o.b.onclick=function(){if(o.q)anda(o.q[1],o.q[2]);};})(pt[k]);}}
+function corre9(a){return a[1]>=11&&a[2]<=24.6&&a[3]>=6.4;}
+/* en qué cuarto cae un punto; el ala de dormitorios puede estar corrida 90 cm */
+function cual(x,p){var s=casa.corrido();if(s&&x>11&&x<24.5&&p>6.4-s){p+=s;if(p>12.8)return -2;}for(var i=0;i<AMB.length;i++){var m=AMB[i];if(x>=m[1]&&x<=m[2]&&p>=m[3]&&p<=m[4])return i;}return -1;}
+function nombre(i){return i===-2?'Callejón':i<0?'La calle':AMB[i][0];}
+function pon3(d,q){d.style.transform='translate(-50%,-50%) translate('+q.x.toFixed(1)+'px,'+q.y.toFixed(1)+'px)';}
+function marca(){var w=casa.est.modo==='paso',ver=!casa.est.techos&&!E.brisa&&!w&&!casa.volando()&&casa.uni.uTe.value>.6,W=host.clientWidth,H=host.clientHeight,puestos=[],s=casa.corrido();
+  et.forEach(function(e){var a=e[1],q=ver?casa.proyecta((a[1]+a[2])/2,a[0]==='Corredor'?3.2:2.2,(a[3]+a[4])/2-(corre9(a)?s:0)):null,d=e[0],ok=q&&q.ve;
+    if(ok){d.hidden=false;var an=d.offsetWidth||100;ok=!puestos.some(function(b){return Math.abs(b[0]-q.x)<(b[2]+an)/2+4&&Math.abs(b[1]-q.y)<50;})&&q.x>an/2+4&&q.x<W-an/2-4;}
+    d.hidden=!ok;if(ok){puestos.push([q.x,q.y,d.offsetWidth]);pon3(d,q);}});
+  var x,p,a;if(w){x=casa.pas.x;p=casa.pas.p;a=casa.pas.a;}else{var c=casa.cam.position;x=c.x+17.5;p=c.z+6.5;a=Math.atan2(casa.orb.p-p,casa.orb.x-x)*57.296;x=Math.max(-.2,Math.min(35.2,x));p=Math.max(0,Math.min(13,p));}
+  $('mb-dot').setAttribute('transform','translate('+x.toFixed(2)+','+p.toFixed(2)+') rotate('+a.toFixed(1)+')');
+  /* hasta tres puertas cercanas y a la vista */
+  var L=[];if(w&&!paseo&&!casa.volando()&&casa.enVia()<.8){var mb=$('miniB'),r=mb?mb.parentNode.getBoundingClientRect():null,h0=host.getBoundingClientRect();
+    PU.forEach(function(q){var pp=q[1]-(q[5]?s:0),D=Math.hypot(q[0]-x,pp-p);if(D<1.1||D>9)return;var l=(q[2]==='x'?x<q[0]:p<pp)?q[4]:q[3],v=casa.proyecta(q[0],2.05,pp);if(!v.ve||!casa.alcanza(q[0],pp))return;
+      if(r&&v.x>r.left-h0.left-70&&v.y<r.bottom-h0.top+30)return;if(v.x>W-190&&v.y>H-140)return;L.push({d:D,v:v,q:[l[0],l[1],l[2]-(q[5]?s:0)]});});
+    L.sort(function(a,b){return a.d-b.d;});}
+  var u=[];pt.forEach(function(o){var e=null;while(L.length&&!e){var z=L.shift(),an=z.q[0].length*8.4+48;if(z.v.x>an/2+8&&z.v.x<W-an/2-8&&z.v.y>60&&z.v.y<H-40&&!u.some(function(b){return Math.abs(b[0]-z.v.x)<(b[2]+an)/2+8&&Math.abs(b[1]-z.v.y)<52;})){e=z;u.push([z.v.x,z.v.y,an]);}}
+    o.b.hidden=!e;o.q=e&&e.q;if(e){var sp=o.b.firstChild;if(sp.textContent!==e.q[0])sp.textContent=e.q[0];pon3(o.b,e.v);}});
+  if(w){var i=cual(x,p),t=nombre(i);if(donde!==t){donde=t;$('donde').innerHTML='Está en: <b>'+t+'</b>';if(!casa.volando()||1)rotula(i,t);}}}
+var donde='',tCua=0;
+/* el nombre del cuarto aparece unos segundos al entrar */
+function rotula(i,t){var c=$('cuarto'),m=i>0?casa.medidas()[CLAVE[i]]:null,g=function(v){return (Math.round(v*10)/10).toFixed(1);};c.firstChild.textContent=t;c.lastChild.textContent=(m?g(Math.max(m[0],m[1]))+' × '+g(Math.min(m[0],m[1]))+' m':'')+(i>0&&AMB[i][5]&&!(casa.corrido()&&i===5)?(m?' · ':'')+AMB[i][5]+' m²':'');
+  c.classList.add('va');clearTimeout(tCua);tCua=setTimeout(function(){c.classList.remove('va');},4200);}
+function modo(){var w=casa.est.modo==='paso';caja.classList.toggle('camina',w);$('mandos-p').hidden=!w||!!paseo;$('mandos-o').hidden=w;$('caminar').textContent=w&&!paseo?'Salir de la casa':'Caminar por dentro';$('caminar').classList.toggle('pri',!paseo);$('guiado').classList.toggle('pri',!!paseo);if(!w){donde='';$('donde').textContent='Toque el plano para pararse ahí.';$('cuarto').classList.remove('va');$('pista').hidden=true;casa.senala(null);casa.canvas.classList.remove('irse');}leeVis();}
+function leeVis(){var w=casa.est.modo==='paso';$('l-vis').textContent=paseo?'El paseo avanza solo. Puede arrastrar para mirar alrededor, o tocar el piso para seguir por su cuenta.':w?'Toque el piso y camina hasta ahí. Arrastre para mirar. También sirven las flechas del teclado y las de la pantalla.':'Adentro se camina tocando el piso. Las puertas llevan el nombre del cuarto al que dan.';}
+var vioPista=false,tPista=0;
+function pista(){if(vioPista||paseo)return;vioPista=true;var p=$('pista');p.textContent='Toque el piso para caminar hasta ahí. Arrastre para mirar.';p.hidden=false;clearTimeout(tPista);tPista=setTimeout(function(){p.hidden=true;},9000);}
+function entra(x,p,a){E.modo='paso';E.pas={x:x,p:p,a:a===undefined?E.pas.a:a};if(!E.techos&&!E.brisa)ponTechos(true);if(host===hostB){casa.parate(x,p,a,quieto?0:2.3);modo();pista();}lee();}
+/* a pie si queda cerca; si no, volando por encima */
+function anda(x,p,a){finPaseo();if(casa.est.modo!=='paso')return entra(x,p,a);$('pista').hidden=true;var c=casa.cerca(x,p),L=casa.ruta(casa.pas.x,casa.pas.p,c[0],c[1]),l=0;if(L)for(var i=1;i<L.length;i++)l+=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);if(!L||l>16)entra(x,p,a);else casa.ve(x,p,{a:a,v:l>7?2.4:1.8});}
+function mira(o){finPaseo();E.modo='orbita';E.orb=o;if(host===hostB){casa.orbita(o,quieto?0:casa.est.modo==='paso'?2.1:1.5);modo();}}
+
+/* ---------- paseo guiado: camina solo de parada en parada ---------- */
+var PAS=[['La calle',-4.7,4.1,0,'De este lado solo se ven el muro y el portón. La casa mira hacia adentro.'],
+  ['Vestíbulo',7.5,4.1,0,'Un cuarto fresco y en penumbra. Las puertas del fondo quedan justo en el eje de la piscina.'],
+  ['Patio y piscina',11.75,4.1,2,'De golpe, la luz. La piscina mide 3 × 10 m y ocupa el centro de la casa.'],
+  ['Corredor',12.7,7.35,3,'Seis columnas sostienen el techo que une los cuartos con la sala. Aquí no moja la lluvia.',1],
+  ['Dormitorio principal',21.1,10.75,-128,'La puerta da al corredor y a la piscina. A la derecha, el paso al baño y vestidor.',1],
+  ['Sala-comedor',30.5,3.9,176,'El espacio más alto. Con las puertas recogidas, la sala y la piscina son un solo lugar.'],
+  ['Cocina',30.6,11,203,'Una barra de 3 m la separa de la sala y deja un paso de 1 m. También tiene salida propia al huerto.',0,[26.5,8.8]],
+  ['Huerto',32.75,10.5,-94,'Frutales y plátanos al fondo del lote, con la cisterna y una ducha para volver de la playa.']];
+var paseo=null;
+function guiado(){if(E.brisa)$('brisa').onclick();if(!E.techos)ponTechos(true);if(E.modo!=='paso')E.modo='paso';$('pista').hidden=true;paseo={i:-1,t:0,ya:false};modo();sigP();}
+function sigP(){if(!paseo)return;var n=++paseo.i,q=PAS[n];if(!q){finPaseo();vioPista=false;pista();return;}var s=q[5]?casa.corrido():0,prisa=n>1&&!paseo.ya;paseo.ya=false;paseo.t=0;
+  $('paseo').hidden=false;$('ps-n').textContent=q[0];$('ps-t').textContent=q[4];$('ps-c').textContent=(n+1)+' de '+PAS.length;$('ps-sig').textContent=n===PAS.length-1?'Seguir por mi cuenta':'Siguiente';$('paseo').firstChild.style.transform='scaleX(0)';
+  var al=function(){if(paseo&&paseo.i===n)paseo.ya=true;},en=n>0&&casa.est.modo==='paso'&&!casa.volando();
+  if(!en||!casa.ve(q[1],q[2]-s,{a:q[3],v:prisa?6.5:2.1,callado:true,al:al,por:q[6]}))casa.parate(q[1],q[2]-s,q[3],quieto?0:2.4,al);modo();}
+function pasaPaseo(dt){if(!paseo||!paseo.ya||quieto)return;var d=2.6+PAS[paseo.i][4].length*.042;paseo.t+=dt;$('paseo').firstChild.style.transform='scaleX('+Math.min(1,paseo.t/d).toFixed(3)+')';if(paseo.t>d&&paseo.i<PAS.length-1)sigP();}
+function finPaseo(){if(!paseo)return;paseo=null;casa.para();$('paseo').hidden=true;modo();}
+
+/* ---------- el día completo en unos segundos ---------- */
+var dia=null;
+function corre(v){if(!!dia===v)return;dia=v?{h:E.hora>=19.7?5.5:E.hora,l:0}:null;casa.est.corre=v;pon('corre',v);$('corre').textContent=v?'Detener':'Ver pasar el día';if(!v){casa.luz({hora:E.hora});lee();}}
+function pasaDia(dt){if(!dia)return;var h=dia.h,v=h<7||h>16.6?1.05:1.7;dia.h=Math.min(20,h+dt*v);E.hora=Math.round(dia.h*60)/60;casa.luz({hora:dia.h});$('hora').value=dia.h;dia.l+=dt;if(dia.l>.3){dia.l=0;lee();}if(dia.h>=20)corre(false);}
+function baja(){caja.parentNode.scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'});}
+
+/* ---------- textos que explican lo que se ve ---------- */
+function hh(h){var m=Math.round(h*60),H=Math.floor(m/60),k=H%12||12;return k+':'+('0'+m%60).slice(-2)+(H<12?' a. m.':' p. m.');}
+function pct(v){return Math.round(v*100)+' %';}
+var tabla=[],clave='';
+function barras(){if(casa.cambiando())return;var k=[E.dia,E.frente,casa.est.op.callejon,casa.est.op.terraza].join();if(k===clave)return;clave=k;var L=[];for(var h=5.5;h<=20.01;h+=.5)L.push([E.dia,h,E.frente]);tabla=casa.solTabla(L).map(function(v,i){return [L[i][1],v];});
+  $('barras').innerHTML=tabla.map(function(b){return '<i style="height:'+Math.round(b[1]*100)+'%"></i>';}).join('');}
+function plena(){var m=null,a=null;tabla.forEach(function(q){if(q[1]>=.5){if(!a)a=[q[0],q[0]];a[1]=q[0];if(!m||a[1]-a[0]>m[1]-m[0])m=a;}else a=null;});return m;}
+function frase(){var p=plena();return p?'La mitad de la piscina o más recibe sol de '+hh(p[0])+' a '+hh(p[1]):'Ese día la piscina nunca recibe sol en más de la mitad.';}
+var VIENTO={0:'Con el frente al norte, la brisa entra por el huerto, cruza la sala y barre el patio hasta la calle. Es la mejor orientación para refrescar la casa.',90:'Con el frente al este, la brisa llega de costado, por el lado de la pérgola. Pasa sobre el muro y solo una parte baja al patio.',180:'Con el frente al sur, la brisa entra por la calle. Tiene que pasar por el portón y el vestíbulo, así que llega con menos fuerza.',270:'Con el frente al oeste, la brisa llega por el lado de los dormitorios. El techo la desvía por encima del patio.'};
+var RUM={0:'norte',90:'este',180:'sur',270:'oeste'};
+function lee(){if(!casa)return;barras();
+  var s=casa.sol(E.dia,E.hora),v=casa.solPiscina(E.dia,E.hora,E.frente),t='<b>'+hh(E.hora)+'</b>, '+DIAS[E.dia]+'. ';
+  t+=s.alt<=0?(E.hora<12?'Todavía no sale el sol. ':'Ya se puso el sol: se encienden los faroles y la piscina. '):v>.005?'El sol le da al <b>'+pct(v)+'</b> de la piscina. ':'La piscina está toda en sombra. ';
+  $('l-sol').innerHTML=t+frase()+(E.frente?' Frente al '+RUM[E.frente]+'.':'');$('hora').setAttribute('aria-valuetext',hh(E.hora));
+  var n=E.nivel;t=n===0?'La calle está seca. Suba el agua y vea hasta dónde aguanta el podio de 60 cm.':n<60?'La calle tiene <b>'+n+' cm</b> de agua. El piso de la casa sigue <b>'+(60-n)+' cm</b> arriba: adentro está seco.':n===60?'<b>60 cm</b>: el agua llega justo al piso de la casa.':'Con <b>'+n+' cm</b> el agua entra: hay <b>'+(n-60)+' cm</b> sobre el piso. El podio ya no alcanza.';
+  if(E.lluvia)t+=' Los techos escurren hacia el patio, que lleva la lluvia a la cisterna.';$('l-agu').innerHTML=t;$('nivel').setAttribute('aria-valuetext',n+' centímetros');
+  $('l-air').textContent=(E.brisa?'Las cintas marcan por dónde pasa; sin techos se ven mejor. ':'Prenda la brisa para ver por dónde pasa. ')+VIENTO[E.frente];
+  t=[];if(E.callejon)t.push('Con los cuartos a 90 cm del muro, cada uno gana ventanas al callejón. El patio baja de 4.6 a 3.7 m; en el modelo la piscina se corre 45 cm hacia la pérgola para caber y deja de estar centrada con la puerta.');
+  if(E.terraza)t.push('La terraza mide unos 28 m², se sube desde el huerto y queda a 4.4 m sobre la calle: más brisa, y refugio si sube el agua.');
+  if(E.frente)t.push('Con el frente al '+RUM[E.frente]+' cambian el sol y la brisa. '+frase());
+  $('l-dec').textContent=t.length?t.join(' '):'Active un cambio y compare. Puede caminar por dentro con cada uno.';}
+var techoAntes=false;
+function ponTechos(v){E.techos=v;pon('techos',!v);if(host===hostB)casa.techos(v);$('techos').textContent=v?'Quitar techos':'Poner techos';}
+function pon(id,v){$(id).setAttribute('aria-pressed',v);}
+function grupo(sel,attr,v){todos(sel).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute(attr)===String(v));});}
+function ficha(k){todos('.fichas button').forEach(function(b){var y=b.id==='t-'+k;b.setAttribute('aria-selected',y);b.tabIndex=y?0:-1;$(b.getAttribute('aria-controls')).hidden=!y;});}
+function frente(f){E.frente=f;if(host===hostB)casa.luz({frente:f});grupo('#frentes button','data-f',f);lee();}
+function cambia(k,v){E[k]=v;pon(k,v);if(host===hostB)opciones(E.callejon,E.terraza,false,lee);lee();}
+
+/* ---------- mandos ---------- */
+function mandos(){
+  var c=casa.canvas,dedos={},ini=null,toque=null,vx=0,vy=0,tm=0,apu=0;
+  function en(e){var r=c.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+  c.addEventListener('pointerdown',function(e){dedos[e.pointerId]=[e.clientX,e.clientY];ini=null;vx=vy=0;toque=Object.keys(dedos).length===1?{x:e.clientX,y:e.clientY,t:performance.now()}:null;try{c.setPointerCapture(e.pointerId);}catch(_){}});
+  c.addEventListener('pointermove',function(e){var d=dedos[e.pointerId];
+    if(!d){if(e.pointerType==='mouse'&&host===hostB&&casa.est.modo==='paso'&&!casa.volando()&&!apu){var q=en(e);apu=requestAnimationFrame(function(){apu=0;if(!casa)return;var s=casa.apunta(q[0],q[1]);casa.senala(s);c.classList.toggle('irse',!!(s&&s.suelo));});}return;}
+    var k=Object.keys(dedos),dx=e.clientX-d[0],dy=e.clientY-d[1],t=performance.now(),dt=Math.max(4,t-tm);tm=t;dedos[e.pointerId]=[e.clientX,e.clientY];
+    if(toque&&Math.hypot(e.clientX-toque.x,e.clientY-toque.y)>7)toque=null;
+    if(host===hostA){giro+=dx*.25;return;}
+    if(casa.volando())return;
+    if(k.length===2){var a=dedos[k[0]],b=dedos[k[1]],L=Math.hypot(a[0]-b[0],a[1]-b[1]);if(ini)zoom(ini/L);ini=L;return;}
+    if(toque)return;
+    vx=vx*.6+dx/dt*.4;vy=vy*.6+dy/dt*.4;var w=casa.est.modo==='paso';if(w){casa.mirando();if(paseo)paseo.t=Math.min(paseo.t,1);casa.senala(null);}
+    casa.gira(w?-dx*.2:dx*.3,w?dy*.17:-dy*.22);});
+  c.addEventListener('pointerup',function(e){if(toque&&performance.now()-toque.t<450&&host===hostB&&casa.est.modo==='paso'&&!casa.volando()){var q=en(e),s=casa.apunta(q[0],q[1]);if(s){casa.senala(null);$('pista').hidden=true;if(paseo)finPaseo();casa.ve(s.x,s.p,{});}}
+    /* al soltar, la vista sigue un poco y se detiene */
+    else if(!toque&&host===hostB&&dedos[e.pointerId]&&performance.now()-tm<60&&!quieto){var w=casa.est.modo==='paso',m=function(v){return Math.max(-1.6,Math.min(1.6,v))*70;};casa.gira(w?-m(vx)*.2:m(vx)*.3,w?m(vy)*.1:-m(vy)*.15);}toque=null;});
+  c.addEventListener('pointerleave',function(){casa&&casa.senala(null);});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){c.addEventListener(n,function(e){delete dedos[e.pointerId];ini=null;});});
+  c.addEventListener('wheel',function(e){if(!e.ctrlKey||host!==hostB)return;e.preventDefault();zoom(1+e.deltaY*.01);},{passive:false});
+  function zoom(k){if(casa.est.modo==='orbita')casa.acerca(k);}
+  $('mas').onclick=function(){zoom(.8);};$('menos').onclick=function(){zoom(1.25);};$('gira').onclick=function(){var o=Object.assign({},casa.orb);o.az+=60;if(o.pol<5)o.pol=45;mira(o);};
+  /* caminar: botones que se mantienen apretados y flechas del teclado; un toque corto da al menos un paso */
+  var desde={},fin={};
+  function aprieta(k){finPaseo();$('pista').hidden=true;clearTimeout(fin[k]);if(!casa.tec[k])desde[k]=performance.now();casa.tec[k]=1;}
+  function suelta(k){if(!casa.tec[k])return;clearTimeout(fin[k]);fin[k]=setTimeout(function(){if(casa)casa.tec[k]=0;},Math.max(0,280-(performance.now()-desde[k])));}
+  todos('[data-tec]').forEach(function(b){var k=b.getAttribute('data-tec'),on=function(e){e.preventDefault();aprieta(k);},no=function(){suelta(k);};
+    b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(function(n){b.addEventListener(n,no);});b.addEventListener('contextmenu',function(e){e.preventDefault();});
+    b.addEventListener('click',function(e){if(e.detail===0){aprieta(k);no();}});});
+  var T={ArrowUp:'ad',ArrowDown:'at',ArrowLeft:'iz',ArrowRight:'de',w:'ad',s:'at',a:'iz',d:'de'};
+  c.addEventListener('keydown',function(e){var k=T[e.key];if(!k||host!==hostB||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();if(casa.est.modo==='paso')aprieta(k);else casa.gira(k==='iz'?9:k==='de'?-9:0,k==='ad'?-5:k==='at'?5:0);});
+  c.addEventListener('keyup',function(e){var k=T[e.key];if(k)suelta(k);});c.addEventListener('blur',function(){casa.tec.ad=casa.tec.at=casa.tec.iz=casa.tec.de=0;});
+  $('salir').onclick=function(){mira(vista('aerea'));};
+  $('caminar').onclick=function(){if(paseo)finPaseo();else if(casa.est.modo==='paso')mira(vista('aerea'));else entra(8.2,4.1,0);};
+  $('guiado').onclick=guiado;$('ps-sig').onclick=sigP;$('ps-fin').onclick=finPaseo;$('corre').onclick=function(){corre(!dia);};
+  todos('[data-vista]').forEach(function(b){b.onclick=function(){mira(vista(b.getAttribute('data-vista')));};});
+  $('techos').onclick=function(){techoAntes=false;ponTechos(!E.techos);};
+  $('hora').oninput=function(){var v=+this.value;corre(false);E.hora=v;this.value=v;casa.luz({hora:E.hora});lee();};
+  todos('#dias [data-dia]').forEach(function(b){b.onclick=function(){E.dia=+b.getAttribute('data-dia');casa.luz({dia:E.dia});grupo('#dias [data-dia]','data-dia',E.dia);lee();};});
+  $('nivel').oninput=function(){E.nivel=+this.value;casa.nivel(E.nivel/100);lee();};
+  $('lluvia').onclick=function(){E.lluvia=!E.lluvia;pon('lluvia',E.lluvia);casa.lluvia(E.lluvia);lee();};
+  $('brisa').onclick=function(){E.brisa=!E.brisa;if(E.brisa){techoAntes=E.techos;ponTechos(false);}else if(techoAntes)ponTechos(true);pon('brisa',E.brisa);$('brisa').textContent=E.brisa?'Apagar la brisa':'Mostrar la brisa del mar';casa.brisa(E.brisa);lee();};
+  ['callejon','terraza'].forEach(function(k){$(k).onclick=function(){cambia(k,!E[k]);};});
+  todos('#frentes button').forEach(function(b){b.onclick=function(){frente(+b.getAttribute('data-f'));};});
+  todos('.fichas button').forEach(function(b,i,l){b.onclick=function(){ficha(b.id.slice(2));if(b.id==='t-sol'||b.id==='t-air')lee();};
+    b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();var o=l[(i+d+l.length)%l.length];o.click();o.focus();}};});
+  /* saltos desde el resto de la página */
+  todos('[data-paso]').forEach(function(b){b.onclick=function(){finPaseo();var q=b.getAttribute('data-paso').split(',').map(Number);ficha('vis');entra(q[0],q[1],q[2]);baja();};});
+  todos('[data-dec]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-dec');ficha('dec');if(k==='frente')mira(vista('aerea'));else{cambia(k,true);mira(k==='terraza'?{x:26,h:2,p:8,az:52,pol:52,r:24}:{x:18,h:1,p:8.5,az:78,pol:46,r:26});}baja();};});
+  function toca(svg){svg.addEventListener('click',function(e){var m=svg.getScreenCTM();if(!m)return;var q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());if(q.x<-.5||q.x>35||q.y<0||q.y>13)return;anda(Math.max(-1,q.x),q.y);if(svg.id==='plan'){ficha('vis');baja();}});}
+  toca($('miniB'));toca($('plan'));}
+
+window.addEventListener('scroll',revisa,{passive:true});window.addEventListener('resize',revisa);
+if(document.readyState==='complete')setTimeout(pide,300);else window.addEventListener('load',function(){setTimeout(pide,300);});
+revisa();
+window.__domus={casa:function(){return casa;},E:E,avance:avance};
+})();
+</script>
+</body></html>

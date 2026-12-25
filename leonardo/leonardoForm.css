@@ -15,217 +15,99 @@ body.leo-page {
   overflow-y: visible;
 }
 
-/* Booking modal for the Leonardo home. Hand-written and safe to edit: leonardo.css is
-   generated from the standalone preview and gets overwritten, this one does not.
-   Scoped under .leo like the rest of the page. */
+/* Booking form: one more sheet of the workbook. A row turns green when it is filled in right.
+   Hand-written and safe to edit: leonardo.css is generated from the standalone preview and gets
+   overwritten, this one does not. Scoped under .leo like the rest of the page. */
 
 .leo .bk {
   /* Tailwind's preflight zeroes margin on every element, which kills the UA `margin: auto`
      that centres a native <dialog>. Put it back explicitly. */
   margin: auto;
-  width: min(680px, calc(100vw - 32px));
-  max-height: min(88dvh, 900px);
+  width: min(720px, calc(100vw - 24px));
+  max-height: min(92dvh, 900px);
   padding: 0;
-  border: 1px solid var(--rule);
-  border-radius: 22px;
-  background: var(--card);
-  color: var(--bone);
+  border: 0;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 40px 110px -20px #000;
   overflow: auto;
   overscroll-behavior: contain;
+  --bk-n: 40px;
 }
+.leo .bk[open] { animation: bkIn 0.4s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@keyframes bkIn { from { opacity: 0; transform: translateY(18px) rotate(-0.6deg); } }
 
-.leo .bk::backdrop {
-  background: rgba(0, 0, 0, 0.74);
-  backdrop-filter: blur(3px);
-}
+.leo .bk::backdrop { background: rgba(0, 0, 0, 0.78); }
 
-body.leo-modal-open {
-  overflow: hidden;
-}
+body.leo-modal-open { overflow: hidden; }
 
-.leo .bk-form,
-.leo .bk-done {
-  padding: clamp(26px, 4vw, 40px);
-}
+/* window bar */
+.leo .bk-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 4px 0 14px; background: #e4e2da; font-size: 13px; }
+.leo .bk-bar i { width: 10px; height: 10px; border-radius: 9px; background: #ff5f57; }
+.leo .bk-bar i + i { background: #febc2e; }
+.leo .bk-bar i + i + i { background: #28c840; }
+.leo .bk-bar b { flex: 1; text-align: center; font-weight: 600; }
+.leo .bk-x { width: 44px; height: 44px; border-radius: 6px; color: #3c4541; font-size: 15px; line-height: 1; }
+.leo .bk-x:hover { background: rgba(18, 22, 20, 0.1); }
 
-.leo .bk-mago {
-  display: block;
-  width: 102px;
-  height: auto;
-  margin: 0 0 16px;
-  animation: bkMagoIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
-}
+.leo .bk-top { padding: 26px 28px 22px; }
+.leo .bk-title { margin: 0 0 8px; font-family: var(--f-disp); font-weight: 900; font-variation-settings: 'wdth' 87; font-size: clamp(27px, 4vw, 38px); line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase; text-wrap: balance; }
+.leo .bk-lede { margin: 0; max-width: 54ch; color: #48524d; font-size: 15.5px; line-height: 1.5; }
 
+/* rows */
+.leo .bk-grid { counter-reset: row; border-top: 1px solid var(--gl); }
+.leo .bk-f { counter-increment: row; position: relative; display: grid; grid-template-columns: var(--bk-n) minmax(0, 190px) minmax(0, 1fr); min-height: 50px; border-bottom: 1px solid var(--gl); }
+.leo .bk-f::before { content: counter(row); display: grid; place-items: center; background: #ecebe4; color: #66655c; font-size: 12px; font-variant-numeric: tabular-nums; transition: background 0.25s ease, color 0.25s ease; }
+.leo .bk-f[data-ok]::before { content: '✓'; background: #d9f3e4; color: #145c39; font-size: 16px; font-weight: 700; }
+.leo .bk-f > span { display: flex; align-items: center; gap: 4px; padding: 0 14px; font-size: 14.5px; font-weight: 600; }
+.leo .bk-f > span i { font-style: normal; color: #b3262c; }
+.leo .bk-f :is(input, select, textarea) { width: 100%; min-height: 50px; padding: 13px 14px; border: 0; border-left: 1px solid var(--gl); border-radius: 0; background: #fdfcf9; color: var(--ink); font-family: var(--f-ui); font-size: 16px; line-height: 1.45; }
+.leo .bk-f:has(.bk-err)::before { grid-row: 1 / span 2; }
+.leo .bk-f select { padding-left: 10px; cursor: pointer; }
+.leo .bk-f textarea { display: block; resize: vertical; min-height: 104px; }
+.leo .bk-f--tall > span { align-items: flex-start; padding-top: 15px; }
+.leo .bk-f :is(input, textarea)::placeholder { color: #6b726e; opacity: 1; }
+/* the green selection of a spreadsheet, with its fill handle */
+.leo .bk-f :is(input, select, textarea):focus { outline: 2px solid var(--xl); outline-offset: -1px; background: #fff; box-shadow: none; }
+.leo .bk-f:focus-within::after { content: ''; position: absolute; right: -1px; bottom: -4px; width: 8px; height: 8px; background: var(--xl); border: 1px solid #fff; pointer-events: none; }
+.leo .bk-f input[aria-invalid='true'] { background: #fde2e1; }
+.leo .bk-err { grid-column: 3; padding: 0 14px 10px; border-left: 1px solid var(--gl); background: #fde2e1; font-style: normal; font-size: 13.5px; font-weight: 600; color: #a81f25; }
+
+.leo .bk-fail { margin: 20px 28px 0; padding: 13px 15px; background: #fde2e1; font-size: 15px; color: #7c171c; }
+.leo .bk-fail a { color: inherit; font-weight: 700; text-decoration: underline; }
+
+.leo .bk-act { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 22px 28px 28px; }
+.leo .bk .pill--fill { background: var(--xl); color: #fff; }
+.leo .bk .pill--fill:hover { background: #17623d; }
+.leo .bk .pill--ghost { color: var(--ink); box-shadow: inset 0 0 0 1px #8b918d; }
+.leo .bk .pill:focus-visible, .leo .bk a:focus-visible, .leo .bk-x:focus-visible { outline: 2px solid var(--xl); outline-offset: 2px; }
+.leo .bk-x:focus-visible { outline-offset: -4px; }
+.leo .bk-act .pill[disabled] { opacity: 0.65; cursor: progress; }
+.leo .bk-alt { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: #3c4541; text-decoration: underline; text-underline-offset: 4px; }
+.leo .bk-alt:hover { color: var(--ink); }
+
+/* sent */
+.leo .bk-done { padding: 30px 28px 6px; }
+.leo .bk-done .bk-lede { margin-bottom: 4px; }
+.leo .bk-done .bk-act { padding-inline: 0; }
+.leo .bk-mago { display: block; width: 102px; height: auto; margin: 0 0 16px; animation: bkMagoIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
 @keyframes bkMagoIn {
   from { opacity: 0; transform: translateY(10px) scale(0.9); }
   to { opacity: 1; transform: none; }
 }
 
-.leo .bk-x {
-  position: sticky;
-  top: 0;
-  float: right;
-  z-index: 2;
-  width: 40px;
-  height: 40px;
-  margin: 10px 10px 0 0;
-  border-radius: 999px;
-  color: var(--ash);
-  font-size: 13px;
-  line-height: 1;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.leo .bk-x:hover {
-  background: var(--card-hi);
-  color: var(--bone);
-}
-
-.leo .bk-eyebrow {
-  margin: 0 0 10px;
-  font-family: var(--f-mono);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--mint);
-}
-
-.leo .bk-title {
-  margin: 0 0 10px;
-  font-family: var(--f-disp);
-  font-weight: 900;
-  font-variation-settings: 'wdth' 87;
-  font-size: clamp(26px, 4vw, 38px);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-
-.leo .bk-lede {
-  margin: 0 0 26px;
-  max-width: 48ch;
-  color: var(--ash);
-  font-size: 14.5px;
-  line-height: 1.5;
-}
-
-.leo .bk-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
 @media (max-width: 620px) {
-  .leo .bk-grid {
-    grid-template-columns: 1fr;
-  }
+  .leo .bk { --bk-n: 32px; }
+  .leo .bk-top { padding: 20px 18px 18px; }
+  .leo .bk-f { grid-template-columns: var(--bk-n) minmax(0, 1fr); }
+  .leo .bk-f.bk-f::before { grid-row: 1 / span 3; }
+  .leo .bk-f > span { padding: 9px 14px 0; border-left: 1px solid var(--gl); background: #fdfcf9; font-size: 13.5px; }
+  .leo .bk-f :is(input, select, textarea) { grid-column: 2; min-height: 44px; padding: 8px 14px 12px; }
+  .leo .bk-f select { padding-left: 10px; }
+  .leo .bk-err { grid-column: 2; }
+  .leo .bk-act { padding: 18px; }
+  .leo .bk-act .pill--fill { width: 100%; justify-content: center; }
+  .leo .bk-done { padding: 22px 18px 0; }
 }
-
-.leo .bk-f {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 0;
-}
-
-.leo .bk-f--wide {
-  grid-column: 1 / -1;
-}
-
-.leo .bk-f > span {
-  font-family: var(--f-mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ash);
-}
-
-.leo .bk-f > span i {
-  font-style: normal;
-  color: var(--mint);
-}
-
-.leo .bk-f input,
-.leo .bk-f select,
-.leo .bk-f textarea {
-  width: 100%;
-  padding: 13px 14px;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  background: var(--obsidian);
-  color: var(--bone);
-  font-family: var(--f-ui);
-  font-size: 15px;
-  line-height: 1.4;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.leo .bk-f textarea {
-  resize: vertical;
-  min-height: 84px;
-}
-
-.leo .bk-f input:focus-visible,
-.leo .bk-f select:focus-visible,
-.leo .bk-f textarea:focus-visible {
-  outline: none;
-  border-color: var(--mint);
-  box-shadow: 0 0 0 3px rgba(99, 230, 190, 0.16);
-}
-
-.leo .bk-f input[aria-invalid='true'] {
-  border-color: var(--pink);
-}
-
-.leo .bk-f input::placeholder,
-.leo .bk-f textarea::placeholder {
-  color: var(--mute);
-}
-
-.leo .bk-err {
-  font-family: var(--f-mono);
-  font-size: 10.5px;
-  font-style: normal;
-  letter-spacing: 0.06em;
-  color: var(--pink);
-}
-
-.leo .bk-fail {
-  margin: 20px 0 0;
-  padding: 13px 15px;
-  border: 1px solid rgba(255, 51, 134, 0.35);
-  border-radius: 12px;
-  background: rgba(255, 51, 134, 0.08);
-  font-size: 14px;
-  color: var(--bone);
-}
-
-.leo .bk-fail a {
-  color: var(--mint);
-  text-decoration: underline;
-}
-
-.leo .bk-act {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  align-items: center;
-  margin-top: 26px;
-}
-
-.leo .bk-act .pill[disabled] {
-  opacity: 0.6;
-  cursor: progress;
-}
-
-.leo .bk-alt {
-  font-size: 13.5px;
-  color: var(--ash);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.leo .bk-alt:hover {
-  color: var(--bone);
-}
+@media (prefers-reduced-motion: reduce) { .leo .bk[open], .leo .bk-mago { animation: none; } }

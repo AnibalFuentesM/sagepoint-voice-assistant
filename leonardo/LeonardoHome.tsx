@@ -255,6 +255,7 @@ export default function LeonardoHome() {
             lang={lang}
             items={[
               { href: servicesPath, label: t('Servicios') },
+              { href: localizedPath('/web/', lang), label: t('Páginas web') },
               { href: '#casos', label: t('Casos') },
               { href: portfolioPath, label: t('Portafolio') },
               { href: '#sistema', label: t('Cómo funciona') },

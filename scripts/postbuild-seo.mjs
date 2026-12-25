@@ -19,9 +19,20 @@ const paired = path => {
   return [{ lang: getLang(path), path }];
 };
 organization.image = `${site}/og-en.png`;
-const SHARE_ALT = {
+// What a pasted link shows: each section has its own picture, taken from its page. The home uses og-en/og-es.
+const SHARE = [
+  [/\/portfolio\/$/, 'portfolio', { en: 'Sagepoint portfolio: client projects taped on a wall', es: 'Portafolio de Sagepoint: proyectos de clientes pegados en la pared' }],
+  [/^\/(en\/)?web\/$/, 'web', { en: 'Sagepoint websites: from a sketch to a site that brings customers', es: 'Páginas web de Sagepoint: del boceto a un sitio que trae clientes' }],
+  [/\/(servicios|services)\//, 'services', { en: 'Sagepoint services: a Monday to-do list crossing itself out', es: 'Servicios de Sagepoint: la lista del lunes que se tacha sola' }],
+  [/\/(guias|guides)\//, 'guide', { en: 'Two dashboards that look the same and the files behind each one', es: 'Dos dashboards que se ven iguales y los archivos que hay detrás de cada uno' }],
+];
+const HOME_ALT = {
   en: 'Sagepoint: your sales, margin and cash in one live dashboard',
   es: 'Sagepoint: tus ventas, margen y cobros en un solo dashboard',
+};
+const share = (path, language) => {
+  const own = SHARE.find(([test]) => test.test(path));
+  return { image: `${site}/og-${own ? `${own[1]}-` : ''}${language}.${own ? 'jpg' : 'png'}`, alt: (own ? own[2] : HOME_ALT)[language] };
 };
 // Founder as a Person, so the organization has a named expert behind it (E-E-A-T).
 organization.founder = { '@type': 'Person', '@id': `${site}/#founder`, name: 'Anibal Fuentes', jobTitle: 'Founder, senior data analyst', image: `${site}/assets/img/anibal.jpg`, worksFor: { '@id': `${site}/#organization` }, knowsLanguage: ['es', 'en'], address: { '@type': 'PostalAddress', addressLocality: 'Guatemala City', addressCountry: 'GT' } };
@@ -102,8 +113,8 @@ try {
       ['property', 'og:locale', language === 'en' ? 'en_US' : 'es_GT'],
       ['property', 'og:locale:alternate', language === 'en' ? 'es_GT' : 'en_US'],
       ['name', 'twitter:title', meta.title], ['name', 'twitter:description', meta.description],
-      ['property', 'og:image', `${site}/og-${language}.png`], ['name', 'twitter:image', `${site}/og-${language}.png`],
-      ['property', 'og:image:alt', SHARE_ALT[language]], ['name', 'twitter:image:alt', SHARE_ALT[language]],
+      ['property', 'og:image', share(path, language).image], ['name', 'twitter:image', share(path, language).image],
+      ['property', 'og:image:alt', share(path, language).alt], ['name', 'twitter:image:alt', share(path, language).alt],
     ]) html = html.replace(new RegExp(`<meta\\s+${attr}="${key}"[\\s\\S]*?\\/>`), `<meta ${attr}="${key}" content="${escape(value)}" />`);
     const alternates = paired(path).map(item => `<link rel="alternate" hreflang="${item.lang}" href="${site}${item.path}" />`).join('\n');
     const head = `<link rel="canonical" href="${url}" />\n${alternates}\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>\n<noscript><style>.leo [data-rv],#root [style*="opacity:0"]{opacity:1!important;transform:none!important}</style></noscript>`;
