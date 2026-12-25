@@ -11,7 +11,7 @@ const COPY = {
     title: 'Ventas del mes',
     kpis: [['Ventas', 'Q124,500'], ['Margen', '42.5%']],
     ask: '¿cuál cuesta más?',
-    answer: 'el costo está aquí',
+    answer: 'este cuesta menos',
     tabs: ['La pantalla', 'Lo que hay detrás'],
     group: 'Comparar los dos dashboards',
     sample: 'Datos de ejemplo',
@@ -28,7 +28,7 @@ const COPY = {
     title: 'Sales this month',
     kpis: [['Sales', '$124,500'], ['Margin', '42.5%']],
     ask: 'which one costs more?',
-    answer: 'the cost is in here',
+    answer: 'this one costs less',
     tabs: ['The screen', 'What is behind it'],
     group: 'Compare the two dashboards',
     sample: 'Sample data',
@@ -121,7 +121,7 @@ export default function BehindScreen({ lang }: { lang: 'es' | 'en' }) {
           </div>
         ))}
         <MarkerNote text={c.ask} play={seen && !open} delay={700} className="bs-ask" />
-        <MarkerNote text={c.answer} tone="red" play={open} delay={2700} className="bs-answer" />
+        <MarkerNote text={c.answer} play={open} delay={2700} className="bs-answer" />
       </div>
       <div className="bs-tabs" role="group" aria-label={c.group}>
         {c.tabs.map((tab, i) => (

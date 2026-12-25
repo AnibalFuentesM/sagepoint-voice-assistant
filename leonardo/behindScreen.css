@@ -38,7 +38,7 @@
 .leo .bs li{height:31px;border-top:1px solid var(--rule);font-size:14px;line-height:30px;color:#c3cfca;white-space:nowrap;opacity:0;translate:-8px 0;transition:opacity .3s,translate .3s}
 .leo .bs[data-open] li{opacity:1;translate:0 0;transition-delay:calc(var(--j) * .16s + .9s)}
 .leo .bs-pair>.bs-ask{position:absolute;left:50%;bottom:112px;margin-left:-6.2em;font-size:23px}
-.leo .bs-pair>.bs-answer{position:absolute;right:calc(50% + clamp(9px,1.5vw,20px));bottom:26px;font-size:20px;--ink-c:#ff7a7f}
+.leo .bs-pair>.bs-answer{position:absolute;right:calc(50% + clamp(9px,1.5vw,20px));bottom:26px;font-size:20px}
 
 .leo .bs-tabs{display:flex;align-items:center;margin-top:20px;border-top:3px solid #f6f5f0;font-size:13.5px}
 .leo .bs-tabs button{padding:11px 20px;color:#a9b6b2;border:1px solid var(--rule);border-top:0;border-left-width:0;transition:color .2s,background .2s}

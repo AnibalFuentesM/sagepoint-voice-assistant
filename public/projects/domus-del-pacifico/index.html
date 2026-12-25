@@ -71,7 +71,7 @@ figcaption,.cap{font-size:14px;color:var(--muted)}
 .hero-in{position:relative;z-index:2;width:100%;max-width:var(--maxw);margin-inline:auto;padding-block:140px 36px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   display:flex;flex-direction:column;gap:14px}
-.hero .eyebrow{color:var(--on-img-muted)}
+.hero .eyebrow{color:var(--on-img);text-shadow:0 0 3px rgba(11,16,15,.9),0 0 14px rgba(11,16,15,.95),0 0 26px rgba(11,16,15,.8)}
 .hero .lede{color:var(--on-img-muted);max-width:60ch}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-block:1px solid var(--on-img-line);margin-top:8px}
 .facts div{padding:12px 12px 12px 0;display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -301,6 +301,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .sin3d .panel,.sin3d .miniB,.sin3d .mandos,html:not(.con3d) .miniB,html:not(.con3d) .mandos,html:not(.con3d) .panel{display:none}
 .aviso{position:absolute;left:16px;bottom:16px;background:var(--surface);color:var(--fg);padding:8px 12px;border-radius:4px;font-size:15px;max-width:min(420px,calc(100% - 32px))}
 .con3d .aviso{display:none}
+.sin3d .pide3d{display:none}
 .con3d #plan{cursor:crosshair}
 .mm-ir{fill:transparent;cursor:pointer}
 a:focus-visible .mm-ir{stroke:var(--accent);stroke-width:.35}
@@ -346,7 +347,8 @@ svg text{font-family:var(--body);fill:var(--fg)}
 
 <header class="hero">
   <img src="renders/vestibulo-dia.jpg" width="2000" height="1116" alt="Vista desde el vestíbulo: piscina larga en el eje, pérgola con buganvilia a la izquierda, corredor de columnas a la derecha y la sala abierta al fondo.">
-  <a class="volver" href="/es/portfolio/">← Portafolio de Sagepoint</a>
+  <a class="volver" id="volver" href="/es/portfolio/">← Portafolio de Sagepoint</a>
+  <script>if(/^https?:\/\/[^/]+\/portfolio\//.test(document.referrer)&&document.referrer.indexOf(location.origin)===0){var a=document.getElementById('volver');a.href='/portfolio/';a.lang='en';a.textContent='← Sagepoint portfolio';}</script>
   <div class="hero-in">
     <span class="eyebrow">Anteproyecto conceptual · Lote 13 × 35 m · Costa sur de Guatemala</span>
     <h1>Domus del Pacífico</h1>
@@ -354,7 +356,7 @@ svg text{font-family:var(--body);fill:var(--fg)}
     <div class="facts">
       <div><b>455 m²</b><span>lote (13 × 35 m)</span></div>
       <div><b>≈ 215 m²</b><span>construcción cerrada</span></div>
-      <div><b>≈ 49 m²</b><span>corredores techados</span></div>
+      <div><b>≈ 49 m²</b><span>corredor y pérgola</span></div>
       <div><b>3 × 10 m</b><span>piscina central</span></div>
       <div><b>3 dormitorios</b><span>3 baños + visitas</span></div>
     </div>
@@ -376,7 +378,7 @@ svg text{font-family:var(--body);fill:var(--fg)}
     <div class="paso"><div class="tarj"><div class="tarj-t"><h2>Seis columnas y una pérgola</h2><p>Las columnas sostienen el corredor techado que une los cuartos con la sala. Del otro lado del patio, una pérgola espera la buganvilia.</p></div><div class="zocalo"><b>13.5 m</b><span>de corredor</span></div></div></div>
     <div class="paso"><div class="tarj"><div class="tarj-t"><h2>Se llena la piscina</h2><p>Queda sobre el eje de la casa: se ve desde la puerta. En un extremo tiene un asoleadero de 30 cm para acostarse en el agua.</p></div><div class="zocalo"><b>≈ 33,600 L</b><span>en 3 × 10 m</span></div></div></div>
     <div class="paso"><div class="tarj"><div class="tarj-t"><h2>Los techos bajan hacia el patio</h2><p>La lluvia cae hacia adentro, como en el <span class="lat">compluvium</span> romano, y termina en la cisterna.</p></div><div class="zocalo"><b>≈ 260 m²</b><span>de teja que recoge lluvia</span></div></div></div>
-    <div class="paso"><div class="tarj"><div class="tarj-t"><h2>Y la casa queda viva</h2><p>Árboles, sombra y una mesa para seis. Ahora entre a recorrerla.</p></div><div class="zocalo"><b>≈ 49 m²</b><span>de corredores techados</span></div></div></div>
+    <div class="paso"><div class="tarj"><div class="tarj-t"><h2>Y la casa queda viva</h2><p>Árboles, sombra y una mesa para seis. Ahora entre a recorrerla.</p></div><div class="zocalo"><b>≈ 49 m²</b><span>de corredor y pérgola</span></div></div></div>
   </div>
 </section>
 
@@ -513,7 +515,7 @@ svg text{font-family:var(--body);fill:var(--fg)}
 </section>
 
 <section class="expl" id="explorar">
-  <div class="band wide tight"><div class="head rv">
+  <div class="band wide tight pide3d"><div class="head rv">
     <h2>Ahora muévala usted</h2>
     <p class="read lede">Este es un modelo a escala, hecho con las medidas del plano. Arrastre para girarlo. Entre a caminar por los cuartos o deje que el paseo guiado se los muestre. Después pruebe qué pasa con el sol, el agua y el viento.</p>
   </div></div>
@@ -679,7 +681,7 @@ svg text{font-family:var(--body);fill:var(--fg)}
     <li><a href="https://agn.gt/?p=280834">AGN: desborde de ríos en Tiquisate</a></li>
     <li><a href="https://icc.org.gt/wp-content/uploads/2018/12/13-Analisis-de-costo-beneficio-de-obras-de-mitigacion-ante-inundaciones.pdf">ICC: obras de mitigación de inundaciones en el río Coyolate</a></li>
   </ul>
-  <p class="cap">El régimen de viento y la clasificación sísmica se describen como patrón general de la costa; no encontré normales oficiales de INSIVUMEH para citarlas.</p>
+  <p class="cap">El régimen de viento y la clasificación sísmica se describen como patrón general de la costa; no se encontraron normales oficiales de INSIVUMEH para citarlas.</p>
   <div class="autor"><p class="lede">Esta presentación es una página web hecha por Sagepoint Analytics.</p><a class="btn" href="/web/">Quiero una página así</a></div>
 </section>
 </main>
@@ -991,7 +993,7 @@ function pide(){if(pedido)return;pedido=true;
   if(!ok)return falla();
   var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';s.integrity='sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O';s.crossOrigin='anonymous';s.onerror=falla;
   s.onload=function(){var m=document.createElement('script');m.src='js/casa3d.js';m.onerror=falla;m.onload=arranca;document.head.appendChild(m);};document.head.appendChild(s);}
-function falla(){root.classList.add('sin3d');$('aviso').textContent='Este navegador no pudo abrir el modelo 3D. Le queda la vista aérea, y más abajo están las fotos y los planos.';}
+function falla(){root.classList.add('sin3d');$('aviso').textContent='Este navegador no pudo abrir el modelo 3D. Le quedan esta vista aérea, las fotos del recorrido y los planos.';}
 function arranca(){
   try{casa=Casa3D.crear(THREE,{quieto:quieto,fresco:'renders/fresco.jpg',movil:window.innerWidth<760||(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches)});}catch(e){return falla();}
   casa.canvas.setAttribute('role','img');casa.canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();root.classList.remove('con3d');falla();casa=null;});
@@ -1115,7 +1117,7 @@ var tabla=[],clave='';
 function barras(){if(casa.cambiando())return;var k=[E.dia,E.frente,casa.est.op.callejon,casa.est.op.terraza].join();if(k===clave)return;clave=k;var L=[];for(var h=5.5;h<=20.01;h+=.5)L.push([E.dia,h,E.frente]);tabla=casa.solTabla(L).map(function(v,i){return [L[i][1],v];});
   $('barras').innerHTML=tabla.map(function(b){return '<i style="height:'+Math.round(b[1]*100)+'%"></i>';}).join('');}
 function plena(){var m=null,a=null;tabla.forEach(function(q){if(q[1]>=.5){if(!a)a=[q[0],q[0]];a[1]=q[0];if(!m||a[1]-a[0]>m[1]-m[0])m=a;}else a=null;});return m;}
-function frase(){var p=plena();return p?'La mitad de la piscina o más recibe sol de '+hh(p[0])+' a '+hh(p[1]):'Ese día la piscina nunca recibe sol en más de la mitad.';}
+function frase(){var p=plena();return p?'La mitad de la piscina o más recibe sol, aproximadamente, de '+hh(p[0])+' a '+hh(p[1]):'Ese día la piscina nunca recibe sol en más de la mitad.';}
 var VIENTO={0:'Con el frente al norte, la brisa entra por el huerto, cruza la sala y barre el patio hasta la calle. Es la mejor orientación para refrescar la casa.',90:'Con el frente al este, la brisa llega de costado, por el lado de la pérgola. Pasa sobre el muro y solo una parte baja al patio.',180:'Con el frente al sur, la brisa entra por la calle. Tiene que pasar por el portón y el vestíbulo, así que llega con menos fuerza.',270:'Con el frente al oeste, la brisa llega por el lado de los dormitorios. El techo la desvía por encima del patio.'};
 var RUM={0:'norte',90:'este',180:'sur',270:'oeste'};
 function lee(){if(!casa)return;barras();

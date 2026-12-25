@@ -8,9 +8,10 @@ import { translateLeo, type LeoLanguage } from './leonardoEnglish';
 /**
  * Package ids are the ones the Google Sheet already keys on, so they must not change.
  * The labels are the Leonardo names, which is what the visitor actually read on the page.
+ * `short` is only for the list on screen; the Sheet always receives `label`.
  */
-export const BOOKING_PACKAGES: { id: string; label: string }[] = [
-  { id: 'general', label: 'Diagnóstico gratuito / consultoría general' },
+export const BOOKING_PACKAGES: { id: string; label: string; short?: string }[] = [
+  { id: 'general', label: 'Diagnóstico gratuito / consultoría general', short: 'Diagnóstico gratuito' },
   { id: 'quick-win', label: 'Radiografía de Datos ($750)' },
   { id: 'executive', label: 'Cockpit Ejecutivo (desde $2,500)' },
   { id: 'custom', label: 'Sala de Control (desde $12,000)' },
@@ -331,7 +332,7 @@ export default function BookingModal({ lang, open, packageId, source, onClose }:
               >
                 {BOOKING_PACKAGES.map((p) => (
                   <option value={p.id} key={p.id}>
-                    {t(p.label)}
+                    {t(p.short ?? p.label)}
                   </option>
                 ))}
               </select>
